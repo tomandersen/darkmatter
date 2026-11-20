@@ -28,7 +28,7 @@ $^{1}$nSCIr, Ontario, Canada}
 \maketitle
 
 \begin{abstract}
-We present a novel empirical equation for the dark matter derived only from galactic (gas) kinematics. The dark matter density is assumed equal to a constant times the gas particle density to the two-	thirds power. The meaning of the relationship is left open (the constant is  related to the atomic unit of force). We evaluate its applicability by  testing this relation against the complete Spitzer Photometry and Accurate Rotation Curves (SPARC) database, which contains 175 morphologically diverse galaxies. The empirical equation results in dark matter starting to be substantial when (gas) particles are about a millimetre apart. The model generates rotation curves that are very similar in quality to MOND, but has the advantage that it generates massive dark matter. Adding a canonical density function for the circumgalactic medium (CGM) gas, it simultaneously produces appropriate dark matter halo masses as well.
+We present a novel empirical equation for the dark matter derived only from galactic (gas) kinematics. The dark matter density is assumed equal to a constant times the gas particle density to the two - thirds power. The meaning of the relationship is left open (the constant is  related to the atomic unit of force). We evaluate its applicability by  testing this relation against the complete Spitzer Photometry and Accurate Rotation Curves (SPAR C) database, which contains 175 morphologically diverse galaxies. The empirical equation results in dark matter starting to be substantial when (gas) particles are about a millimetre apart. The model generates rotation curves that are very similar in quality to MOND, but has the advantage that it generates massive dark matter. Adding a canonical density function for the circumgalactic medium (CGM) gas, it simultaneously produces appropriate dark matter halo masses as well.
 \end{abstract}
 
 \begin{keywords}
@@ -37,15 +37,36 @@ dark matter -- galaxies: kinematics and dynamics -- galaxies: haloes
 
 \section{Introduction} \label{sec:intro}
 
-\subsection{History} \label{subsec:history}
+\subsection{Existing Dark Matter Models} \label{subsec:history}
 
-For over four decades, the standard cosmological paradigm ($\Lambda$CDM) has successfully explained large-scale structure formation, cosmic microwave background anisotropies, and cosmic shear observations by invoking a dominant component of cold dark matter. However, at galactic and sub-galactic scales, the nature of this missing mass field remains one of the most persistent crises in modern physics. Despite intensive efforts spanning astronomical observations, deep underground direct-detection experiments, and high-energy collider searches, particle dark matter candidates---ranging from Weakly Interacting Massive Particles (WIMPs) to ultra-light axions---have eluded detection across nearly thirty orders of magnitude in predicted mass scales. Even assuming any (perhaps undetectable) particle like dark matter, problems persist. For example, modelling the dark matter distribution in galaxies, where Sancisi's Law\citep{sancisiVisibleMatterDark2004} and MOND  \citep{lelliSPARCMassModels2016, Lelli2017} work well. In addition there are several works which discount the viability of any Cold Dark Matter particle model\citep{kroupaManyTensionsDarkmatter2023, famaeyChallengesLCDMMOND2013}.  
+\subsubsection{$\Lambda$CDM} \label{subsec:lcdm}
+The standard cosmological paradigm ($\Lambda$CDM) has successfully explained large-scale structure formation, cosmic microwave background anisotropies, and cosmic shear observations by invoking a particle based model - cold dark matter (CDM). CDM includes problems in the following areas\citep{kroupaManyTensionsDarkmatter2023, famaeyChallengesLCDMMOND2013}: 
+\begin{itemize}
+	\item no dark matter particles detected, 
+	\item dynamical friction,
+	\item early galaxy formation.
+\end{itemize}
+These problems are not without solutions in the $\Lambda$CDM paradigm.  
+
+\subsubsection{Modified Newtonian Dynamics (MOND)} \label{subsec:mond}
+MOND posits that the force of gravity needs altering at acceleration scales at and below $10^{-10} m/s$. Initially, this acceleration scale was found by studying galaxy dynamics, but further investigation has led to success in predicting early JWST observed galaxy formation, etc\citep{banikGalacticBarsHubble2022}. MOND's problems include:
+ \begin{itemize}
+	\item Einstein lensing, and  
+	\item special relativity.
+\end{itemize}
+MOND also has solutions for most of the issues that face it. 
+
+\subsubsection{Other Dark Matter Hints} \label{subsec:hints}
+There are several observations on the distribution of dark matter which appear puzzling in both the MOND and $\Lambda$CDM paradigms: 
+Sancisi's Law\citep{sancisiVisibleMatterDark2004} and MOND  \citep{lelliSPARCMassModels2016, Lelli2017} work well. In addition there are several works which discount the viability of any Cold Dark Matter particle model\citep{kroupaManyTensionsDarkmatter2023, famaeyChallengesLCDMMOND2013}.  
 
 \subsection{Current Approaches} \label{subsec:current}
 There are currently two primary paths of investigation in galactic dynamics. The first relies on multi-parameter empirical dark matter density profiles, such as the Navarro-Frenk-White (NFW)\citep{navarroUniversalDensityProfile1997} or Burkert profiles\citep{burkertStructureDarkMatter1995}, which are fitted to individual galactic rotation curves. While these profiles effectively capture overall kinematic features, they generally treat parameters like scale radius ($r_s$) and central density ($\rho_0$) as free, independent variables unique to each galaxy. This introduces a large parameter space that requires individual, galaxy-by-galaxy tuning. The second path, Modified Newtonian Dynamics (MOND), abandons the dark matter hypothesis entirely, accounting for anomalous galactic rotation curves by introducing a universal acceleration constant ($a_0 \approx 1.2 \times 10^{-10} \text{ m s}^{-2}$) below which Newtonian gravity breaks down. MOND's striking empirical success, particularly in explaining the Radial Acceleration Relation (RAR) and the Baryonic Tully-Fisher Relation (BTFR)\citep{Lelli2017}, demonstrates that galactic kinematics are deeply coupled to the distribution of baryonic matter. 
 
 \subsection{An alternative: Gas Based Models}
 Sancisi and others have pointed out the puzzling connection of gas density to the rotation curves. In these gas models, gas is scaled by a factor of about  7\citep{hoekstraApparentCouplingNeutral2001}. The Hoekstra method of simply multiplying the gas mass by a number  doesn't work in general, and as more and better data came along, such as the SPARC dataset, it was put aside.
+
+Lelli\citep{lelliGasDynamicsDwarf2022} has looked at how gas often seems to have a say in how dark matter is distributed in dwarf galaxies. 
 
 \subsection{Our Model} \label{subsec:ourmodel}
 
@@ -97,13 +118,13 @@ The Stellar Mass Luminosity Ratio($\Upsilon$ or $M_\odot/L_\odot$) is the ratio 
 Following \citet{lelliSPARCMassModels2016}, we adopt $\Upsilon_\mathrm{disk}=0.5$ and $\Upsilon_\mathrm{bul}=0.7$. The SPARC gas term includes only H\,\textsc{i} (scaled by 1.33 for helium); molecular gas is neglected, and where it follows the stars it is implicitly part of $\Upsilon_\star$. This matters most in the inner regions of bulge galaxies, where H$_2$ often replaces a central H\,\textsc{i} depression, so some of the mass attributed to the bulge there may be gas, which our added core gas models. 
 
 \subsubsection{SPARC gas density}
-Since our model requires a gas density, and the SPARC dataset only has a gas velocity, a small program was written to determine plausible densities, given the $V_{gas}$ data in SPARC. The problem is under-defined. We required the gas distribution to be as smooth as possible while still recreating the $V_{gas}$ from SPARC (which itself was created by analysis of gas density measurements). In run 0 we plotted this gas as a velocity for each galaxy to verify that our calculated gas densities were reasonable. 
+Since our model requires a gas density, and the SPARC dataset only has a gas velocity, a small program was written to determine plausible densities, given the $V_{gas}$ data in SPARC. The problem is under-defined. We required the gas distribution to be as smooth as possible while still recreating the $V_{gas}$ from SPARC (which itself was created by analysis of gas density measurements). In the Newtonian run we plotted this gas as a velocity for each galaxy to verify that our calculated gas densities were reasonable.  
 
 
 \subsection{General outline of the fits}
 One of the main goals was to deviate from the parameters and methods in Lelli only when required. 
 \subsubsection{3D volumetric approach}
-We determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark mass from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with a few million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an X, Y, Z position, a density of gas particles, and a volume. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the millions of individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the SPARC 2016\citep{lelliSPARCMassModels2016}: an exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas—whether in or outside of the disk—will contribute to acceleration and mass. 
+We determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark mass from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with a few million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store gas particle densities in each cell. Each cell then has an X, Y, Z position, a density of gas particles, and a volume. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the millions of individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the SPARC 2016\citep{lelliSPARCMassModels2016}: an exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas—whether in or outside of the disk—will contribute to acceleration and mass. 
 \begin{figure}
 \centering
 \includegraphics[width=0.5\columnwidth]{NGC0300_gas_heatmap.png}
@@ -115,24 +136,25 @@ We determine the acceleration due to gravity at each $R_{obs}$ radius of the SPA
 \subsection{Error and $\chi^2$ fitting}
 The SPARC data include errors in the observed rotation velocities, but the errors in the other parameters are unknown and uncertain. For instance errors in inclination directly affect the reported $V_{obs}$, and gas density errors effect the $V_{gas}$, etc. In \citep{liFittingRadialAcceleration2018} , the authors fit the 175 SPARC galaxies individually, with up to 4 free parameters per galaxy. Many of the best fit parameters such as inclination are a factor of 2 or more away from accepted values. This is an indication of the uncertainty in the physical layout of our galactic neighbours. 
 
-To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{tot}$. If an error is not assumed fitting algorithims will pour their effort into minimizing the error on a few of the galaxies that have a large number of highly accurate $V_{obs}$. Our model also magnifies uncertainties - the dark mass contribution in our model has a higher uncertainty. Changing the assumed error by doubling it or halving it only made marginal changes to the derived fit parameters. \citep{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.  
+To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{tot}$. If an error is not assumed fitting algorithims will pour their effort into minimizing the error on a few of the galaxies that have a large number of highly accurate $V_{obs}$. Our model also magnifies uncertainties in gas densities. We note that changing the assumed error on baryon derived velocities by doubling the 15\% or halving it only made very small changes to the derived fit parameters. Also:\citep{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.   
 
 In addition to this $\chi^2$ fitting algorithm, other fitting measures were tested, but the overall results only changed best fit outputs by a small amount. 
 
-Error results are shown as per point only, as the the measurements are highly correlated. Due to the exploratory nature of this work, a full Bayesian analysis is outside the scope. 
+Error results are shown as per point only, as the measurements of both velocity and baryon density are highly self-correlated. 
 
 \section{Data} \label{sec:data}
 We discuss the runs. Data is shown in table \ref{fitTable}.
 Images for each galaxy, detailed run statistics and more are available online: (git url with commit hash)
 \subsection{Newton run}
-With the SPARC gas recreated as a density, we ran our model over all 175 galaxies. As this run completely lacks our dark matter model, it serves as a baseline. A single galaxy is shown in Figure \ref{fig:Newton}.
-
-\begin{figure}\label{fig:Newton}
+\begin{figure}
 \centering
-\includegraphics[width=\columnwidth]{NGC6946_dm_mass_Newton.png}
+\includegraphics[width=\columnwidth]{NGC6946_dm_mass_Newton.png} 
 \caption{NGC 6946 - Newton run. No gas added, our model turned off. This is an example of a check on our gas density recreation. The "baryons + dm" line is directly on top of the blue 'baryons (Lelli)' line which is our test. in addition, our 'as used' gas line is (almost) on top of the Lelli gas line, which shows the accuracy of our gas density recreation.}
-\label{fig:newton}
+\label{fig:Newton}
 \end{figure}
+
+With the SPARC gas recreated as a density, we ran our model over all 175 galaxies. As this run completely lacks our dark matter model, it serves as a baseline. A single example galaxy is shown in Figure \ref{fig:Newton}.
+
 
 
 \subsection{Best k}
