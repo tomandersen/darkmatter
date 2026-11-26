@@ -54,8 +54,10 @@ OBSERVED_GAS_MASS_PER_PARTICLE = 1.33  # m_p per H atom, the helium factor. Adde
 
 def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_core_factor_gas, add_real_cgm_central_density, r_core_factor_cgm, cgm_beta, num_minutes=10, output_graphs=True, power_override = 9.0, min_mass=0, max_mass=1e99,
                            supplied_gas_density=None, only_galaxies=None, output_dir_override=None, return_galaxies=False, z_stretch_kpc=None, use_core_gas_file=False, upsilon_factor=1.0, dm_cutoff_density=DM_CUTOFF_DENSITY, core_file=None, mond_upsilon_file=None,
-                           upsilon_disk=None, upsilon_bulge=None):
+                           upsilon_disk=None, upsilon_bulge=None, kinematics_file=None, properties_file=None):
     # upsilon_disk, upsilon_bulge: mass to light ratios, instead of Lelli's 0.5 and 0.7. upsilon_factor multiplies them after
+    # kinematics_file, properties_file: tables in the SPARC formats to read instead of the SPARC ones, for galaxies not in SPARC
+    #   (e.g. NGC1560/MassModels_NGC1560_SigmaGas.mrt and NGC1560/NGC1560_properties.mrt). Default: the SPARC files
     # core_file: with use_core_gas_file, read the per-galaxy core densities from this file instead of core_densities.txt
     # dm_cutoff_density: n_c in particles per cc, dark mass density goes as n^(2/3) exp(-(n_c/n)^2). 0 turns the cutoff off.
     # supplied_gas_density: optional dict {galaxy_name: fn(R_m, Z_m, Theta_m) -> gas particle density [m^-3]}
@@ -125,8 +127,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
     os.makedirs(output_gas_heatmaps, exist_ok=True)
     os.makedirs(output_dm_heatmaps, exist_ok=True)
 
-    properties = load_properties()
-    galaxies = load_rotation_curves(only_galaxies)
+    properties = load_properties(properties_file)
+    galaxies = load_rotation_curves(only_galaxies, kinematics_file)
     galaxies = {gal: g for gal, g in galaxies.items() if min_mass <= (properties[gal]['L36'] + properties[gal]['MHI'])*1e9 <= max_mass}
     if not galaxies:
         raise ValueError(f"No galaxies to run: only_galaxies={only_galaxies}, min_mass={min_mass}, max_mass={max_mass}")
@@ -536,6 +538,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             log_file.write(f"Run Date/Time: {start_datetime.strftime('%Y-%m-%d %H:%M:%S')}\n")
             log_file.write(f"Run Duration: {duration_seconds:.2f} seconds ({duration_seconds / 60:.2f} minutes)\n\n")
             
+            if kinematics_file is not None or properties_file is not None:
+                log_file.write(f"Data: {kinematics_file or 'SPARC rotation curves'}, {properties_file or 'SPARC properties'}\n\n")
             log_file.write("INPUT CONSTANTS:\n")
             log_file.write(f"  NUM_BLOBS_THETA = {NUM_BLOBS_THETA}\n")
             log_file.write(f"  NUM_LAYERS_Z = {NUM_LAYERS_Z}\n")

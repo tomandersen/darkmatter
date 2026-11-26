@@ -1,0 +1,44 @@
+Title: NGC 1560 galaxy properties, in the format of SPARC Table 1 (Lelli, McGaugh & Schombert 2016)
+Authors: NGC1560/make_mrt.py, from Gentile et al. 2010 (MNRAS 406, 2493) and MassModels_NGC1560_SigmaGas.mrt
+Table: Galaxy Sample
+================================================================================
+Byte-by-byte Description of file: NGC1560_properties.mrt
+--------------------------------------------------------------------------------
+   Bytes Format Units         Label   Explanations
+--------------------------------------------------------------------------------
+   1- 11 A11    ---           Galaxy  Galaxy Name (6)
+  12- 13 I2     ---           T       Hubble Type (7 = Sd)
+  14- 19 F6.2   Mpc           D       Distance (6)
+  20- 24 F5.2   Mpc         e_D       Mean error on D
+  25- 26 I2     ---         f_D       Distance Method (2 = TRGB, 0 = MOND fit)
+  27- 30 F4.1   deg           Inc     Inclination (1)
+  31- 34 F4.1   deg         e_Inc     Mean error on Inc
+  35- 41 F7.3   10+9solLum    L[3.6]  Total Luminosity at [3.6] (2)
+  42- 48 F7.3   10+9solLum  e_L[3.6]  Mean error on L[3.6] (not known)
+  49- 53 F5.2   kpc           Reff    Effective Radius at [3.6] (not known)
+  54- 61 F8.2   solLum/pc2    SBeff   Effective Surface Brightness at [3.6] (not known)
+  62- 66 F5.2   kpc           Rdisk   Disk Scale Length (3)
+  67- 74 F8.2   solLum/pc2    SBdisk  Disk Central Surface Brightness (3)
+  75- 81 F7.3   10+9solMass   MHI     Total HI mass (4)
+  82- 86 F5.2   kpc           RHI     HI radius at 1 Msun/pc2 (4)
+  87- 91 F5.1   km/s          Vflat   Asymptotically Flat Rotation Velocity (5)
+  92- 96 F5.1   km/s        e_Vflat   Mean error on Vflat (5)
+  97- 99 I3     ---           Q       Quality Flag (1 = High)
+ 100-113 A14    ---           Ref.    Ge10 = Gentile, G. et al. 2010, MNRAS, 406, 2493
+--------------------------------------------------------------------------------
+Note (1): 78 deg from the velocity field, 82 deg to match the total HI map
+  (Gentile et al. Sec. 4).
+Note (2): Not measured at [3.6]. The disk luminosity at Upsilon = 1 that goes
+  with the Vdisk column of MassModels_NGC1560_SigmaGas.mrt (the integral of its
+  SBdisk column), so Upsilon = 0.5 gives the stellar mass at M/L_I = 1.43.
+Note (3): Exponential fitted to the SBdisk column between 1 and 7 kpc.
+Note (4): From Gentile et al. Fig. 4, the mean of the two halves, out to 10 kpc.
+  Their HI flux (294.6 Jy km/s) gives 0.826e9 Msun at 3.45 Mpc.
+Note (5): Mean of the outer points within 5% of it, as in Lelli et al. 2016.
+Note (6): NGC1560-2.94 is the same galaxy at 2.94 Mpc, the best-fit distance of
+  Gentile et al.'s MOND fit (Sec. 6). Scaled from NGC1560: Rdisk and RHI x
+  2.94/3.45, L[3.6] and MHI x (2.94/3.45)^2. Its 12 character name takes one
+  place from the Hubble type.
+--------------------------------------------------------------------------------
+    NGC1560  7   3.45  0.36  2 82.0  4.0   1.132   0.000  0.00     0.00  1.56    76.16   0.973  8.59  71.3   1.8   1           Ge10
+NGC1560-2.94 7   2.94  0.00  0 82.0  4.0   0.822   0.000  0.00     0.00  1.33    76.16   0.707  7.32  71.3   1.8   1           Ge10

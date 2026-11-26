@@ -19,10 +19,13 @@ G_KPC = 4.30091e-6  # kpc (km/s)^2 / Msun
 GRAPH_DPI = 300  # every saved graph
 
 
-def load_properties():
-    """Returns {galaxy: {'D' Mpc, 'Inc' deg, 'L36' 10^9 Lsun, 'Rd' kpc, 'MHI' 10^9 Msun, 'Vflat' km/s, 'Q' quality flag}}, in file order."""
+def load_properties(properties_file=None):
+    """Returns {galaxy: {'D' Mpc, 'Inc' deg, 'L36' 10^9 Lsun, 'Rd' kpc, 'MHI' 10^9 Msun, 'Vflat' km/s, 'Q' quality flag}}, in file order.
+
+    properties_file: a table in the format of SPARC's Table 1, instead of PROPERTIES_FILE (e.g. NGC1560/NGC1560_properties.mrt)
+    """
     properties = {}
-    with open(PROPERTIES_FILE) as f:
+    with open(properties_file or PROPERTIES_FILE) as f:
         for line in f:
             parts = line.split()
             if len(parts) >= 18 and parts[1].lstrip('-').isdigit():
@@ -31,14 +34,16 @@ def load_properties():
     return properties
 
 
-def load_rotation_curves(only_galaxies=None):
+def load_rotation_curves(only_galaxies=None, kinematics_file=None):
     """Returns {galaxy: {'R', 'Vobs', 'eVobs', 'Vgas', 'Vdisk', 'Vbul', 'Sigma_gas': arrays}}. Vdisk and Vbul are at Upsilon = 1, eVobs <= 0 is set to 1.
 
     only_galaxies: list of names to return, in that order. Default: all, in file order. A name not in the file is an error.
+    kinematics_file: a table in the format of KINEMATICS_FILE to read instead (e.g. NGC1560/MassModels_NGC1560_SigmaGas.mrt)
     """
+    kinematics_file = Path(kinematics_file or KINEMATICS_FILE)
     columns = ('R', 'Vobs', 'eVobs', 'Vgas', 'Vdisk', 'Vbul')
     curves = {}
-    with open(KINEMATICS_FILE) as f:
+    with open(kinematics_file) as f:
         for line in f:
             parts = line.split()
             if len(parts) != 11 or line.startswith('---') or line.startswith('Byte'):
@@ -55,7 +60,7 @@ def load_rotation_curves(only_galaxies=None):
     if only_galaxies is not None:
         unknown = [name for name in only_galaxies if name not in curves]
         if unknown:
-            raise ValueError(f"Not in {KINEMATICS_FILE.name}: {unknown}")
+            raise ValueError(f"Not in {kinematics_file.name}: {unknown}")
         curves = {name: curves[name] for name in only_galaxies}
     return {name: {k: np.array(v) for k, v in g.items()} for name, g in curves.items()}
 
