@@ -197,10 +197,10 @@ A selection of graphs is shown here. Many more are available in the online publi
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.5\columnwidth]{global_predicted_accel_vs_obs_newton.png}
-\includegraphics[width=0.5\columnwidth]{global_predicted_accel_vs_obs_no_gas.png}
-\includegraphics[width=0.5\columnwidth]{global_predicted_accel_vs_obs_single.png}
-\includegraphics[width=0.5\columnwidth]{global_predicted_accel_vs_obs_variable_gas.png}
+\includegraphics[width=0.5\columnwidth]{all/global_predicted_accel_vs_obs_newton.png}
+\includegraphics[width=0.5\columnwidth]{all/global_predicted_accel_vs_obs_no_gas.png}
+\includegraphics[width=0.5\columnwidth]{all/global_predicted_accel_vs_obs_single.png}
+\includegraphics[width=0.5\columnwidth]{all/global_predicted_accel_vs_obs_variable_gas.png}
 \caption{All 4 fits - a) Newton (no dark matter), b) No gas, ($k$ = 1.41), c), d). All 3319 SPARC data points are plotted. The acceleration implied by the observed velocity $V_{obs}$ is on the vertical axis, the x axis has the predicted acceleration from baryons + the dark matter added by the model introduced in this paper. The dashed line is a Newtonian expectation. The colour indicates point density, to aid in visualization.}
 \label{fig:global_accel}
 \end{figure*}
@@ -208,19 +208,25 @@ A selection of graphs is shown here. Many more are available in the online publi
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{NGC5985_dm_mass_newton.png}
-\includegraphics[width=0.7\columnwidth]{NGC5985_dm_mass_no_gas.png}
-\includegraphics[width=0.7\columnwidth]{NGC5985_dm_mass_single.png}
-\includegraphics[width=0.7\columnwidth]{NGC5985_dm_mass_variable_gas.png}
+\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_newton.png}
+\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_no_gas.png}
+\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_single.png}
+\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_variable_gas.png}
 \caption{NGC 5985 for all 4 fits. NGC 5985, is a quality '1' galaxy in the SPARC dataset. The MOND fit in d) is obtained by boosting the $\Upsilon$ mass to light ratio by a factor of 2.23. There is a lot of added core gas in d) as well. The Lelli gas disappears at about 12 kpc, and the in disk component of our core gas + Lelli (cyan) keeps the disk gas contribution to about $50 km/s$ until about 4 kpc. }
 \label{fig:global_accel}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{IC2574_dm_mass_single.png}
-\includegraphics[width=0.7\columnwidth]{IC2574_dm_mass_variable_gas.png}
-\caption{IC2574: blah blah}
+\includegraphics[width=0.8\columnwidth]{gallery/IC2574_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/UGC05721_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/NGC6503_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/NGC2976_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/NGC2403_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/UGC02885_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/ESO116-G012_dm_mass.png}
+\includegraphics[width=0.8\columnwidth]{gallery/UGC04483_dm_mass.png}
+\caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  UGC 5721: dark matter dominated with a cuspy core. NGC 6503: an isolated dwarf. NGC 2976: shallow cored dark matter profile. NGC 2403: benchmark flat rotation curve.  UGC 2885: a Vera Rubin 1980 example. ESO116-G012: A test bed for dark matter. UGC 4483: gas dominated small and nearby. }
 \label{fig:global_accel}
 \end{figure*}
 
@@ -233,13 +239,6 @@ A selection of graphs is shown here. Many more are available in the online publi
 We discuss the runs. Data is shown in table \ref{fitTable}.
 Images for each galaxy, detailed run statistics and more are available online: (git url with commit hash)
 \subsection{Newton run}
-\begin{figure}
-\centering
-\includegraphics[width=\columnwidth]{NGC6946_dm_mass_Newton.png} 
-\caption{NGC 6946 - Newton run. No gas added, our model turned off. This is an example of a check on our gas density recreation. The "baryons + dm" line is directly on top of the blue 'baryons (Lelli)' line which is our test. in addition, our 'as used' gas line is (almost) on top of the Lelli gas line, which shows the accuracy of our gas density recreation.}
-\label{fig:Newton}
-\end{figure}
-
 With the SPARC gas recreated as a density, we ran our model over all 175 galaxies. As this run completely lacks our dark matter model, it serves as a baseline. A single example galaxy is shown in Figure \ref{fig:Newton}.
 
 
@@ -312,13 +311,6 @@ Result:
 \end{itemize}
 
 
-
-\begin{figure}
-\centering
-\includegraphics[width=\columnwidth]{IC2574_dm_mass_variable_gas.png}
-\caption{Example individual one parameter per galaxy fit. The only fit parameter 'P' is fixed for all 175 galaxies once it is determined. The purple line shows the total fit by this model. All 175 images are available online. Renzo's rule is honoured at 4 kpc in the IC2574 plot. Note that IC2574 requires almost zero extra core gas for an excellent fit.}
-\label{fig:example_fits}
-\end{figure}
 
 
 We run our python program with SPARC data as given, then adding dark matter as a function of the SPARC gas density. 
