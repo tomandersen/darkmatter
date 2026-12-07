@@ -21,7 +21,7 @@ from paper_params import PAPER_PARAMS, model_args  # noqa: E402
 from sparc_data import LELLI_UPSILON_BULGE, LELLI_UPSILON_DISK, load_properties  # noqa: E402
 from sparc_dm_bruteCGM import run_sparc_dm_brute_cgm  # noqa: E402
 
-NUM_MINUTES = 12  # the model only draws heatmaps at 12 or more
+NUM_MINUTES = 12  # the model draws heatmaps at 2 or more
 
 
 def ask(prompt, value, default, convert=float):

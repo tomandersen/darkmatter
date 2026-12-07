@@ -10,8 +10,14 @@ from scipy.optimize import minimize_scalar
 from scipy.stats import gaussian_kde
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
+from matplotlib.ticker import FuncFormatter
 import warnings
 import gc 
+
+# same axes on every run, so the graphs can be compared. accel_panels.py uses them too
+ACCEL_PLOT_MIN = 1e-13
+ACCEL_PLOT_MAX = 5e-8
+ACCEL_POINTS_FILE = "global_accel_points.txt"  # the points of global_predicted_accel_vs_obs.png, read by accel_panels.py
 
 
 def load_core_densities(core_file=None):
@@ -103,8 +109,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
 
     # to speed it up, maybe dont bother with heatmaps
     DO_HEATMAPS = output_graphs
-    if num_minutes < 12.0:
-        DO_HEATMAPS = False # don't bother on faster runs
+    if num_minutes < 2.0:
+        DO_HEATMAPS = False # don't bother on faster runs. paper.py --fast runs its tests at 3 minutes, so they still draw them
 
     # as per the litrature, I think Lelli 2016 uses this
     def get_sparc_galaxy_scale_height(radius_kpc, R_d):
@@ -868,9 +874,16 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             all_g_pred.extend(g_pred)
             all_g_labels.extend((gal, r) for r in g['R'][valid])
 
-        # same axes on every run, so the graphs can be compared
-        ACCEL_PLOT_MIN = 1e-13
-        ACCEL_PLOT_MAX = 5e-8
+        with open(os.path.join(output_dir, ACCEL_POINTS_FILE), "w") as points_file:
+            points_file.write("# Every point of global_predicted_accel_vs_obs.png, before the cut to the axes. Read by accel_panels.py\n")
+            points_file.write(f"# power_w = {best_global_P}\n")
+            points_file.write(f"# k = {best_global_P/ATOMIC_UNIT_POWER_W}\n")
+            points_file.write(f"# use_core_gas_file = {use_core_gas_file}\n")
+            points_file.write(f"# add_core_gas_central_density = {add_core_gas_central_density}\n")
+            points_file.write(f"# add_real_cgm_central_density = {add_real_cgm_central_density}\n")
+            points_file.write("# galaxy R_kpc g_pred g_obs (m/s^2)\n")
+            for (label_gal, label_r), g_p, g_o in zip(all_g_labels, all_g_pred, all_g_obs):
+                points_file.write(f"{label_gal} {label_r:.3f} {g_p:.6e} {g_o:.6e}\n")
 
         g_pred_arr = np.asarray(all_g_pred)
         g_obs_arr = np.asarray(all_g_obs)
@@ -903,8 +916,10 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
         plt.ylim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
         plt.gca().set_aspect('equal', adjustable='box')  # not plt.axis('square'), which autoscales and pads the limits
 
-        plt.ylabel('Observed Acceleration $g_{obs}$ (m/s$^2$)', fontsize=12)
-        plt.xlabel('Predicted Acceleration $g_{pred}$ (m/s$^2$)', fontsize=12)
+        for axis in (plt.gca().xaxis, plt.gca().yaxis):
+            axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))  # -13, not 10^-13
+        plt.ylabel(r'Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]', fontsize=12)
+        plt.xlabel(r'Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]', fontsize=12)
         k_global = best_global_P/ATOMIC_UNIT_POWER_W
         plt.title(f"Global Fit\n(k = {'0' if k_global == 0 else f'{k_global:.2f}'})", fontsize=14)
         plt.legend(fontsize="small", loc="upper left")

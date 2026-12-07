@@ -124,38 +124,47 @@ def show_dashboards():
         print(f"  optuna-dashboard --port {port} {url}")
 
 
-def run_tests():
-    from paper_params import PAPER_PARAMS, case_params, core_densities_file, model_args, output_dir, run_dir
-    from sparc_dm_bruteCGM import run_sparc_dm_brute_cgm
+def test_runs():
+    """The step 4 test runs, in order: {name: (folder, model arguments)}. accel_panels.py runs some of them again."""
+    from paper_params import PAPER_PARAMS, case_params, core_densities_file, model_args
 
     effort = PAPER_PARAMS["effort"]
     power = PAPER_PARAMS["power_w"]
+    runs = {}
+    for case in CASES:
+        # the core densities made with optimize_individual_galaxies.py
+        runs[f"core_file_{case}"] = (f"core_file_{case}", dict(
+            add_core_gas_central_density=0.0,  # ignored as we are using the file
+            use_core_gas_file=True, core_file=core_densities_file(case), mond_upsilon_file=MOND_UPSILON_FILE, power_override=power, **model_args(case)))
+        # one core gas density for all galaxies, from paper_params.py
+        runs[f"single_gas_{case}"] = (f"single_gas_{case}", dict(
+            add_core_gas_central_density=case_params(case)["core_gas_central_density"], power_override=power, **model_args(case)))
+
+    no_added_gas = dict(model_args("no_cgm"), add_core_gas_central_density=0.0)  # the no_cgm case adds no CGM, and no core gas here
+    # no gas added, and let global P vary
+    runs["no_gas"] = ("no_gas", dict(power_override=0.0, **no_added_gas))
+    # a pure Newton run: set power to 1e-5, so it is effectively off
+    runs["newton"] = ("Newton", dict(power_override=0.00001, num_minutes=effort["newton_num_minutes"], **no_added_gas))
+    for _, kwargs in runs.values():
+        kwargs.setdefault("num_minutes", effort["test_num_minutes"])
+    return runs
+
+
+def run_tests():
+    from paper_params import output_dir, run_dir
+    from sparc_dm_bruteCGM import run_sparc_dm_brute_cgm
+
     results_file = run_dir() / "test_results.json"
     results = json.loads(results_file.read_text()) if results_file.exists() else {}
 
-    def run_test(name, folder, **kwargs):
+    for name, (folder, kwargs) in test_runs().items():
         if name in results:
             print(f"Test {name} already done")
-            return
-        kwargs.setdefault("num_minutes", effort["test_num_minutes"])
+            continue
         err_per_point, best_power, unobserved_gas_fraction = run_sparc_dm_brute_cgm(
             output_graphs=True, output_dir_override=output_dir(folder), **kwargs)
         results[name] = {"err_per_point": err_per_point, "power_w": best_power, "unobserved_gas_fraction": unobserved_gas_fraction}
         results_file.write_text(json.dumps(results, indent=2) + "\n")
-
-    for case in CASES:
-        # the core densities made with optimize_individual_galaxies.py
-        run_test(f"core_file_{case}", f"core_file_{case}", add_core_gas_central_density=0.0,  # ignored as we are using the file
-                 use_core_gas_file=True, core_file=core_densities_file(case), mond_upsilon_file=MOND_UPSILON_FILE, power_override=power, **model_args(case))
-        # one core gas density for all galaxies, from paper_params.py
-        run_test(f"single_gas_{case}", f"single_gas_{case}", add_core_gas_central_density=case_params(case)["core_gas_central_density"],
-                 power_override=power, **model_args(case))
-
-    no_added_gas = dict(model_args("no_cgm"), add_core_gas_central_density=0.0)  # the no_cgm case adds no CGM, and no core gas here
-    # no gas added, and let global P vary
-    run_test("no_gas", "no_gas", power_override=0.0, **no_added_gas)
-    # a pure Newton run: set power to 1e-5, so it is effectively off
-    run_test("newton", "Newton", power_override=0.00001, num_minutes=effort["newton_num_minutes"], **no_added_gas)
 
     print(f"\n{'Test':<20}{'err/pt':>10}{'P (W)':>12}{'unobserved gas':>16}")
     for name, row in results.items():
