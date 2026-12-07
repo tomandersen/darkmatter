@@ -6,6 +6,7 @@
   3. Individual galaxy fits: one core densities file for each case
   4. Tests: the graphs and numbers for the paper
   5. Added gas and halo tables, the only place R_200 is evaluated
+  6. The four-panel acceleration figure from the step 4 tests, accel_panels.png. On its own: .venv/bin/python sparc/accel_panels.py
 
 All steps resume: stop it any time, and the same command picks up where it stopped. Numbers are in paper_params.py,
 except the three picked from this run's results, which go in <run folder>/pareto_front.txt. After step 1 and step 1b
@@ -128,7 +129,7 @@ def show_dashboards():
 
 
 def test_runs():
-    """The step 4 test runs, in order: {name: (folder, model arguments)}. accel_panels.py runs some of them again."""
+    """The step 4 test runs, in order: {name: (folder, model arguments)}. accel_panels.py names four of the folders."""
     from paper_params import PAPER_PARAMS, case_params, core_densities_file, model_args
 
     effort = PAPER_PARAMS["effort"]
@@ -203,6 +204,7 @@ def main():
     print(f"Effort: {PAPER_PARAMS['effort']}")
     show_dashboards()
 
+    import accel_panels
     import added_gas_table
     from cgm_sensitivity import run_cgm_sensitivity
     from optimize_individual_galaxies import optimize_individual_galaxies
@@ -217,6 +219,7 @@ def main():
     timed_step("Step 4: tests", run_tests)
     for case in CASES:
         timed_step(f"Step 5: added gas table, {case}", added_gas_table.main, case)
+    timed_step("Step 6: four-panel acceleration figure", accel_panels.main)
 
     print(f"\nAll done in {(time.time() - start) / 3600:.2f} hours. Results in {run_folder}")
     for case in CASES:

@@ -20,7 +20,7 @@ from sparc_data import select_galaxies
 SPARC_DIR = Path(__file__).resolve().parent
 
 PAPER_PARAMS = {
-    "run_tag": "2026_12_07-fast",
+    "run_tag": "2026_12_08-production",
     "power_w": None,                         # atomic unit of force * c. From pareto_front.txt
     "dm_cutoff_density": DM_CUTOFF_DENSITY,  # particles per cc
     "added_gas_mass_per_particle": ADDED_GAS_MASS_PER_PARTICLE,  # m_p, core gas and CGM. Set in cgm_integral.py

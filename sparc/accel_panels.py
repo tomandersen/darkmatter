@@ -1,8 +1,8 @@
 """Four global acceleration plots side by side for the paper, with one point density colour scale.
 
 Reads global_accel_points.txt, which the model writes next to global_predicted_accel_vs_obs.png, from four of paper.py's
-step 4 test runs. A run without that file, from before the model wrote it, is run again first, into its own folder, with
-the same arguments as paper.py. That takes a few minutes for each.
+step 4 test runs. Stops if any of the four is missing: those tests have not run yet, or ran before the model wrote the file.
+paper.py runs this as step 6, once the tests are done.
 
 The point density is a Gaussian KDE in (log g_pred, log g_obs) with one kernel for all four panels, so a colour is the
 same density in every panel: Scott's rule for one panel's number of points, on the spread of all four panels together.
@@ -11,7 +11,6 @@ Each panel has the same points, so the densities can be compared directly.
   .venv/bin/python sparc/accel_panels.py
 Writes accel_panels.png to the run folder.
 """
-import os
 from pathlib import Path
 
 import matplotlib
@@ -22,14 +21,13 @@ from matplotlib.colors import Normalize
 from matplotlib.ticker import FuncFormatter
 from scipy.spatial.distance import cdist
 
-from paper import test_runs
-from paper_params import output_dir, run_dir
+from paper_params import PAPER_PARAMS, RESULTS_DIR
 from sparc_data import GRAPH_DPI
-from sparc_dm_bruteCGM import ACCEL_PLOT_MAX, ACCEL_PLOT_MIN, ACCEL_POINTS_FILE, run_sparc_dm_brute_cgm
+from sparc_dm_bruteCGM import ACCEL_PLOT_MAX, ACCEL_PLOT_MIN, ACCEL_POINTS_FILE
 
-# (test run in paper.py, title). The title can use k and density, from the run's points file
+# (folder of the test run in paper.py's test_runs, title). The title can use k and density, from the run's points file
 PANELS = (
-    ("newton", "Newton - baryons only"),
+    ("Newton", "Newton - baryons only"),
     ("no_gas", "No added gas, k = {k:.2f}"),
     ("single_gas_cgm", "Add gas {density:.3g} cm$^{{-3}}$, k = {k:.2f}"),
     ("core_file_cgm", "Add gas fit, k = {k:.2f}"),
@@ -37,14 +35,19 @@ PANELS = (
 PANEL_SIZE_IN = 9  # each panel as wide as global_predicted_accel_vs_obs.png, which is 9 x 9 in
 
 
-def points_file(name):
-    """The run's points file, after running the test again if the file is not there."""
-    folder, kwargs = test_runs()[name]
-    path = Path(output_dir(folder)) / ACCEL_POINTS_FILE
-    if not path.exists():
-        print(f"No {path}: running test {name} again, with paper.py's arguments")
-        run_sparc_dm_brute_cgm(output_graphs=True, output_dir_override=output_dir(folder), **kwargs)
-    return path
+def run_folder():
+    """sparc/results/<run_tag>, without making it (paper_params.run_dir makes it)."""
+    return RESULTS_DIR / PAPER_PARAMS["run_tag"]
+
+
+def points_files():
+    """The points file of each panel's test run. Stops, naming them, if any are missing."""
+    paths = [run_folder() / folder / ACCEL_POINTS_FILE for folder, _ in PANELS]
+    missing = [str(path) for path in paths if not path.exists()]
+    if missing:
+        raise SystemExit("No points files yet for:\n  " + "\n  ".join(missing) +
+                         f"\nRun paper.py to step 4 (the tests) for run {PAPER_PARAMS['run_tag']} first. This script runs no models.")
+    return paths
 
 
 def read_points(path):
@@ -75,15 +78,13 @@ def shared_kernel_densities(panels_xy):
 
 
 def main():
-    os.chdir(Path(__file__).resolve().parent.parent)  # the model opens its data files relative to the repo root
-
     panels = []
-    for name, title in PANELS:
-        header, g_pred, g_obs = read_points(points_file(name))
+    for (folder, title), path in zip(PANELS, points_files()):
+        header, g_pred, g_obs = read_points(path)
         k = float(header["k"])
         density = float(header["add_core_gas_central_density"])
         panels.append((title.format(k=k, density=density), g_pred, g_obs))
-        print(f"{name}: {len(g_pred)} points, k = {k:.4f}")
+        print(f"{folder}: {len(g_pred)} points, k = {k:.4f}")
 
     densities = shared_kernel_densities([np.log10(np.vstack([g_pred, g_obs])) for _, g_pred, g_obs in panels])
     norm = Normalize(vmin=min(d.min() for d in densities), vmax=max(d.max() for d in densities))
@@ -99,20 +100,20 @@ def main():
         ax.set_xlim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
         ax.set_ylim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
         ax.set_aspect("equal", adjustable="box")
-        ax.set_title(title, fontsize=18)
+        ax.set_title(title, fontsize=24)
         for axis in (ax.xaxis, ax.yaxis):
             axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))  # -13, not 10^-13
-        ax.tick_params(labelsize=13)
+        ax.tick_params(labelsize=19)
         ax.grid(True, which="major", ls="--", alpha=0.5)
 
-    axes[0].set_ylabel(r"Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]", fontsize=16)
-    axes[0].legend(fontsize=13, loc="upper left")
-    fig.supxlabel(r"Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]", fontsize=16)
+    axes[0].set_ylabel(r"Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]", fontsize=22)
+    axes[0].legend(fontsize=19, loc="upper left")
+    fig.supxlabel(r"Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]", fontsize=22)
     cbar = fig.colorbar(sc, ax=axes, fraction=0.012, pad=0.01)
-    cbar.set_label("Point Density (log-space KDE)", fontsize=16)
-    cbar.ax.tick_params(labelsize=13)
+    cbar.set_label("Point Density (log-space KDE)", fontsize=22)
+    cbar.ax.tick_params(labelsize=19)
 
-    out = run_dir() / "accel_panels.png"
+    out = run_folder() / "accel_panels.png"
     fig.savefig(out, dpi=GRAPH_DPI, bbox_inches="tight")
     plt.close(fig)
     print(f"Wrote {out}")
