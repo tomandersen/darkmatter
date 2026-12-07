@@ -12,7 +12,8 @@ except the three picked from this run's results, which go in <run folder>/pareto
 paper.py writes the tables to that file and asks for the numbers. Press return instead to stop, and fill them in the
 file before running again. A number already in the file skips its step. A number given on the command line answers
 its question, but its step still runs, so a long run can go start to end without stopping.
-Everything goes to sparc/results/<run_tag>, with a copy of paper_params.py. Resuming stops if paper_params.py has changed:
+Everything goes to sparc/results/<run_tag>, with a copy of paper_params.py, and the command line of every start added to
+command_line.txt. Resuming stops if paper_params.py has changed:
 change run_tag for a new run. --quick goes to sparc/results/quick, emptied each time.
 
   .venv/bin/python sparc/paper.py                    full run
@@ -23,8 +24,10 @@ change run_tag for a new run. --quick goes to sparc/results/quick, emptied each 
 import argparse
 import json
 import os
+import shlex
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 CASES = ("cgm", "no_cgm")
@@ -179,6 +182,7 @@ def main():
     parser.add_argument("--beta", type=float, help="answer for the core gas beta, after step 1b")
     parser.add_argument("--density", type=float, help="answer for the core gas central density per cc, after step 1b")
     args = parser.parse_args()
+    command = shlex.join([os.path.relpath(sys.executable), *sys.argv])  # as typed, before the chdir below
 
     os.chdir(Path(__file__).resolve().parent.parent)  # the model opens its data files relative to the repo root
 
@@ -191,6 +195,8 @@ def main():
     if args.fast:  # after --quick, so both together is the quick galaxies at FAST_EFFORT
         PAPER_PARAMS["effort"].update(FAST_EFFORT)
     run_folder = start_run(fresh=args.quick)
+    with open(run_folder / "command_line.txt", "a") as command_file:  # one line per start, so a resume shows up too
+        command_file.write(f"{datetime.now():%Y-%m-%d %H:%M:%S}  {command}\n")
     answers = dict(power_w=args.power, core_gas_beta=args.beta, core_gas_central_density=args.density)
     auto_choices.update({name: value for name, value in answers.items() if value is not None})
     print(f"Results in {run_folder}")
