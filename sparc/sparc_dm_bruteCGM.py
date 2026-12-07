@@ -347,10 +347,14 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
         # With a MOND file, MOND has its own Upsilons, 0.5 f and 0.7 f, whatever the dark mass fit uses. Without one, the same as the dark mass fit
         if mond_upsilon_factors is not None:
             g_data['mond_upsilon_factor'] = mond_upsilon_factors[gal]
-            mond_disk_ratio = 0.5 * g_data['mond_upsilon_factor'] / Upsilon_disk if Upsilon_disk > 0 else 0.0
-            mond_bulge_ratio = 0.7 * g_data['mond_upsilon_factor'] / Upsilon_bulge if Upsilon_bulge > 0 else 0.0
+            g_data['mond_upsilon_disk'] = 0.5 * g_data['mond_upsilon_factor']
+            g_data['mond_upsilon_bulge'] = 0.7 * g_data['mond_upsilon_factor']
+            mond_disk_ratio = g_data['mond_upsilon_disk'] / Upsilon_disk if Upsilon_disk > 0 else 0.0
+            mond_bulge_ratio = g_data['mond_upsilon_bulge'] / Upsilon_bulge if Upsilon_bulge > 0 else 0.0
         else:
             g_data['mond_upsilon_factor'] = upsilon_factor
+            g_data['mond_upsilon_disk'] = Upsilon_disk
+            g_data['mond_upsilon_bulge'] = Upsilon_bulge
             mond_disk_ratio = mond_bulge_ratio = 1.0
         V_bar_sq = np.clip(mond_disk_ratio * V_disk_ms**2 + mond_bulge_ratio * V_bul_ms**2 + V_gas_ms * np.abs(V_gas_ms), 0, None)
         g_N = np.zeros_like(R_m_obs)
@@ -766,7 +770,12 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             
             plt.figure(figsize=(9, 6))
 
-            plt.plot(g['R_grid_kpc'], V_tot_final_grid_kms, 'r-', linewidth=2, label='baryons + dm')
+            # baryons + dm only over the observed range, R_min to R_max, with the ends put on exactly
+            R_min_kpc, R_max_kpc = g['R'][0], g['R'][-1]
+            inside = (g['R_grid_kpc'] > R_min_kpc) & (g['R_grid_kpc'] < R_max_kpc)
+            R_tot_plot = np.concatenate(([R_min_kpc], g['R_grid_kpc'][inside], [R_max_kpc]))
+            V_tot_plot = np.interp(R_tot_plot, g['R_grid_kpc'], V_tot_final_grid_kms)
+            plt.plot(R_tot_plot, V_tot_plot, 'r-', linewidth=2, label='baryons + dm')
             plt.plot(g['R_grid_kpc'], V_dm_final_grid_kms, 'm--', label=f'dark mass (dm)', linewidth=0.8)
             plt.plot(g['R_grid_kpc'], g['Vgas_test_grid_kms'], 'g', label="gas (as used)", linewidth=0.5)
             plt.plot(g['R_grid_kpc'], g['Vgas_test_inDisk_grid_kms'], 'cyan', label="gas (inDisk)", linestyle='dotted', linewidth=0.9)
@@ -789,7 +798,10 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             max_r = max(g['R'])
             plt.xlim(0.0, max_r + max_r*0.02) 
             if mond_upsilon_file is not None:
-                plt.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label=rf"MOND ($\Upsilon_f$:{g['mond_upsilon_factor']:.2f})")
+                mond_label = rf"MOND $\Upsilon_*$:{g['mond_upsilon_disk']:.2f}"
+                if np.any(g['Vbul'] > 0):
+                    mond_label += rf" $\Upsilon_b$:{g['mond_upsilon_bulge']:.2f}"
+                plt.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label=mond_label)
             elif not use_core_gas_file:
                 plt.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label='MOND')
         
@@ -816,7 +828,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
 
         plt.xlabel('Predicted Velocity (km/s)', fontsize=12)
         plt.ylabel('Observed Velocity (km/s)', fontsize=12)
-        plt.title(f'Global Fit: Dark Mass Theory on SPARC Dataset\n(Total Points = {len(all_V_obs)}, Universal P = {best_global_P:.2f} W)', fontsize=14)
+        k_global = best_global_P/ATOMIC_UNIT_POWER_W
+        plt.title(f"Global Fit\n(k = {'0' if k_global == 0 else f'{k_global:.2f}'})", fontsize=14)
         plt.legend(fontsize="small")
         plt.grid(True)
         plt.axis('equal')
@@ -892,7 +905,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
 
         plt.ylabel('Observed Acceleration $g_{obs}$ (m/s$^2$)', fontsize=12)
         plt.xlabel('Predicted Acceleration $g_{pred}$ (m/s$^2$)', fontsize=12)
-        plt.title(f'Global Fit: Dark Mass vs Observed Acceleration\n(Total Points = {len(all_g_obs)}, Universal P = {best_global_P:.2f} W)', fontsize=14)
+        k_global = best_global_P/ATOMIC_UNIT_POWER_W
+        plt.title(f"Global Fit\n(k = {'0' if k_global == 0 else f'{k_global:.2f}'})", fontsize=14)
         plt.legend(fontsize="small", loc="upper left")
         plt.grid(True, which="major", ls="--", alpha=0.5)
 

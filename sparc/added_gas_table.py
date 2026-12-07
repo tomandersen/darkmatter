@@ -296,7 +296,7 @@ def make_graphs(rows):
     fig, ax = new_axes(f"Lelli total mass ({unit})", r"Baryon fraction inside $R_{200}$",
                        "Baryon fraction vs observed baryons")
     ax.set_yscale("linear")
-    ax.set_ylim(0, 1)
+    ax.set_ylim(0, 0.3)
     points(ax, mass, (mass + added_r_200) / total)
     ax.axhline(COSMIC_BARYON_FRACTION, color=INK, linewidth=0.9, linestyle="--", zorder=2)
     ax.annotate(f"cosmic mean {COSMIC_BARYON_FRACTION}", (ax.get_xlim()[0], COSMIC_BARYON_FRACTION),
