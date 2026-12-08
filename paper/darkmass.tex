@@ -97,7 +97,7 @@ Knowing the correct gas densities in studied galaxies is central to the testing 
     \qquad
 \end{equation}
 
-	where $n_{\text{0,CGM}} = 5.4e-4\ \text{cm}^-3$ is central particle density. The  gas is assumed ionized, with a mass density of 0.6 proton masses per particle. The scaling radius, $r_{\text{c,CGM}}$ is calculated with Lelli \citeyear{lelliSPARCMassModels2016} data: (so $\Upsilon = 1$ and no 1.33 helium factor is added to the HI: 
+	where $n_{\text{0,CGM}} = 5.4 \times 10^{-4} \text{cm}^{-3}$ is central particle density. The  gas is assumed ionized, with a mass density of 0.6 proton masses per particle. The scaling radius, $r_{\text{c,CGM}}$ is calculated with Lelli \citeyear{lelliSPARCMassModels2016} data: (so $\Upsilon = 1$ and no 1.33 helium factor is added to the HI: 
 	
 	\begin{equation}
 r_{c,\text{CGM}} = 12\,\text{kpc}\left(\frac{M_\text{gal}}{10^{11}\,M_\odot}\right)^{1/3}
@@ -123,38 +123,26 @@ r_{c,\text{core}} = 5\,\text{kpc}\left(\frac{M_\text{gal}}{10^{11}\,M_\odot}\rig
 
 
 
-Where $n_{\text{core}}(r)$ is the added density of gas at the spherical radius r. $n_{\text{0,core}}$ is the central
-particle density, $\beta_{\text{core}} = 1.5$.
+Where $n_{\text{core}}(r)$ is the added density of gas at the spherical radius r. $n_{\text{0,core}}$ is the fitted central
+particle density which varies. $\beta_{\text{core}} = 1.8928$ is fitted to the data (same value used in entire work).
 
 Whether the core gas is a physically reasonable addition to each galaxy is not determined. It can be seen in many of the individual 175 galaxies that the addition of the core gas makes the total gas behave smoothly towards the galactic centre, instead of stopping as the HI gas does. 
 
-The core gas is added radially, paying no attention to the galaxy thickness. We add ionized gas into galaxies based on a fit, either on a galaxy by galaxy basis, or by finding a single best fit parameter for all galaxies.
-
-It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation}), as the dark matter equation (\ref{mainEquation}) is non linear in density.   
-	
-\subsubsection{LIKELY REMOVE stuff below here. }
-
-	
-	In SPARC, this gas is assumed to be a small portion of the stellar mass. This assumption will not work for our model, as we require gas particle densities.  \citeauthor{saintongeColdInterstellarMedium2022} (\citeyear{saintongeColdInterstellarMedium2022}):
-		\begin{quotation}
-		The values of Hi and H2 imply that, overall, the molecular-to-atomic gas abundance ratio in the local Universe is 14.4\%.
-		\end{quotation}
-	\item \textbf{Others}: Stellar winds, star forming regions, galactic precipitation, etc. 
-	\item \textbf{Ionized gas}: Ionized gas is basically everywhere in galaxies, as some density.   
+The core gas is added radially, paying no attention to galaxy thickness. We add ionized gas into galaxies based on a fit, either on a galaxy-by-galaxy basis, or by finding a single best-fit parameter for all galaxies.
 \end{itemize}
 
-equation (\ref{mainEquation}) has no reference to baryons, ionized gas should therefore 'count twice', due to the free electrons. We consider this effect, which makes the particles we add have a mass of about 0.6 proton masses on average. This means that most of the gas we are adding is ionized. Consider that by volume, the centres of galaxies are mostly ionized gas, and that the unionized gas mass is included in the $\Upsilon_{*}$ ratio in the core region. The CGM is also ionized, especially by volume. We sometimes add some extra ionized gas into (mostly) the core regions of galaxies. (See section \ref{sec:meth}). 
+It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation}), as the dark matter equation (\ref{mainEquation}) is non-linear in density. Equation (\ref{mainEquation2}) also refers to particle count. The gas we add is ionized gas with helium, so we assume the average mass per particle is $0.6 m_p$. 
 
 \section{Methodology} \label{sec:meth}
 In this paper, references to 'Lelli' are referring to the \textit{Lelli, McGaugh, and Schombert - SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves.} \citep{lelliSPARCMassModels2016}. When we refer to Lelli in prose or in graphs, we are using unmodified data from that paper. 
 
-We perform 4 runs of our model, each run is over all 175 galaxies. 
+We perform 4 runs of our model, each run is over all 175 galaxies. We chose not to use the Lelli quality rating, nor other criteria to eliminate galaxies from the fitted sample. 
 
 \begin{itemize}
 	\item \label{Test/Newton}\textbf{Newton}: A check on our model. No added gas, no added dark matter.  	
-	\item \label{bestk}\textbf{No added gas, dark matter}: A fit to determine the best scaling factor $k$, using only the gas in SPARC dataset, and equation (\ref{mainEquation}).
-	\item \label{coregasglobal}\textbf{Core Gas Global}: a single global parameter is used to add gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters). CGM gas is added.
-	\item \label{coregasindividual}\textbf{Core Gas Individual}: $k$ from the previous fit is used, and then each galaxy is fitted with one parameter, the amount of core gas to add. (1 + 175 parameters, $n_{0,\text{core},i}$). CGM gas is added.
+	\item \label{bestk}\textbf{No added gas}: A fit to determine the best scaling factor $k$, using only the gas in SPARC dataset, and equation (\ref{mainEquation}).
+	\item \label{coregasglobal}\textbf{Add gas}: a single global parameter is used to add gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters). CGM gas is added.
+	\item \label{coregasindividual}\textbf{Add gas fit}: $k$ from the previous fit is used, and then each galaxy is fitted with one parameter, the amount of core gas to add. (2 + 175 parameters, $n_{0,\text{core},i}$). CGM gas is added.
 \end{itemize}
 
 \subsubsection{Stellar Mass Luminosity Ratio}
@@ -174,55 +162,75 @@ The gravitational contribution of a razor-thin exponential disk can be computed 
 \end{quotation}
 
 
-We thus wrote a python program to determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark matter from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with a few million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an $R, \Phi, Z$ position, a density of particles, and a volume. With the data at hand, the layout of baryons and dark matter is always cylindrically symmetric, but our 3D grid model has the capability to use heterogeneous data, as that becomes available \citep{lelliTestingDarkMatter2026}. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the millions of individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the Lelli \citep{lelliSPARCMassModels2016}. An exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$, as in Lelli is used. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas — whether in or outside of the disk — will contribute to acceleration and mass. 
+We thus wrote a python program to determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark matter from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with about a million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an $R, \Phi, Z$ position, a density of particles, and a volume. With the data at hand, the layout of baryons and dark matter is always cylindrically symmetric, but our 3D grid model has the capability to use heterogeneous data, as that becomes available \citep{lelliTestingDarkMatter2026}. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the millions of individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the Lelli \citep{lelliSPARCMassModels2016}. An exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$, as in Lelli is used. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas — whether in or outside of the disk — will contribute to acceleration and mass. 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\columnwidth]{NGC0300_gas_heatmap.png}
-\caption{Gas density plot for NGC 300. The galaxy has an additional $0.9cm^{-3} $ gas particles added at the core, plus a CGM gas halo. The CGM halo extends far beyond the diameter shown here, which is 1.1 times $R_{max}$.}
+\includegraphics[width=0.75\columnwidth]{ESO116-G012_gas_heatmap.png}
+\caption{Gas density plot for ESO116-G012. Our fitting routine added 12\% of the Lelli baryonic mass to the galaxy as ionized core and CGM gas to $R_{\text{max}}$. The CGM halo extends far beyond the diameter shown here, which is 1.1 times $R_{\text{max}}$.}
 \label{fig:ngc300_gas}
 \end{figure}
 
 
 \subsection{Error and $\chi^2$ fitting}
-The SPARC data include errors in the observed rotation velocities, but the errors in the other parameters are unknown and uncertain. For instance errors in inclination directly affect the reported $V_{obs}$, and gas density errors effect the $V_{gas}$, etc. In \citep{liFittingRadialAcceleration2018} , the authors fit the 175 SPARC galaxies individually, with up to 4 free parameters per galaxy. Many of the best fit parameters such as inclination are a factor of 2 or more away from accepted values. This is an indication of the uncertainty in the physical layout of our galactic neighbours. 
+The SPARC data include errors in the observed rotation velocities, but the errors in the other parameters are unknown and uncertain. For instance, errors in inclination directly affect the reported $V_{obs}$, and gas density errors effect the $V_{gas}$, etc. In \citep{liFittingRadialAcceleration2018}, the authors fit the 175 SPARC galaxies individually, with up to 4 free parameters per galaxy. Many of the best fit parameters such as inclination are a factor of 2 or more away from accepted values. This is an indication of the uncertainty in the physical layout of our galactic neighbours. 
 
-To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{tot}$. If an error is not assumed, fitting algorithms will pour their effort into minimizing the error on a few of the galaxies that have a large number of highly accurate $V_{obs}$. Our model also magnifies uncertainties in gas densities. We note that changing the assumed error on baryon derived velocities by doubling the 15\% or halving it only made very small changes to the derived fit parameters. Also:\citep{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.   
+To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{tot}$. If an error is not assumed, fitting algorithms will pour their effort into minimizing the error on the small number of galaxies that have a large number of highly accurate $V_{obs}$. Our model also magnifies uncertainties in gas densities. We note that changing the assumed error on baryon derived velocities by doubling the 15\% or halving it only made very small changes to the derived fit parameters. Note:\citep{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.   
 
 In addition to this $\chi^2$ fitting algorithm, other fitting measures were tested (such as linear deviation), but the overall results only changed best fit parameters by a small amount. 
 
-Error results are shown as per point only, as the measurements of both velocity and baryon density are highly self-correlated, so Chi-square per degree of freedom is not an appropriate metric. 
+Error results are shown as per data point only, as the measurements of both velocity and baryon density are highly self-correlated, so Chi-square per degree of freedom is not an appropriate metric. 
 
 \section{Results} \label{sec:results}
-A selection of graphs is shown here. Many more are available in the online public data repository. 
+We found that when we added gas using either 2 global parameters or by adding a single parameter for each galaxy, our fit was comparable to MOND fits with the same parameter counts. See table \ref{tab:fit_table}.
+A selection of graphs is shown here. Many more, (including all 175 galaxy rotation curves) for run of our model more are available in the online public data repository. 
+
+\begin{table}
+  \centering
+  \caption{}
+  \caption{\textbf{Fitting results:} 'params' is a count of the fitting params for each run. $k$ is the best fit value for equation (\ref{mainEquation}). The Chi - squared per point is the total Chi - square for each fit, divided by 3391, which is the number of points fitted.}
+  \label{tab:fit_table}
+  \begin{tabular}{lcccc}
+    \hline
+    Model & params & $k$ & $\chi^2/\text{pt}$  & $\chi^2/\text{pt}$ (MOND) \\
+    \hline
+    Newton & 0 & - & 22.2 & - \\
+    No added gas & 1 & 1.41 & 3.21 & 1.23 \\
+    Add gas & 2 & 0.67 & 1.43 & 1.23 \\
+    Add gas fit & 177 & 0.67 & 0.59 & 0.65 \\
+    \hline
+  \end{tabular}
+\end{table}
+
 
 \begin{figure*}
 \centering
 \includegraphics[width=2.1\columnwidth]{all/accel_panels.png}
-\caption{All 4 fits - Newton (no dark matter), No added gas, ($k$ = 1.41), Add gas globally, Individual best fit for added gas. All 3391 SPARC data points are plotted. The acceleration implied by the observed velocity $V_{obs}$ is on the vertical axis, the x axis has the predicted acceleration from baryons + the dark matter added by the model introduced in this paper. The dashed line is a Newtonian expectation. The colour indicates point density, to aid in visualization.}
+\caption{All 4 fits, each with all 3391 SPARC data points. \textbf{1) Newton} - note the deviation from the dashed Newton line as accelerations drop below $10^{-10} m/s$. \textbf{2) No added gas} - here we treat the SPARC data as complete, and solve for k from equation (\ref{mainEquation}) obtaining $k = 1.44$. \textbf{3) Add gas} - a single global parameter added. \textbf{4) Add gas fit} - each galaxy is best fit for the central density of added gas. 
+ The acceleration implied by the observed velocity $V_{obs}$ is on the vertical axis, the x axis has the predicted acceleration from the Lelli baryons + any added gas + the dark matter added by the model introduced in this paper. The colour indicates point density, to aid in visualization.}
 \label{fig:global_accel}
 \end{figure*}
 
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_newton.png}
-\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_no_gas.png}
-\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_single.png}
-\includegraphics[width=0.8\columnwidth]{compare/NGC5985_dm_mass_variable_gas.png}
-\caption{NGC 5985 for all 4 fits. NGC 5985, is a quality '1' galaxy in the SPARC dataset. The MOND fit in d) is obtained by boosting the $\Upsilon$ mass to light ratio by a factor of 2.23. There is a lot of added core gas in d) as well. The Lelli gas disappears at about 12 kpc, and the in disk component of our core gas + Lelli (cyan) keeps the disk gas contribution to about $50 km/s$ until about 4 kpc. }
+\includegraphics[width=0.9\columnwidth]{compare/NGC5985_dm_mass_newton.png}
+\includegraphics[width=0.9\columnwidth]{compare/NGC5985_dm_mass_no_gas.png}
+\includegraphics[width=0.9\columnwidth]{compare/NGC5985_dm_mass_single.png}
+\includegraphics[width=0.9\columnwidth]{compare/NGC5985_dm_mass_variable_gas.png}
+\caption{NGC 5985 for all 4 fits. NGC 5985, is a quality '1' galaxy in the SPARC dataset. \textbf{Upper left: Newton} - a check on the model and code. The 'baryons + dm' line is right on top of the 'baryons (Lelli)' line as there is no dark matter added. \textbf{Upper right: No added gas} - our model is run on the SPARC HI gas only. \textbf{Lower left: Add gas} - gas is added to each galaxy, with the same central starting density of $0.75406\ \text{cm}{-3}$. \textbf{Lower right: Add gas fit} . In the case of NGC 5985, for both our fit and MOND, lots of extra mass was added - in the case of MOND - the mass to luminosity ratio of the stars more than doubled, while our model added (ionized) gas to a factor of 0.179 of the Lelli galaxy mass. The distribution of the added gas can be seen by comparing the \textit{gas (Lelli)} line to our \textit{gas (inDisk)} line, and the \textit{gas (as used)} lines. The gas our model added goes mostly in the core - below 12 kpc. Since we add gas in a spherically symmetric manner, the gas (as used) line is above the gas (inDisk) line. The MOND fit here is very similar to Li et al. \citeyear{liFittingRadialAcceleration2018}}.
 \label{fig:global_accel}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.8\columnwidth]{gallery/IC2574_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/UGC05721_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/NGC6503_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/NGC2976_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/NGC2403_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/UGC02885_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/ESO116-G012_dm_mass.png}
-\includegraphics[width=0.8\columnwidth]{gallery/UGC04483_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/IC2574_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/UGC05721_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/NGC6503_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/NGC2976_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/NGC2403_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/UGC02885_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/ESO116-G012_dm_mass.png}
+\includegraphics[width=0.9\columnwidth]{gallery/UGC04483_dm_mass.png}
 \caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  UGC 5721: dark matter dominated with a cuspy core. NGC 6503: an isolated dwarf. NGC 2976: shallow cored dark matter profile. NGC 2403: benchmark flat rotation curve.  UGC 2885: a Vera Rubin 1980 example. ESO116-G012: A test bed for dark matter. UGC 4483: gas dominated small and nearby. }
 \label{fig:global_accel}
 \end{figure*}
@@ -238,54 +246,24 @@ Images for each galaxy, detailed run statistics and more are available online: (
 \subsection{Newton run}
 With the SPARC gas recreated as a density, we ran our model over all 175 galaxies. As this run completely lacks our dark matter model, it serves as a baseline. A single example galaxy is shown in Figure \ref{fig:Newton}.
 
-
+\subsection{Rotation curve graphs}
+The value labelled ``added gas'' $f_{\text{add}}$ in each galaxy's plot title is the mass of all added gas
+inside $R_{\max}$, as a fraction of the galaxy's SPARC baryonic mass:
+\begin{equation}
+    f_{\text{add}} = \frac{0.6\,m_p \int_0^{R_{\max}} 4\pi r^2
+        \left[ n_{\text{core}}(r) + n_{\text{CGM}}(r) \right] dr}{M_b},
+\end{equation}
+\begin{equation}
+    M_b = 0.5\,L_{\text{disk}} + 0.7\,L_{\text{bulge}} + 1.33\,M_{\text{HI}},
+\end{equation}
+where $R_{\max}$ is the radius of the outermost point of the measured rotation curve, and the
+integral is over a sphere of that radius. The added gas is taken to be fully ionized hydrogen
+and helium, with a mean mass of $0.6\,m_p$ per particle, electrons included. $M_b$ is the
+galaxy's total baryonic mass from the SPARC $L_{[3.6]}$ and $M_{\text{HI}}$
+as from Lelli.
 
 \subsection{Best k}
-We calculated a dark matter for each cell by using our model on the supplied SPARC gas. The entire 175 galaxy set, with 3319 data points was fitted to obtain a best power.
-
-The fit generated one value, $k = blah$
-
-\subsection{Core Gas Global}
-In order to add a gas core to every galaxy in the dataset, we needed to scale the added gas to the mass and/or size of the galaxy. The additional gas is added
-via this formula:
-\begin{equation}
-    n_{\text{core}}(r) = n_0 \left[ 1 + \left( \frac{r}{f\,r_s} \right)^2 \right]^{-\beta}.
-    \qquad
-\end{equation}
-
-Where $n_{\text{core}}(r)$ is the added density of gas at the spherical radius r. $n_0$ is the central
-particle density, $\beta = 2.25$, $f = 2.5$, and
-$M_{\text{gal}} = \left( L_{[3.6]}/L_\odot + M_{\text{HI}}/M_\odot \right) M_\odot$ and: 
-\begin{equation}
-    r_s = 2\,\text{kpc} \left( \frac{M_{\text{gal}}}{10^{11}\,M_\odot} \right)^{1/3}.
-\end{equation}
-
-Note: $L_{[3.6]}$ and $M_{\text{HI}}$ are directly from SPARC database columns.
-
-The only free parameter is $n_0$. In this fit, a single best $n_0$ was found by minimizing the error while at the same time optimizing the scaling constant, $k$ to be near 1.  
- 
-Result:
-\begin{itemize}
-	\item chosen $k$: xxxx,
-	\item chosen core gas beta: xxxx,
-	\item chosen core gas factor xxxx:,
-	\item best fit $n_0$: $0.55 cm^{-3}$,
-	\item $\chi^2_{core\ gas} = xxx $ per point.
-\end{itemize}
-
-Thus there are 1 - 5 paramters added in total, depending on how one counts the gas addition equation parameters. 
-
-\subsection{Core Gas Individual}
-In this fit, we ran with the same parameters as the Core Gas Global fit, with the one difference being an optimizer on each galaxy, determining the best fit for $n_0$ for each of the 175 galaxies individually. The physical argument for adding 175 parameters to the fit, is that the unknown gas in a galaxy will naturally vary between individual galaxies. 
-\begin{itemize}
-	\item chosen k: xxxx,
-	\item chosen core gas beta: xxxx,
-	\item chosen core gas factor $f$: xxx,
-	\item best fit $n_0$: $\in [0, 6]cm^{-3}$,
-	\item $\chi^2_{each\ gas} = xxx $ per point.
-\end{itemize}
-
-
+We ran the 'Add gas' model in the python optimizer 'optuna', optimizing for the best fit while minimizing the amount of gas added. The best value of $k$ was chosen to be 0.67. In the no-gas fit, $k$ fit to 1.44, so our assumption for our model that $k \sim 1$ is reasonable. We decided to keep with 0.67 for our individual galaxy fits for simplicities sake.
 
 \subsection{The MOND fit}
 
@@ -307,32 +285,47 @@ Result:
 	\item $\chi^2_{MOND} = 50 $ per point.
 \end{itemize}
 
+In the run 'Add gas' - MOND was fitted to the data similarly to Lelli, with $\Upsilon_* = 0.5$ and $\Upsilon_{\text{bulge}} = 0.7$. In the run 'Add gas fit' we fit with one MOND parameter per galaxy, a scaling factor $f_i$ on the mass to light ratio, so $\Upsilon_* = f_i 0.5$ and $\Upsilon_{\text{bulge}} = f_i 0.7$. That kept the free parameter count the same for both fits. Only 32 of the 175 galaxies in SPARC use a bulge at all.
+
+\section{Our Halo model}
+We added a CGM halo to our model to determine if a reasonable CGM halo of gas would affect the rotation curve fitting inside $R_\text{max}$ it did not. We ran all fits with and without the CGM gas and the rotation curve. $\chi^2/\text{pt}$ for instance in the Add gas fit run went from $0.59$ with CGM gas to $0.58$ without it. 
+
+We also added the CGM halo to determine if we could generate appropriately massed halos of dark matter for the SPARC galaxies. 
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{halo/3_total_r200_vs_lelli_mass.png}
+\caption{The total mass inside $R_{200}$ vs the Lelli mass for all 175 galaxies.}
+\label{fig:halo_total}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{halo/4_baryon_fraction_vs_lelli_mass.png}
+\caption{The baryon fraction of the mass inside $R_{200}$ vs the Lelli mass for all 175 galaxies.}
+\end{figure}
+
+We list in this table the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location. 
+\begin{table}
+  \centering
+  \caption{}
+  \caption{\textbf{Example halo masses:} 'params' is a count of the fitting params for each run. $k$ is the best fit value for equation (\ref{mainEquation}). The Chi - squared per point is the total Chi - square for each fit, divided by 3391, which is the number of points fitted.}
+  \label{tab:fit_table}
+  \begin{tabular}{lcccc}
+    \hline
+    Galaxy & params & $k$ & $\chi^2/\text{pt}$  & $\chi^2/\text{pt}$ (MOND) \\
+    \hline
+    Newton & 0 & - & 22.2 & - \\
+    No added gas & 1 & 1.41 & 3.21 & 1.23 \\
+    Add gas & 2 & 0.67 & 1.43 & 1.23 \\
+    Add gas fit & 177 & 0.67 & 0.59 & 0.65 \\
+    \hline
+  \end{tabular}
+\end{table}
+ 
 
 
 
-We run our python program with SPARC data as given, then adding dark matter as a function of the SPARC gas density. 
-
-
-\subsection{The Universal Scaling Model}
-The local dark matter density ($\rho_{\text{dm}}$) is assumed to follow a geometric power-law relation:
-\begin{equation}
-\rho_{\text{dm}} = P/c^3 \cdot n_b^{2/3},
-\end{equation}
-where $n_b$ represents the local volumetric baryon density (calculated here from the raw SPARC neutral hydrogen gas profiles), and $P$ is a universal invariant constant across all systems, determined by a best fit to the SPARC data.  Our best fit of the parameter $P$ is: 
-
-\begin{equation}
-P \approx 59\ Watts.
-\end{equation}
-
-
-\subsection{Statistical Optimization via Least Absolute Deviations (LAD)}
-Because galactic rotation curve data points exhibit localized spatial dependencies (e.g., radial proximity within individual galaxies sharing systematic streaming motions or beam smearing), traditional ordinary least squares ($\chi^2$) approaches can be disproportionately skewed by local outliers. We instead evaluate the goodness-of-fit using the Least Absolute Deviations (LAD) framework. 
-
-The global model parameters are optimized by directly minimizing the total absolute residual sum of the observed ($V_{\text{obs}}$) and predicted ($V_{\text{pred}}$) rotation velocities across the entire ensemble of $N = 3,391$ data points:
-\begin{equation}
-\text{Total LAD} = \sum_{i=1}^{N} |V_{\text{obs}, i} - V_{\text{pred}, i}|
-\end{equation}
-The resulting model fit is characterized via the Mean Absolute Error (MAE), defined as $\text{MAE} = \text{Total LAD} / N$, providing a, velocity-space measure of global model precision in units of km/s.
 
 \section{Python code description} \label{sec:python}
 
