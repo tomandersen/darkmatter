@@ -232,7 +232,7 @@ A selection of graphs is shown here. Many more, (including all 175 galaxy rotati
 \includegraphics[width=0.9\columnwidth]{gallery/ESO116-G012_dm_mass.png}
 \includegraphics[width=0.9\columnwidth]{gallery/UGC04483_dm_mass.png}
 \caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  UGC 5721: dark matter dominated with a cuspy core. NGC 6503: an isolated dwarf. NGC 2976: shallow cored dark matter profile. NGC 2403: benchmark flat rotation curve.  UGC 2885: a Vera Rubin 1980 example. ESO116-G012: A test bed for dark matter. UGC 4483: gas dominated small and nearby. }
-\label{fig:global_accel}
+\label{fig:gallery}
 \end{figure*}
 
 
@@ -290,7 +290,7 @@ In the run 'Add gas' - MOND was fitted to the data similarly to Lelli, with $\Up
 \section{Our Halo model}
 We added a CGM halo to our model to determine if a reasonable CGM halo of gas would affect the rotation curve fitting inside $R_\text{max}$ it did not. We ran all fits with and without the CGM gas and the rotation curve. $\chi^2/\text{pt}$ for instance in the Add gas fit run went from $0.59$ with CGM gas to $0.58$ without it. 
 
-We also added the CGM halo to determine if we could generate appropriately massed halos of dark matter for the SPARC galaxies. 
+Another goal of adding the CGM was to determine if we could generate appropriately massed halos of dark matter for the SPARC galaxies, using equation (\ref{mainEquation}). 
 
 \begin{figure}
 \centering
@@ -305,23 +305,30 @@ We also added the CGM halo to determine if we could generate appropriately masse
 \caption{The baryon fraction of the mass inside $R_{200}$ vs the Lelli mass for all 175 galaxies.}
 \end{figure}
 
-We list in this table the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location. 
-\begin{table}
+We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location.
+\begin{table*}
   \centering
-  \caption{}
-  \caption{\textbf{Example halo masses:} 'params' is a count of the fitting params for each run. $k$ is the best fit value for equation (\ref{mainEquation}). The Chi - squared per point is the total Chi - square for each fit, divided by 3391, which is the number of points fitted.}
-  \label{tab:fit_table}
-  \begin{tabular}{lcccc}
+  \caption{\textbf{Halo masses for the gallery galaxies} (Fig.~\ref{fig:gallery}). Masses are in $10^9\,M_\odot$. $M_\text{DM}(R_{200})$ is the dark matter mass inside $R_{200}$ from our 'Add gas fit' run: the dark matter that equation (\ref{mainEquation}) generates from the Lelli gas and our added core and CGM gas. $R_{200}$ is the radius within which the mean density of all matter (baryons and dark matter) is $200\rho_\text{crit}$, with $H_0 = 71$ km s$^{-1}$ Mpc$^{-1}$. The literature values are dark matter halo masses $M_{200}$ from rotation curve fits, for a cuspy NFW halo or the cored DC14 halo. \citet{liHaloMassFunction2019} take the DC14 halo masses from the fits of \citet{liConstantCharacteristicVolume2019} and fit NFW halos the same way; both impose $\Lambda$CDM priors (the abundance-matching stellar mass--halo mass relation and a mass--concentration relation) and take $H_0 = 73$. \citet{postiPeakStarFormation2019} impose only a mass--concentration prior and take $H_0 = 67.66$; their errors are 16th--84th percentiles. --: galaxy not in that sample.}
+  \label{tab:halo_masses}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{lcccccc}
     \hline
-    Galaxy & params & $k$ & $\chi^2/\text{pt}$  & $\chi^2/\text{pt}$ (MOND) \\
+     & & & This work & \multicolumn{3}{c}{Literature $M_{200}$} \\
+    \cline{5-7}
+    Galaxy & $R_\text{max}$ & $R_{200}$ & $M_\text{DM}(R_{200})$ &\multicolumn{2}{c}{\citet{liHaloMassFunction2019}} & \citet{postiPeakStarFormation2019} \\
+     & (kpc) & (kpc) & & NFW & DC14 & NFW \\
     \hline
-    Newton & 0 & - & 22.2 & - \\
-    No added gas & 1 & 1.41 & 3.21 & 1.23 \\
-    Add gas & 2 & 0.67 & 1.43 & 1.23 \\
-    Add gas fit & 177 & 0.67 & 0.59 & 0.65 \\
+    IC 2574 & 10.23 & 65.03 & 30.1 & $195^{+29}_{-25}$ & $98^{+14}_{-13}$ & -- \\
+    UGC 5721 & 6.74 & 55.84 & 18.9 & $62^{+12}_{-10}$ & $63.1^{+11.0}_{-9.4}$ & $81^{+89}_{-33}$ \\
+    NGC 6503 & 23.5 & 121.4 & 199 & $174^{+12}_{-12}$ & $186^{+9}_{-8}$ & $191^{+39}_{-28}$ \\
+    NGC 2976 & 2.27 & 72.51 & 42.3 & $135^{+27}_{-23}$ & $151^{+31}_{-25}$ & -- \\
+    NGC 2403 & 20.87 & 120.6 & 194 & $251^{+31}_{-27}$ & $245^{+24}_{-22}$ & $251^{+58}_{-37}$ \\
+    UGC 2885 & 74.07 & 374.3 & 5830 & $4680^{+1210}_{-960}$ & $5200^{+1400}_{-1100}$ & $4200^{+2000}_{-1100}$ \\
+    ESO116-G012 & 9.86 & 88.19 & 75.8 & $309^{+63}_{-52}$ & $219^{+38}_{-33}$ & $520^{+600}_{-220}$ \\
+    UGC 4483 & 1.21 & 17.98 & 0.626 & $10.5^{+2.1}_{-1.8}$ & $14.1^{+3.3}_{-2.6}$ & $2.0^{+3.5}_{-1.1}$ \\
     \hline
   \end{tabular}
-\end{table}
+\end{table*}
  
 
 
