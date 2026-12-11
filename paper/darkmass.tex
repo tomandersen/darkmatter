@@ -1,6 +1,10 @@
 \documentclass[fleqn,usenatbib]{mnras}
 %\documentclass[twocolumn]{aastex63} %
 
+% remove these compression lines (faster in dev)
+%\pdfcompresslevel=0 
+%\pdfobjcompresslevel=0
+
 % MNRAS requires these font packages to look correct:
 \usepackage{newtxtext,newtxmath}
 \usepackage[T1]{fontenc}
@@ -11,7 +15,7 @@
 
 \graphicspath{{./images/}}
 
-\title[A One to One Mapping of Baryons to Dark Matter]{Dark Matter from Baryon Density}
+\title[A One to One Mapping of Baryonic to Dark Matter]{Dark Matter from Baryon Density}
 
 % ORCID 0000-0003-1614-4124: mnras.cls has no ORCID field; it is entered in the submission system.
 \author[T. C. Andersen]{Thomas C. Andersen$^{1}$\\
@@ -21,7 +25,7 @@ $^{1}$nSCIr, Ontario, Canada}
 
 \pubyear{2026}
 
-\begin{document}
+\begin{document} 
 
 \label{firstpage}
 \pagerange{\pageref{firstpage}--\pageref{lastpage}}
@@ -38,14 +42,13 @@ dark matter -- galaxies: kinematics and dynamics -- galaxies: haloes
 \section{Existing Dark Matter Models} \label{sec:intro}
 
 
-\subsection{$\Lambda$CDM} \label{subsec:lcdm}
-The standard cosmological paradigm ($\Lambda$CDM), includes a particle based model of Cold Dark Matter (CDM). The current status of CDM is outlined in for example Bullock and Michael Boylan-Kolchin \citep{Bullock2017} and Peebles \citep{peeblesStatusLCDMTheory2025}. More critical appraisals come from Kroupa \citep{kroupaManyTensionsDarkmatter2023} and Famaey and McGaugh \citep{famaeyChallengesLCDMMOND2013}.  
+\subsection{$\Lambda$CDM} \label{subsec:lcdm} 
+The standard cosmological paradigm ($\Lambda$CDM), includes a particle based model of Cold Dark Matter (CDM). The current status of CDM is outlined in for example Bullock \& Michael Boylan-Kolchin \citeyear{Bullock2017} and Peebles \& Phillip \citeyear{peeblesStatusLCDMTheory2025}. More critical appraisals come from Kroupa et al. \citeyear{kroupaManyTensionsDarkmatter2023} along with Famaey \& McGaugh \citeyear{famaeyChallengesLCDMMOND2013}.  
 
 \subsection{Modified Newtonian Dynamics (MOND)} \label{subsec:mond}
-Instead of dark matter, MOND posits that the force of gravity needs altering at acceleration scales at and below $10^{-10} m/s$. Initially, this acceleration scale was found by studying galaxy dynamics, but further investigation has led to success in predicting early JWST observed galaxy formation, etc \citep{banikGalacticBarsHubble2022}. Also see \citep{Lelli2017}.
+Instead of dark matter, MOND posits that the force of gravity needs altering at acceleration scales at and below $10^{-10} m/s$. Initially, this acceleration scale was found by studying galaxy dynamics, but further investigation has led to success in predicting early JWST observed galaxy formation, etc. See  Banik \& Zhao \citeyear{banikGalacticBarsHubble2022} and \citep{Lelli2017}.
 
-\subsection{A Gas - Dark Matter Connection?} \label{subsec:hints} Hoekstra, van Albada  and Sancisi \citep{hoekstraApparentCouplingNeutral2001} noted the connection between HI gas and dark matter. They found scaling the gas mass by a factor of 5 to 20 resulted in rotation curves that fit the data on 24 galaxies. They note they don't have a mechanism for this observation. A decade later  
- \citep{swatersLinkBaryonicMass2012} re evaluated the gas - dark matter relationship across more galaxies. Swaters also discusses other works on this topic.   Lelli\citep{lelliGasDynamicsDwarf2022} studies gas and other baryon connections to rotation curves,  that: 
+\subsection{A Gas - Dark Matter Connection?} \label{subsec:hints} Hoekstra, van Albada \& Sancisi \citeyear{hoekstraApparentCouplingNeutral2001} noted the connection between HI gas and dark matter. They found scaling the gas mass by a factor of 5 to 20 resulted in rotation curves that fit the data on 24 galaxies. They note they don't have a mechanism for this observation. A decade later Swaters et al. \citeyear{swatersLinkBaryonicMass2012} re evaluated the gas - dark matter relationship across more galaxies. Swaters also discussed other works on this topic.   Lelli \citep{lelliGasDynamicsDwarf2022} studies gas and other baryon connections to rotation curves, noting: 
 \begin{quotation}
 	When high-resolution and high-sensitivity data are available, rotation curves can display characteristic kpc-scale features that usually correspond to analogous features in the baryonic mass profiles \citep{sancisiVisibleMatterDark2004}.
 \end{quotation} 
@@ -57,30 +60,28 @@ The model we present here is in this category.
 
 We assume that the density of dark matter is predicted by: 
 \begin{equation} \label{mainEquation}
-    \rho_{\text{dm}} =k\frac{m_e \alpha^2}{ a_B d^2},
+    \rho_{\text{dm}} =k\frac{m_e \alpha^2}{ a_B d^2}, 
     \qquad
 \end{equation}
-where $k$ is a scaling constant near one, $d$ is the mean particle spacing in normal matter, $a_B$ is the Bohr radius, $\alpha$ is the fine structure constant, and $m_e$ the electron mass. We refer to particles in the sense that an ionized hydrogen atom would count as two particles, in other words every particle takes part. We assume that this dark matter has a negligible effect on individual particle dynamics (other than gravitationally).
+where $k$ is a scaling constant near one, $d$ is the mean particle spacing in normal matter, $a_B$ is the Bohr radius, $\alpha$ is the fine structure constant, and $m_e$ the electron mass. We refer to particles in the sense that an ionized hydrogen atom would count as two particles, in other words every particle takes part. We assume that this dark matter has a negligible effect on individual particle dynamics, other than gravitationally.
 
 Equation (\ref{mainEquation}) can be also be written as 
 \begin{equation} \label{mainEquation2}
     \rho_{\text{dm}} =k  \frac{\alpha^3 m_e^2 c}{\hbar}n^{2/3},
 \end{equation}
 
-where $1/d^2$ is now written as  $n^{2/3}$, where $n$ is the number density of matter particles. Thus, as a gas becomes more rarefied, the amount of dark matter generated by our model as compared to the density of the particles increases. In fact, it increases without limit (similarly to some dark matter halo profiles). This is an issue for intergalactic levels of particle densities, so for densities less than $n_{cut} = 10^{-5}/cc$ we turn off the effect with an exponential switch: $e^{-(n_{cut}/n)^2}$. This cutoff factor has no effect on galactic rotation curve fitting, but is used to turn off our model at the halo - intergalactic boundary near $R_{200}$. The physical justification for this (if there is one), is that $n_{cut}$ is about where gas particles stop behaving like a gas and are instead fully ballistic.  
+where $n$ is the number density of matter particles, so $1/d^2$ is now written $n^{2/3}$. Thus, as a gas becomes more rarefied, the amount of dark matter generated by our model as compared to the density of the particles increases. In fact, it increases without limit (similarly to some dark matter halo profiles). This is an issue for intergalactic levels of particle densities, so for densities less than $n_{\mathrm{cut}} = 10^{-5}\ \mathrm{cm}^{-3}$ we turn off the effect with an exponential switch: $e^{-(n_{\mathrm{cut}}/n)^2}$. This cutoff factor has no effect on galactic rotation curve fitting, but is used to turn off our model near the halo - intergalactic boundary near $R_{200}$. The physical justification for this (if there is one), is that $n_{\mathrm{cut}}$ is about where gas particles stop behaving like a gas and are instead fully ballistic.  
 
-With $k \approx	1$, a gas with a particle number density of $10^{-5}cm^{-3}$ would have a dark matter density of about $0.5 m_p cm^{-3}$, which is 150 times that of the gas itself, while a particle density of $100 cm^{-3}$ results in dark matter being about equal to the mass density of a gas. Equation (\ref{mainEquation}) might even hold in the everyday matter around us, for example for water,  equation (\ref{mainEquation}) would add about 0.001g to 0.1g to a ton of water, depending on how particle density in interpreted.  
+With $k \approx	1$, a gas with a particle number density of $10^{-5}cm^{-3}$ would have a dark matter density of about $0.5\ m_\mathrm{p}\ \mathrm{cm}^{-3} $, which is 150 times that of the gas itself, while a particle density of $100\ \mathrm{cm}^{-3}$ results  in dark matter being about equal to the mass density of a gas. Equation (\ref{mainEquation}) might even hold in the everyday matter around us, for example for water,  equation (\ref{mainEquation}) would add about 0.001g to 0.1g to a ton of water, depending on how particle density is interpreted.  
 
 \subsection{Our model with SPARC data}
 
-Following Lelli \citeyear{lelliSPARCMassModels2016}, the rotation velocity of stars or gas around a galaxy at a given radius , $r$ is, in our model:
+Following Lelli \citeyear{lelliSPARCMassModels2016}, the rotation velocity of stars or gas around a galaxy at a given radius, $r$ is, in our model:
   
-
-
 \begin{equation} \label{lelliVelocity}
 	V^2_{\text{tot}}(r) = \Upsilon_* V^2_{\text{*}}(r) + \Upsilon_{\text{bul}} V^2_{\text{bul}}(r) + |V_{\text{g}}(r)|V_{\text{g}}(r) + V^2_{\text{dm}}(r).
 \end{equation}
-$\Upsilon$ is the mass to luminosity ratio. We simply set $\Upsilon_* = 0.5$ and $\Upsilon_{\text{bul}} = 0.7 $ for  all of our fits, which are the same values as in Lelli, \citeyear{lelliSPARCMassModels2016}. The gas velocity is determined by our gas density calculations where we add gas to the galaxies as detailed in this work.   
+$\Upsilon$ is the mass to luminosity ratio. We simply set $\Upsilon_* = 0.5$ and $\Upsilon_{\text{bul}} = 0.7 $ for  all of our fits, which are the same values as in Lelli  \citeyear{lelliSPARCMassModels2016}. The gas velocity is determined by our gas density calculations where we add gas to the galaxies as detailed in this work.   
 
 \subsubsection{Stars in SPARC}
 We use the same equation (\ref{lelliVelocity}) and data as Lelli \citeyear{lelliSPARCMassModels2016} to  add the contribution from stars and bulge. 
@@ -90,14 +91,14 @@ Knowing the correct gas densities in studied galaxies is central to the testing 
 
 
 \begin{itemize}
-	\item \textbf{CGM gas}: We use a CGM which follows a $\beta$ model \citep{cavaliereXraysHotPlasma1976} with $\beta$ = 0.5, as observed for the Milky Way hot halo \citep{bregmanExtendedDistributionBaryons2018}:
+	\item \textbf{Circumgalactic Medium (CGM) gas}: We use a CGM which follows a $\beta$ model as from \citep{cavaliereXraysHotPlasma1976} with $\beta$ = 0.5, as observed for the Milky Way hot halo \citep{bregmanExtendedDistributionBaryons2018}:
 
 \begin{equation}
     n_{\text{CGM}}(r) = n_{\text{0,CGM}} \left[ 1 + \left( \frac{r}{r_{\text{c,CGM}}} \right)^2 \right]^{-3\beta_{\text{CGM}}/2}.
     \qquad
 \end{equation}
 
-	where $n_{\text{0,CGM}} = 5.4 \times 10^{-4} \text{cm}^{-3}$ is central particle density. The  gas is assumed ionized, with a mass density of 0.6 proton masses per particle. The scaling radius, $r_{\text{c,CGM}}$ is calculated with Lelli \citeyear{lelliSPARCMassModels2016} data: (so $\Upsilon = 1$ and no 1.33 helium factor is added to the HI: 
+	$n_{\text{0,CGM}} = 5.4 \times 10^{-4} \text{cm}^{-3}$ is central particle density. The  gas is assumed to ba ionized hydrogen + helium mix, with a mass density of  $0.6\ m_\mathrm{p}$ per particle. The scaling radius, $r_{\text{c,CGM}}$ is calculated with Lelli \citeyear{lelliSPARCMassModels2016} data: (so $\Upsilon = 1$ and no 1.33 helium factor is added to the HI: 
 	
 	\begin{equation}
 r_{c,\text{CGM}} = 12\,\text{kpc}\left(\frac{M_\text{gal}}{10^{11}\,M_\odot}\right)^{1/3}
@@ -106,11 +107,11 @@ r_{c,\text{CGM}} = 12\,\text{kpc}\left(\frac{M_\text{gal}}{10^{11}\,M_\odot}\rig
 	
 	Across the 175 SPARC galaxies, $r_{c,\text{CGM}}$ runs from about 0.9 kpc (UGC 4483) to about 20.6 kpc (UGC 2487), with a median of about 4.6 kpc (F561-1). For a $10^{11} M_\odot$  galaxy it's 12 kpc.
 	
-	There are no free parameters in the CGM gas for each galaxy, just one function. With our model, we found that adding CGM gas did not materially change the results within the galaxy rotation curves, thus our runs always include it. The CGM gas combined with equation (\ref{mainEquation}) constructs a dark matter halo. 
+	There are no free parameters in the CGM gas for each galaxy, just one function. With our model, we found that adding CGM gas did not materially change the results within the galaxy rotation curves $r < R_\mathrm{max} $, thus our runs always include it. The CGM gas combined with equation (\ref{mainEquation}) constructs a dark matter halo. 
 	
-	\item \textbf{Other gases - 'Core Gas'}: Other sources of gas in a galaxy are H2/Molecular, Stellar winds, star forming clouds, ionized gas, etc. Since in our model the ratio of dark matter to gas mass increases as matter particle density drops, it's not possible to ignore these contributions, nor can they be rolled up into the stellar components of the baryons. 
+	\item \textbf{Other gases - Core Gas}: Other sources of gas in a galaxy are H2/Molecular, Stellar winds, star forming clouds, ionized gas, etc. Since in our model the ratio of dark matter to gas mass increases as matter particle density drops, it's not possible to ignore these contributions, nor can they be rolled up into the stellar components of the baryons. 
 
-	We thus added a 'core gas' to each galaxy in two of our fits. We used the same formula as for the CGM gas, with a higher $\beta$ and smaller $r_c$, which ensured a finite addition of gas, mostly in the core regions of galaxies. 
+	We thus added a \textit{core gas} to each galaxy in two of our fits. We used the same formula as for the CGM gas, with a higher $\beta$ and smaller $r_c$, which ensured a finite addition of gas, mostly in the core regions of galaxies. The only free parameter is $n_{\text{0,core}}$, the particle density at the centre of the galaxy: 
 \begin{equation}
     n_{\text{core}}(r) = n_{\text{0,core}} \left[ 1 + \left( \frac{r}{r_{\text{c,core}}} \right)^2 \right]^{-3\beta_{\text{core}}/2}.
     \qquad
@@ -123,25 +124,24 @@ r_{c,\text{core}} = 5\,\text{kpc}\left(\frac{M_\text{gal}}{10^{11}\,M_\odot}\rig
 
 
 
-Where $n_{\text{core}}(r)$ is the added density of gas at the spherical radius r. $n_{\text{0,core}}$ is the fitted central
-particle density which varies. $\beta_{\text{core}} = 1.8928$ is fitted to the data (same value used in entire work).
+$n_{\text{core}}(r)$ is the added density of gas at the spherical radius r. $n_{\text{0,core}}$ is the fitted central particle density which varies with the fit or galaxy, depending on the model run. $\beta_{\text{core}} = 1.8928$ is chosen to the data (same value of $\beta_{\text{core}}$ used in this entire work).
 
-Whether the core gas is a physically reasonable addition to each galaxy is not determined. It can be seen in many of the individual 175 galaxies that the addition of the core gas makes the total gas behave smoothly towards the galactic centre, instead of stopping as the HI gas does. 
+Whether the core gas is a physically reasonable addition to each galaxy is not determined. It can be seen in many of the individual 175 galaxies that the addition of the core gas makes the total gas behave smoothly towards the galactic centre, instead of dropping as the HI often does. 
 
-The core gas is added radially, paying no attention to galaxy thickness. We add ionized gas into galaxies based on a fit, either on a galaxy-by-galaxy basis, or by finding a single best-fit parameter for all galaxies.
+The core gas is added radially, paying no attention to galaxy thickness (The HI gas is added in the disk only). We add ionized gas into galaxies based on a fit, either on a galaxy-by-galaxy basis, or by finding a single best-fit parameter for all galaxies.
 \end{itemize}
 
-It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation}), as the dark matter equation (\ref{mainEquation}) is non-linear in density. Equation (\ref{mainEquation2}) also refers to particle count. The gas we add is ionized gas with helium, so we assume the average mass per particle is $0.6 m_p$. 
+It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation} or \ref{mainEquation2}), as this dark matter equation is non-linear in density.  The gas we add is ionized gas with helium, so we assume the average mass per particle is $0.6\ m_{\mathrm{p}}$. 
 
 \section{Methodology} \label{sec:meth}
-In this paper, references to 'Lelli' are referring to the \textit{Lelli, McGaugh, and Schombert - SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves.} \citep{lelliSPARCMassModels2016}. When we refer to Lelli in prose or in graphs, we are using unmodified data from that paper. 
+In this paper, references to 'Lelli' are referring to the \textit{Lelli, McGaugh, and Schombert - SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves.} \citep{lelliSPARCMassModels2016}. When we refer to 'Lelli' in graphs, we are using unmodified data from that paper.
 
-We perform 4 runs of our model, each run is over all 175 galaxies. We chose not to use the Lelli quality rating, nor other criteria to eliminate galaxies from the fitted sample. 
+We perform 4 runs of our model, each run is over all 175 galaxies. We chose not to use the Lelli \citeyear{lelliSPARCMassModels2016} quality rating, nor other criteria to eliminate galaxies from the fitted sample. 
 
 \begin{itemize}
 	\item \label{Test/Newton}\textbf{Newton}: A check on our model. No added gas, no added dark matter.  	
 	\item \label{bestk}\textbf{No added gas}: A fit to determine the best scaling factor $k$, using only the gas in SPARC dataset, and equation (\ref{mainEquation}).
-	\item \label{coregasglobal}\textbf{Add gas}: a single global parameter is used to add gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters). CGM gas is added.
+	\item \label{coregasglobal}\textbf{Add gas}: a single global parameter is used to add core gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters. CGM gas is added.
 	\item \label{coregasindividual}\textbf{Add gas fit}: $k$ from the previous fit is used, and then each galaxy is fitted with one parameter, the amount of core gas to add. (2 + 175 parameters, $n_{0,\text{core},i}$). CGM gas is added.
 \end{itemize}
 
@@ -308,9 +308,8 @@ Another goal of adding the CGM was to determine if we could generate appropriate
 We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location.
 \begin{table*}
   \centering
-  \caption{\textbf{Halo masses for the gallery galaxies} (Fig.~\ref{fig:gallery}). Masses are in $10^9\,M_\odot$. $M_\text{DM}(R_{200})$ is the dark matter mass inside $R_{200}$ from our 'Add gas fit' run: the dark matter that equation (\ref{mainEquation}) generates from the Lelli gas and our added core and CGM gas. $R_{200}$ is the radius within which the mean density of all matter (baryons and dark matter) is $200\rho_\text{crit}$, with $H_0 = 71$ km s$^{-1}$ Mpc$^{-1}$. The literature values are dark matter halo masses $M_{200}$ from rotation curve fits, for a cuspy NFW halo or the cored DC14 halo. \citet{liHaloMassFunction2019} take the DC14 halo masses from the fits of \citet{liConstantCharacteristicVolume2019} and fit NFW halos the same way; both impose $\Lambda$CDM priors (the abundance-matching stellar mass--halo mass relation and a mass--concentration relation) and take $H_0 = 73$. \citet{postiPeakStarFormation2019} impose only a mass--concentration prior and take $H_0 = 67.66$; their errors are 16th--84th percentiles. --: galaxy not in that sample.}
+  \caption{\textbf{Halo masses for the gallery galaxies} (Fig.~\ref{fig:gallery}). Masses are in $10^9\,M_\odot$. $M_\text{DM}(R_{200})$ is the dark matter mass inside $R_{200}$ from our 'Add gas fit' run: the dark matter that equation (\ref{mainEquation}) generates from the Lelli gas and our added core and CGM gas. $R_{200}$ is the radius within which the mean density of all matter (baryons and dark matter) is $200\rho_\text{crit}$, with $H_0 = 71$ km s$^{-1}$ Mpc$^{-1}$. The literature values are dark matter halo masses $M_{200}$ from rotation curve fits, for a cuspy NFW halo or the cored DC14 halo. \citet{liHaloMassFunction2019} take the DC14 halo masses from the fits of \citet{liConstantCharacteristicVolume2019} and fit NFW halos the same way; both impose $\Lambda$CDM priors (the abundance-matching stellar mass--halo mass relation and a mass--concentration relation) and take $H_0 = 73$. \citet{postiPeakStarFormation2019} impose only a mass--concentration prior and take $H_0 = 67.66$. Quoted fit uncertainties are 0.02--0.10 dex for \citet{liHaloMassFunction2019} and 0.07--0.44 dex (16th--84th percentiles) for \citet{postiPeakStarFormation2019}; the spread between halo profiles is larger. --: galaxy not in that sample.}
   \label{tab:halo_masses}
-  \renewcommand{\arraystretch}{1.35}
   \begin{tabular}{lcccccc}
     \hline
      & & & This work & \multicolumn{3}{c}{Literature $M_{200}$} \\
@@ -318,14 +317,14 @@ We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from bot
     Galaxy & $R_\text{max}$ & $R_{200}$ & $M_\text{DM}(R_{200})$ &\multicolumn{2}{c}{\citet{liHaloMassFunction2019}} & \citet{postiPeakStarFormation2019} \\
      & (kpc) & (kpc) & & NFW & DC14 & NFW \\
     \hline
-    IC 2574 & 10.23 & 65.03 & 30.1 & $195^{+29}_{-25}$ & $98^{+14}_{-13}$ & -- \\
-    UGC 5721 & 6.74 & 55.84 & 18.9 & $62^{+12}_{-10}$ & $63.1^{+11.0}_{-9.4}$ & $81^{+89}_{-33}$ \\
-    NGC 6503 & 23.5 & 121.4 & 199 & $174^{+12}_{-12}$ & $186^{+9}_{-8}$ & $191^{+39}_{-28}$ \\
-    NGC 2976 & 2.27 & 72.51 & 42.3 & $135^{+27}_{-23}$ & $151^{+31}_{-25}$ & -- \\
-    NGC 2403 & 20.87 & 120.6 & 194 & $251^{+31}_{-27}$ & $245^{+24}_{-22}$ & $251^{+58}_{-37}$ \\
-    UGC 2885 & 74.07 & 374.3 & 5830 & $4680^{+1210}_{-960}$ & $5200^{+1400}_{-1100}$ & $4200^{+2000}_{-1100}$ \\
-    ESO116-G012 & 9.86 & 88.19 & 75.8 & $309^{+63}_{-52}$ & $219^{+38}_{-33}$ & $520^{+600}_{-220}$ \\
-    UGC 4483 & 1.21 & 17.98 & 0.626 & $10.5^{+2.1}_{-1.8}$ & $14.1^{+3.3}_{-2.6}$ & $2.0^{+3.5}_{-1.1}$ \\
+    UGC 4483 & 1.21 & 17.98 & 0.626 & 10 & 14 & 2.0 \\
+    UGC 5721 & 6.74 & 55.84 & 18.9 & 62 & 63 & 81 \\
+    IC 2574 & 10.23 & 65.03 & 30.1 & 190 & 98 & -- \\
+    NGC 2976 & 2.27 & 72.51 & 42.3 & 130 & 150 & -- \\
+    ESO116-G012 & 9.86 & 88.19 & 75.9 & 310 & 220 & 520 \\
+    NGC 2403 & 20.87 & 120.6 & 194 & 250 & 250 & 250 \\
+    NGC 6503 & 23.5 & 121.4 & 199 & 170 & 190 & 190 \\
+    UGC 2885 & 74.07 & 374.3 & 5830 & 4700 & 5200 & 4200 \\
     \hline
   \end{tabular}
 \end{table*}
