@@ -25,6 +25,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from cgm_integral import ADDED_GAS_MASS_PER_PARTICLE, evaluate_dm_mass_integral
+from mond_upsilon_fit import OUTPUT_FILE as MOND_UPSILON_FILE
 from paper_params import PAPER_PARAMS, core_densities_file, model_args, output_dir, working_dir
 from sparc_data import GRAPH_DPI, lelli_baryonic_mass, load_properties, load_rotation_curves
 
@@ -74,6 +75,16 @@ def load_core_densities(path):
         if len(parts) >= 2:
             densities[parts[0]] = float(parts[1])
     return densities
+
+
+def load_mond_upsilon(path=MOND_UPSILON_FILE):
+    """Returns {galaxy: f} from mond_upsilon_fit.py, where MOND uses Upsilon_disk = 0.5 f and Upsilon_bulge = 0.7 f."""
+    factors = {}
+    for line in open(path):
+        parts = line.split()
+        if parts and not parts[0].startswith("#"):
+            factors[parts[0]] = float(parts[1])
+    return factors
 
 
 def load_grid_dark_mass(galaxy_names):
@@ -220,11 +231,12 @@ BLUE = "#2a78d6"
 ORANGE = "#eb6834"
 INK = "#52514e"
 GRID = "#e4e3df"
+BACKGROUND = "white"
 
 
 def new_axes(xlabel, ylabel, title):
-    fig, ax = plt.subplots(figsize=(7, 5.2), facecolor="#fcfcfb")
-    ax.set_facecolor("#fcfcfb")
+    fig, ax = plt.subplots(figsize=(7, 5.2), facecolor=BACKGROUND)
+    ax.set_facecolor(BACKGROUND)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel(xlabel, color=INK)
@@ -241,7 +253,7 @@ def new_axes(xlabel, ylabel, title):
 
 
 def points(ax, x, y, color=BLUE, label=None):
-    ax.scatter(x, y, s=26, color=color, alpha=0.75, edgecolors="#fcfcfb", linewidths=0.5, label=label, zorder=3)
+    ax.scatter(x, y, s=26, color=color, alpha=0.75, edgecolors=BACKGROUND, linewidths=0.5, label=label, zorder=3)
 
 
 def ratio_lines(ax, x, y, ratios):
@@ -314,6 +326,29 @@ def make_graphs(rows):
         points(ax, v_flat[has_v_flat], y[has_v_flat], color=color, label=f"{name}: slope {slope:.2f}, scatter {scatter:.2f} dex")
     ax.legend(frameon=False, labelcolor=INK, fontsize=9)
     save(fig, "5_baryonic_tully_fisher.png")
+
+    # MOND's one parameter per galaxy scales the stellar mass, Upsilon = (0.5, 0.7) f, which adds (f - 1) M_star of mass,
+    # positive or negative. Shown beside the added gas inside R_max (positive by design), both as a fraction of the Lelli mass. Only the
+    # spread is meant to compare: the two are not strictly the same quantity, so no statistics on the points.
+    mond_f = load_mond_upsilon()
+    has_f = np.array([row["Galaxy"] in mond_f for row in rows])
+    f = np.array([mond_f.get(row["Galaxy"], np.nan) for row in rows])
+    stellar = mass - gas  # 0.5 L_disk + 0.7 L_bulge
+    mond_fraction = (f - 1.0) * stellar / mass
+    added_fraction = added_r_max / mass
+    log_mass = np.log10(mass * 1e9)
+    fig, ax = new_axes(r"Lelli total mass, $\log_{10}(M/M_\odot)$", "Added mass / Lelli total mass",
+                       "Added mass fraction: added gas vs MOND Upsilon fit")
+    ax.set_xscale("linear")
+    ax.set_yscale("linear")
+    ax.axhline(0.0, color=INK, linewidth=0.9, zorder=2)
+    points(ax, log_mass[has_f], mond_fraction[has_f], color=ORANGE, label=r"MOND, $(f - 1)\,M_\star$")
+    points(ax, log_mass, added_fraction, color=BLUE, label=r"Added gas inside $R_{max}$")
+    ax.set_xlim(7.5, 12.0)
+    y_max = 1.05 * np.nanmax(np.abs(np.concatenate([mond_fraction[has_f], added_fraction])))
+    ax.set_ylim(-y_max, y_max)
+    ax.legend(frameon=False, labelcolor=INK, fontsize=9, loc="upper left")
+    save(fig, "6_added_fraction_vs_mond.png")
 
 
 def main(case="cgm"):
