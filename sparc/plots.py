@@ -35,6 +35,12 @@ ACCEL_PLOT_MAX = 5e-8
 KPC_TO_M = 3.086e19
 PDF_MESH_DPI = 600  # the heatmap colours are an image inside a PDF, at this resolution. Everything else in a PDF is vector
 
+# Rotation curve dash patterns: (0, (dash, gap, ...)) in line widths
+DARK_MATTER_DASHES = (0, (8, 2.5))            # long dashes
+MOND_DASHES = (0, (5, 1.5, 1, 1.5, 1, 1.5))   # dash, dot, dot
+GAS_LELLI_DOTS = (0, (1, 2.6))                # dots further apart than "dotted", so they show on top of the gas (as used) line
+DARK_GREY = "#444444"
+
 SCREEN_STYLE = {
     "layout": None,       # matplotlib layout engine
     "tight": True,        # crop the saved file to what is drawn. The paper needs exact sizes instead
@@ -42,7 +48,7 @@ SCREEN_STYLE = {
     "curve_size": (9, 6),
     "curve_label": 12, "curve_title": 12, "curve_tick": 10, "curve_legend": "small",
     "curve_legend_below": False,  # True: under the plot, where it hides no data. Needs the constrained layout
-    "total_line": 2, "dark_mass_line": 0.8, "gas_used_line": 0.5, "gas_in_disk_line": 0.9, "gas_lelli_line": 0.7,
+    "total_line": 2, "dark_matter_line": 1.0, "gas_used_line": 0.5, "gas_in_disk_line": 0.9, "gas_lelli_line": 1.5,
     "disk_line": 0.7, "bulge_line": 0.7, "baryons_line": 0.7, "mond_line": 1,
     "observed_marker": 2, "error_line": 0.6, "error_cap": 1.5, "error_cap_line": 1.0, "curve_grid_line": 0.5,
     # heatmaps
@@ -142,10 +148,11 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     inside = (g["R_grid_kpc"] > r_min) & (g["R_grid_kpc"] < r_max)
     r_total = np.concatenate(([r_min], g["R_grid_kpc"][inside], [r_max]))
     ax.plot(r_total, np.interp(r_total, g["R_grid_kpc"], g["V_tot_grid_kms"]), "r-", linewidth=style["total_line"], label="baryons + dm")
-    ax.plot(g["R_grid_kpc"], g["V_dm_grid_kms"], "m--", label="dark mass (dm)", linewidth=style["dark_mass_line"])
+    ax.plot(g["R_grid_kpc"], g["V_dm_grid_kms"], color=DARK_GREY, linestyle=DARK_MATTER_DASHES, label="dark matter (dm)",
+            linewidth=style["dark_matter_line"])
     ax.plot(g["R_grid_kpc"], g["Vgas_test_grid_kms"], "g", label="gas (as used)", linewidth=style["gas_used_line"])
     ax.plot(g["R_grid_kpc"], g["Vgas_test_inDisk_grid_kms"], "cyan", label="gas (inDisk)", linestyle="dotted", linewidth=style["gas_in_disk_line"])
-    ax.plot(g["R"], g["Vgas"], "g", label="gas (Lelli)", linestyle="dotted", linewidth=style["gas_lelli_line"])
+    ax.plot(g["R"], g["Vgas"], "g", label="gas (Lelli)", linestyle=GAS_LELLI_DOTS, linewidth=style["gas_lelli_line"])
 
     # Lelli 2016 used 0.5 and 0.7. Other Upsilons are shown in the legend, and the baryons are then not Lelli's
     upsilon_disk, upsilon_bulge = settings["upsilon_disk"], settings["upsilon_bulge"]
@@ -162,14 +169,17 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     ax.plot(g["R"], v_baryons, "blue", label=baryons_label, linewidth=style["baryons_line"])
     ax.set_xlim(0.0, r_max + r_max * 0.02)
 
-    # MOND is left out when only the dark mass fit has a parameter per galaxy
-    if settings["mond_is_fitted"]:
+    # MOND is left out of the Newton run, where the power is effectively off, and when only the dark matter fit has a parameter per galaxy
+    mond_style = dict(color="c", linestyle=MOND_DASHES, linewidth=style["mond_line"])
+    if settings["k"] < 1e-3:
+        pass
+    elif settings["mond_is_fitted"]:
         mond_label = rf"MOND $\Upsilon_*$:{g['mond_upsilon_disk']:.2f}"
         if has_bulge:
             mond_label += rf" $\Upsilon_b$:{g['mond_upsilon_bulge']:.2f}"
-        ax.plot(g["R"], g["V_mond_kms"], "c-.", linewidth=style["mond_line"], label=mond_label)
+        ax.plot(g["R"], g["V_mond_kms"], label=mond_label, **mond_style)
     elif not settings["use_core_gas_file"]:
-        ax.plot(g["R"], g["V_mond_kms"], "c-.", linewidth=style["mond_line"], label="MOND")
+        ax.plot(g["R"], g["V_mond_kms"], label="MOND", **mond_style)
 
     ax.errorbar(g["R"], g["Vobs"], yerr=g["eVobs"], fmt="ko", label="observed", markersize=style["observed_marker"],
                 capsize=style["error_cap"], capthick=style["error_cap_line"], elinewidth=style["error_line"])
@@ -182,7 +192,8 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     ax.set_title(title, fontsize=style["curve_title"])
     ax.tick_params(labelsize=style["curve_tick"])
     if style["curve_legend_below"]:
-        fig.legend(fontsize=style["curve_legend"], loc="outside lower center", ncols=5, frameon=False, columnspacing=1.0, handletextpad=0.5)
+        fig.legend(fontsize=style["curve_legend"], loc="outside lower center", ncols=5, frameon=False,
+                   handlelength=2.4, columnspacing=0.6, handletextpad=0.4)  # handles long enough to show the dash patterns
     else:
         ax.legend(fontsize=style["curve_legend"]).get_frame().set_linewidth(0.0)
     ax.grid(True, linewidth=style["curve_grid_line"], alpha=0.7)

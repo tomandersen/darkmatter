@@ -45,7 +45,7 @@ PRINT_STYLE = {
     # rotation curves, 0.7 of the page as in the appendix
     "curve_size": (0.7 * PAGE_IN, 0.5 * PAGE_IN),
     "curve_label": 9, "curve_title": 10, "curve_tick": 8, "curve_legend": 7, "curve_legend_below": True,
-    "total_line": 1.5, "dark_mass_line": 0.9, "gas_used_line": 0.7, "gas_in_disk_line": 1.0, "gas_lelli_line": 0.8,
+    "total_line": 1.5, "dark_matter_line": 1.0, "gas_used_line": 0.7, "gas_in_disk_line": 1.0, "gas_lelli_line": 1.4,
     "disk_line": 0.8, "bulge_line": 0.8, "baryons_line": 0.8, "mond_line": 1.0,
     "observed_marker": 2.2, "error_line": 0.6, "error_cap": 1.3, "error_cap_line": 0.6, "curve_grid_line": 0.4,
     # heatmap, one column
