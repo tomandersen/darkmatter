@@ -39,6 +39,7 @@ PDF_MESH_DPI = 600  # the heatmap colours are an image inside a PDF, at this res
 DARK_MATTER_DASHES = (0, (8, 2.5))            # long dashes
 MOND_DASHES = (0, (5, 1.5, 1, 1.5, 1, 1.5))   # dash, dot, dot
 GAS_LELLI_DOTS = (0, (1, 2.6))                # dots further apart than "dotted", so they show on top of the gas (as used) line
+GAS_IN_DISK_DASHES = (0, (4, 8))              # loosely dashed
 DARK_GREY = "#444444"
 
 SCREEN_STYLE = {
@@ -151,7 +152,7 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     ax.plot(g["R_grid_kpc"], g["V_dm_grid_kms"], color=DARK_GREY, linestyle=DARK_MATTER_DASHES, label="dark matter (dm)",
             linewidth=style["dark_matter_line"])
     ax.plot(g["R_grid_kpc"], g["Vgas_test_grid_kms"], "g", label="gas (as used)", linewidth=style["gas_used_line"])
-    ax.plot(g["R_grid_kpc"], g["Vgas_test_inDisk_grid_kms"], "cyan", label="gas (inDisk)", linestyle="dotted", linewidth=style["gas_in_disk_line"])
+    ax.plot(g["R_grid_kpc"], g["Vgas_test_inDisk_grid_kms"], "g", label="gas (in disk)", linestyle=GAS_IN_DISK_DASHES, linewidth=style["gas_in_disk_line"])
     ax.plot(g["R"], g["Vgas"], "g", label="gas (Lelli)", linestyle=GAS_LELLI_DOTS, linewidth=style["gas_lelli_line"])
 
     # Lelli 2016 used 0.5 and 0.7. Other Upsilons are shown in the legend, and the baryons are then not Lelli's
@@ -174,7 +175,7 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     if settings["k"] < 1e-3:
         pass
     elif settings["mond_is_fitted"]:
-        mond_label = rf"MOND $\Upsilon_*$:{g['mond_upsilon_disk']:.2f}"
+        mond_label = rf"MOND $\Upsilon_\star$:{g['mond_upsilon_disk']:.2f}"
         if has_bulge:
             mond_label += rf" $\Upsilon_b$:{g['mond_upsilon_bulge']:.2f}"
         ax.plot(g["R"], g["V_mond_kms"], label=mond_label, **mond_style)

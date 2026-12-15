@@ -229,7 +229,7 @@ We discuss each of the 4 runs. Fig.~\ref{fig:global_accel} summarizes the fit fo
 
 
 \subsection{Newton run}
-In this run we turned our model off. The \citet{lelliSPARCMassModels2016} SPARC gas data only includes the resultant velocity fields from the gas observations. We recreated this gas as a density, and then ran our model over all 175 galaxies, as a test of our gas reconstruction. As this run completely lacks our dark matter model, it serves as a baseline. A single example galaxy is shown as the upper left panel in Fig.~\ref{fig:4_runs_one_galaxy_Newton}. With NGC 5985 as well as the other SPARC galaxies, the gas (Lelli) line is very close to our reconstructed gas (as used) and gas (inDisk) lines, as do the total predicted velocity curves (baryons + dm is on top of the baryons (Lelli) line. This helped validate some of our software.
+In this run we turned our model off. The \citet{lelliSPARCMassModels2016} SPARC gas data only includes the resultant velocity fields from the gas observations. We recreated this gas as a density, and then ran our model over all 175 galaxies, as a test of our gas reconstruction. As this run completely lacks our dark matter model, it serves as a baseline. A single example galaxy is shown as the upper left panel in Fig.~\ref{fig:4_runs_one_galaxy_Newton}. With NGC 5985 as well as the other SPARC galaxies, the gas (Lelli) line is very close to our reconstructed gas (as used) and gas (in disk) lines, as do the total predicted velocity curves (baryons + dm is on top of the baryons (Lelli) line. This helped validate some of our software.
 
 \subsection{No added gas run}
 In the no-gas fit, the optimal $k$, determined by minimizing the Chi-square was 1.44. In Fig.~\ref{fig:global_accel}, one can see the Newton run line pulled back to have its centre of mass on the Newton line.  
@@ -307,7 +307,7 @@ We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from bot
 \label{fig:halo_baryon_fraction}
 \end{figure}
 
-The cored vs cuspy problem is not handled by the CGM model (which does control the dark mass in the outer halo), but by the mass and arrangement of stars and gas within $R_\mathrm{max}$ in each galaxy. Note that since the addition of CGM gas did not affect our fit to the rotation curves in the SPARC galaxies, there is considerable freedom in picking a gas density function for the CGM. For example in fig. \ref{fig:halo_baryon_fraction} its not hard to move the baryon fraction up and down by varying the CGM gas model. In other words, while our model gives reasonable dark matter predictions, a better test would be to use high quality individually mapped galaxy data, such as the GGM density from quasar and other measurement techniques, to predict actual dark matter halos, which themselves can be individually mapped by lensing. 
+The cored vs cuspy problem is not handled by the CGM model (which does control the dark matter in the outer halo), but by the mass and arrangement of stars and gas within $R_\mathrm{max}$ in each galaxy. Note that since the addition of CGM gas did not affect our fit to the rotation curves in the SPARC galaxies, there is considerable freedom in picking a gas density function for the CGM. For example in fig. \ref{fig:halo_baryon_fraction} its not hard to move the baryon fraction up and down by varying the CGM gas model. In other words, while our model gives reasonable dark matter predictions, a better test would be to use high quality individually mapped galaxy data, such as the GGM density from quasar and other measurement techniques, to predict actual dark matter halos, which themselves can be individually mapped by lensing. 
 
 \begin{table*}
   \centering
@@ -397,7 +397,7 @@ We do not speculate on a physical meaning for this relation in this work.
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_variable_gas.pdf}
-\caption{NGC 5985: Add gas fit . In the case of NGC 5985, for both our fit and MOND, lots of extra mass was added - in the case of MOND - the mass to luminosity ratio of the stars more than doubled, while our model added (ionized) gas to a factor of 0.179 of the Lelli galaxy mass. The distribution of the added gas can be seen by comparing the \textit{gas (Lelli)} line to our \textit{gas (inDisk)} line, and the \textit{gas (as used)} lines. The gas our model added goes mostly in the core - below 12 kpc. Since we add gas in a spherically symmetric manner, the gas (as used) line is above the gas (inDisk) line. The MOND fit here is very similar to \citet{liFittingRadialAcceleration2018}}.
+\caption{NGC 5985: Add gas fit . In the case of NGC 5985, for both our fit and MOND, lots of extra mass was added - in the case of MOND - the mass to luminosity ratio of the stars more than doubled, while our model added (ionized) gas to a factor of 0.179 of the Lelli galaxy mass. The distribution of the added gas can be seen by comparing the \textit{gas (Lelli)} line to our \textit{gas (in disk)} line, and the \textit{gas (as used)} lines. The gas our model added goes mostly in the core - below 12 kpc. Since we add gas in a spherically symmetric manner, the gas (as used) line is above the gas (in disk) line. The MOND fit here is very similar to \citet{liFittingRadialAcceleration2018}}.
 \label{fig:4_runs_one_galaxy_added_gas_fit}
 \end{figure*}
 
