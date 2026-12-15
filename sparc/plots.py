@@ -59,6 +59,7 @@ SCREEN_STYLE = {
     # halo graphs, added_gas_table.py
     "halo_size": (7, 5.2),
     "halo_label": 10, "halo_title": 12, "halo_tick": 10, "halo_note": 9, "halo_marker": 26, "halo_marker_edge": 0.5,
+    "halo_cross": 40, "halo_cross_line": 1.2,
     "halo_line": 0.9, "halo_grid_line": 0.7, "halo_mond_legend": "upper left",
     # the 2 x 2 acceleration figure, accel_panels.py
     "panels_size": (18, 17),
@@ -272,6 +273,12 @@ def global_fit(run):
     return fig
 
 
+def label_exponents(*axes):
+    """Labels log axes -13 and not 10^-13. For ax.xaxis and ax.yaxis."""
+    for axis in axes:
+        axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))
+
+
 def log_accel_axes(ax):
     """The axes every acceleration graph shares: log, ACCEL_PLOT_MIN to ACCEL_PLOT_MAX, labelled -13 and not 10^-13."""
     ax.set_xscale("log")
@@ -279,8 +286,7 @@ def log_accel_axes(ax):
     ax.set_xlim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
     ax.set_ylim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
     ax.set_aspect("equal", adjustable="box")  # not ax.axis('square'), which autoscales and pads the limits
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))
+    label_exponents(ax.xaxis, ax.yaxis)
 
 
 def inside_accel_axes(g_pred, g_obs):

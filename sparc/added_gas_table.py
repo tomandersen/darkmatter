@@ -21,12 +21,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from matplotlib.ticker import LogLocator
 from scipy.optimize import brentq
 
 from cgm_integral import ADDED_GAS_MASS_PER_PARTICLE, evaluate_dm_mass_integral
 from mond_upsilon_fit import OUTPUT_FILE as MOND_UPSILON_FILE
 from paper_params import PAPER_PARAMS, core_densities_file, model_args, output_dir, working_dir
-from plots import SCREEN_STYLE, plt, save_figure
+from plots import SCREEN_STYLE, label_exponents, plt, save_figure
 from sparc_data import lelli_baryonic_mass, load_properties, load_rotation_curves
 
 SPARC_DIR = Path(__file__).resolve().parent
@@ -241,10 +242,10 @@ def read_table(path):
 
 BLUE = "#2a78d6"
 ORANGE = "#eb6834"
-INK = "#52514e"
+INK = "black"
 GRID = "#e4e3df"
 BACKGROUND = "white"
-UNIT = r"$10^9\ M_\odot$"
+LOG_MASS = r"$\log(M)$ [$M_\odot$]"  # the graphs are in solar masses, labelled with the exponent
 
 
 def new_axes(xlabel, ylabel, title, style):
@@ -283,32 +284,39 @@ def ratio_lines(ax, x, y, ratios, style):
 
 def added_gas_vs_lelli_gas(table, style=SCREEN_STYLE):
     has_gas = table["Gas"] > 0
-    gas, added = table["Gas"][has_gas], table["Add_Rmax"][has_gas]
-    fig, ax = new_axes(f"Lelli gas mass, 1.33 HI ({UNIT})", f"Added gas inside $R_{{max}}$ ({UNIT})", "Added gas vs observed gas", style)
+    gas, added = table["Gas"][has_gas] * 1e9, table["Add_Rmax"][has_gas] * 1e9
+    fig, ax = new_axes(f"Lelli gas mass (1.33 HI), {LOG_MASS}", f"Added gas inside $R_{{max}}$, {LOG_MASS}", "Added gas vs observed gas", style)
+    label_exponents(ax.xaxis, ax.yaxis)
     points(ax, gas, added, style)
     ratio_lines(ax, gas, added, [1, 0.1], style)
     return fig
 
 
 def added_gas_vs_lelli_mass(table, style=SCREEN_STYLE):
-    fig, ax = new_axes(f"Lelli total mass ({UNIT})", f"Added gas inside $R_{{max}}$ ({UNIT})", "Added gas vs observed baryons", style)
-    points(ax, table["Mass"], table["Add_Rmax"], style)
-    ratio_lines(ax, table["Mass"], table["Add_Rmax"], [1, 0.1], style)
+    mass, added = table["Mass"] * 1e9, table["Add_Rmax"] * 1e9
+    fig, ax = new_axes(f"Lelli total mass, {LOG_MASS}", f"Added gas inside $R_{{max}}$, {LOG_MASS}", "Added gas vs observed baryons", style)
+    label_exponents(ax.xaxis, ax.yaxis)
+    points(ax, mass, added, style)
+    ratio_lines(ax, mass, added, [1, 0.1], style)
     return fig
 
 
 def total_r200_vs_lelli_mass(table, style=SCREEN_STYLE):
-    fig, ax = new_axes(f"Lelli total mass ({UNIT})", f"Total mass inside $R_{{200}}$ ({UNIT})", "Halo mass vs observed baryons", style)
-    points(ax, table["Mass"], table["Tot_R200"], style)
-    ratio_lines(ax, table["Mass"], table["Tot_R200"], [100, 10, 1], style)
+    mass, total = table["Mass"] * 1e9, table["Tot_R200"] * 1e9
+    fig, ax = new_axes(f"Lelli total mass, {LOG_MASS}", f"Total mass inside $R_{{200}}$, {LOG_MASS}", "Halo mass vs observed baryons", style)
+    label_exponents(ax.xaxis, ax.yaxis)
+    ax.yaxis.set_minor_locator(LogLocator(subs=[2.5, 5, 7.5]))  # the decades are too short for all the ticks
+    points(ax, mass, total, style)
+    ratio_lines(ax, mass, total, [100, 10, 1], style)
     return fig
 
 
 def baryon_fraction_vs_lelli_mass(table, style=SCREEN_STYLE):
-    fig, ax = new_axes(f"Lelli total mass ({UNIT})", r"Baryon fraction inside $R_{200}$", "Baryon fraction vs observed baryons", style)
+    fig, ax = new_axes(f"Lelli total mass, {LOG_MASS}", r"Baryon fraction inside $R_{200}$", "Baryon fraction vs observed baryons", style)
+    label_exponents(ax.xaxis)
     ax.set_yscale("linear")
     ax.set_ylim(0, 0.3)
-    points(ax, table["Mass"], (table["Mass"] + table["Add_R200"]) / table["Tot_R200"], style)
+    points(ax, table["Mass"] * 1e9, (table["Mass"] + table["Add_R200"]) / table["Tot_R200"], style)
     ax.axhline(COSMIC_BARYON_FRACTION, color=INK, linewidth=style["halo_line"], linestyle="--", zorder=2)
     ax.annotate(f"cosmic mean {COSMIC_BARYON_FRACTION}", (ax.get_xlim()[0], COSMIC_BARYON_FRACTION),
                 xytext=(6, 4), textcoords="offset points", color=INK, fontsize=style["halo_note"])
@@ -318,8 +326,9 @@ def baryon_fraction_vs_lelli_mass(table, style=SCREEN_STYLE):
 def baryonic_tully_fisher(table, style=SCREEN_STYLE):
     """Is the relation still tight once the added gas is counted?"""
     has_v_flat = table["Vflat"] > 0
-    v_flat, mass, added = (table[name][has_v_flat] for name in ("Vflat", "Mass", "Add_Rmax"))
-    fig, ax = new_axes(r"$V_{flat}$ (km/s)", f"Baryonic mass ({UNIT})", "Baryonic Tully-Fisher, with and without added gas", style)
+    v_flat, mass, added = table["Vflat"][has_v_flat], table["Mass"][has_v_flat] * 1e9, table["Add_Rmax"][has_v_flat] * 1e9
+    fig, ax = new_axes(r"$V_{flat}$ (km/s)", f"Baryonic mass, {LOG_MASS}", "Baryonic Tully-Fisher, with and without added gas", style)
+    label_exponents(ax.yaxis)
     for y, color, name in ((mass, BLUE, "Lelli mass"), (mass + added, ORANGE, r"Lelli + added gas inside $R_{max}$")):
         log_v, log_m = np.log10(v_flat), np.log10(y)
         slope, intercept = np.polyfit(log_v, log_m, 1)
@@ -339,15 +348,15 @@ def added_fraction_vs_mond(table, style=SCREEN_STYLE):
     stellar = mass - table["Gas"]  # 0.5 L_disk + 0.7 L_bulge
     mond_fraction = (f - 1.0) * stellar / mass
     added_fraction = table["Add_Rmax"] / mass
-    log_mass = np.log10(mass * 1e9)
-    fig, ax = new_axes(r"Lelli total mass, $\log_{10}(M/M_\odot)$", "Added mass / Lelli total mass",
+    fig, ax = new_axes(f"Lelli total mass, {LOG_MASS}", "Added mass / Lelli total mass",
                        "Added mass fraction: added gas vs MOND Upsilon fit", style)
-    ax.set_xscale("linear")
+    label_exponents(ax.xaxis)
     ax.set_yscale("linear")
     ax.axhline(0.0, color=INK, linewidth=style["halo_line"], zorder=2)
-    points(ax, log_mass[has_f], mond_fraction[has_f], style, color=ORANGE, label=r"MOND, $(f - 1)\,M_\star$")
-    points(ax, log_mass, added_fraction, style, color=BLUE, label=r"Added gas inside $R_{max}$")
-    ax.set_xlim(7.5, 12.0)
+    ax.scatter(mass[has_f] * 1e9, mond_fraction[has_f], s=style["halo_cross"], marker="+", color=ORANGE, linewidths=style["halo_cross_line"],
+               label=r"MOND, $(f - 1)\,M_\star$", zorder=3)
+    points(ax, mass * 1e9, added_fraction, style, color=BLUE, label=r"Added gas inside $R_{max}$")
+    ax.set_xlim(10 ** 7.5, 1e12)
     y_max = 1.05 * np.nanmax(np.abs(np.concatenate([mond_fraction[has_f], added_fraction])))
     ax.set_ylim(-y_max, y_max)
     ax.legend(frameon=False, labelcolor=INK, fontsize=style["halo_note"], loc=style["halo_mond_legend"])

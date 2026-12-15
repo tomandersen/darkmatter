@@ -248,10 +248,10 @@ The MOND fit in this work is a very simple implementation: Using the MOND formul
 \begin{equation}
     g_{\text{bar}} = \frac{V_{\text{disk}}^2 + V_{\text{bul}}^2 + V_{\text{gas}}|V_{\text{gas}}|}{R},
 \end{equation}
-\begin{equation}
+\begin{equation}\label{MOND_accel}
     g_{\text{MOND}} = \frac{g_{\text{bar}}}{1 - e^{-\sqrt{g_{\text{bar}} / g_{\dagger}}}},
 \end{equation}
-\begin{equation}
+\begin{equation}\label{MOND_vel}
     V_{\text{MOND}} = \sqrt{g_{\text{MOND}}\,R},
     \qquad
     g_{\dagger} = 1.2 \times 10^{-10}\ \text{m\,s}^{-2}.
@@ -281,7 +281,7 @@ Fig.~\ref{fig:added_vs_mond} compares $f_{\text{add}}$ with the mass that the MO
 \begin{figure}
 \centering
 \includegraphics[width=0.95\columnwidth]{halo/6_added_fraction_vs_mond.pdf}
-\caption{Added mass as a fraction of $M_b$ for all 175 galaxies. Blue: our added gas inside $R_{\max}$, $f_{\text{add}}$, in the 'Add gas fit' run; it is positive by construction. Orange: the mass the MOND fit adds or removes with its one parameter per galaxy, $(f_i - 1)\,M_\star$, with $M_\star = 0.5\,L_{\text{disk}} + 0.7\,L_{\text{bulge}}$. The two are not strictly comparable, but the scatter of our added gas is within that of the MOND fit, which is another indication of the physical quality of our fit.}
+\caption{Added mass as a fraction of $M_b$ for all 175 galaxies. Dots: our added gas inside $R_{\max}$, $f_{\text{add}}$, in the 'Add gas fit' run; it is positive by construction. Crosses: the mass the MOND fit adds or removes with its one parameter per galaxy, $(f_i - 1)\,M_\star$, with $M_\star = 0.5\,L_{\text{disk}} + 0.7\,L_{\text{bulge}}$. The two are not strictly comparable, but the scatter of our added gas is within that of the MOND fit, which is another indication of the physical quality of our fit.}
 \label{fig:added_vs_mond}
 \end{figure}
 
@@ -373,6 +373,21 @@ We do not speculate on a physical meaning for this relation in this work.
 \makeatletter\def\fps@figure{!ht}\makeatother % appendix figures stay where they are written
 
 \section{Sample Graph from each run}
+
+
+Lines (velocities added in quadrature): 
+\begin{itemize}
+	\item baryons + dm = disk (Lelli) + bulge (Lelli) + gas (as used) + our dark matter
+	\item baryons (Lelli) = disk (Lelli) + bulge (Lelli) + gas (Lelli)
+	\item MOND = Lelli baryons + eqn (\ref{MOND_vel})
+\end{itemize}
+
+
+
+
+
+
+
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_newton.pdf}
@@ -383,14 +398,14 @@ We do not speculate on a physical meaning for this relation in this work.
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_no_gas.pdf}
-\caption{NGC 5985: No added gas - our model is run on the SPARC HI gas only.}
+\caption{NGC 5985: No added gas - our model is run on the SPARC HI gas only. Since there is no SPARC gas below 12 kpc, our dark matter starts there.}
 \label{fig:4_runs_one_galaxy_No_added_gas}
 \end{figure*}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_single.pdf}
-\caption{NGC 5985: Add gas - gas is added to each galaxy, with the same central starting density of $0.75406\ \mathrm{cm}^{-3}$.}
+\caption{NGC 5985: Add gas - gas is added to all galaxies, with the same central starting density of $0.75406\ \mathrm{cm}^{-3}$. In this case its not enough.}
 \label{fig:4_runs_one_galaxy_add_gas}
 \end{figure*}
 
@@ -408,7 +423,7 @@ All 175 images are available online.
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/IC2574_dm_mass.pdf}
-\caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  }
+\caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core. Our model added a very small amount of core gas. With our single parameter MOND best fit the star mass was lowered from 0.5 to 0.18. \citet{liFittingRadialAcceleration2018}, IC 2574 has a better MOND fit with an even lower  }
 \label{fig:galleryIC2574}
 \end{figure*}
 

@@ -55,6 +55,7 @@ PRINT_STYLE = {
     # halo graphs, one column
     "halo_size": (0.95 * COLUMN_IN, 0.74 * COLUMN_IN),
     "halo_label": 8, "halo_title": 8, "halo_tick": 7, "halo_note": 7, "halo_marker": 9, "halo_marker_edge": 0.3,
+    "halo_cross": 16, "halo_cross_line": 0.7,
     "halo_line": 0.7, "halo_grid_line": 0.5, "halo_mond_legend": "lower left",
     # acceleration panels, the full page width
     "panels_size": (PAGE_IN, 0.94 * PAGE_IN),
