@@ -5,7 +5,7 @@ Give the numbers on the command line, or leave any out and it asks for them (ret
   .venv/bin/python sparc/single/single.py --galaxy NGC2403 --disk 0.5 --bulge 0.7 --power 0 --core-gas 0.75
 
 power 0 fits the power to the galaxy. Results go to sparc/single/result/<galaxy>, emptied first; run.txt there lists the
-parameters. The core gas beta and the CGM come from paper_params.py. MOND uses its own per-galaxy fit, from mond_upsilon.txt.
+parameters, and plot_data.npz and gas_slices.npz hold the curves and gas density (see plots.py). The core gas beta and the CGM come from paper_params.py. MOND uses its own per-galaxy fit, from mond_upsilon.txt.
 """
 import argparse
 import shutil
@@ -18,6 +18,7 @@ MOND_UPSILON_FILE = SPARC_DIR / "mond_upsilon.txt"  # per-galaxy MOND Upsilon fa
 sys.path.insert(0, str(SPARC_DIR))
 
 from paper_params import PAPER_PARAMS, model_args  # noqa: E402
+from plots import GAS_SLICES_FILE, PLOT_DATA_FILE  # noqa: E402
 from sparc_data import LELLI_UPSILON_BULGE, LELLI_UPSILON_DISK, load_properties  # noqa: E402
 from sparc_dm_bruteCGM import run_sparc_dm_brute_cgm  # noqa: E402
 
@@ -70,7 +71,7 @@ def main():
     for path in out.iterdir():
         if path.is_dir():
             shutil.rmtree(path)
-        elif path.name != "run.txt" and not path.name.startswith(galaxy):
+        elif path.name not in ("run.txt", PLOT_DATA_FILE, GAS_SLICES_FILE) and not path.name.startswith(galaxy):
             path.unlink()
     print(f"\nResults in {out}: " + ", ".join(sorted(p.name for p in out.iterdir())))
 

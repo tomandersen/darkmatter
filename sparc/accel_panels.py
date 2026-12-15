@@ -1,4 +1,4 @@
-"""Four global acceleration plots side by side for the paper, with one point density colour scale.
+"""Four global acceleration plots in a 2 x 2 figure for the paper, with one point density colour scale.
 
 Reads global_accel_points.txt, which the model writes next to global_predicted_accel_vs_obs.png, from four of paper.py's
 step 4 test runs. Stops if any of the four is missing: those tests have not run yet, or ran before the model wrote the file.
@@ -9,21 +9,16 @@ same density in every panel: Scott's rule for one panel's number of points, on t
 Each panel has the same points, so the densities can be compared directly.
 
   .venv/bin/python sparc/accel_panels.py
-Writes accel_panels.png to the run folder.
+Writes accel_panels.png to the run folder. paper_figures.py makes the PDF for the paper.
 """
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import Normalize
-from matplotlib.ticker import FuncFormatter
 from scipy.spatial.distance import cdist
 
 from paper_params import PAPER_PARAMS, RESULTS_DIR
-from sparc_data import GRAPH_DPI
-from sparc_dm_bruteCGM import ACCEL_PLOT_MAX, ACCEL_PLOT_MIN, ACCEL_POINTS_FILE
+from plots import ACCEL_PLOT_MAX, ACCEL_PLOT_MIN, ACCEL_POINTS_FILE, SCREEN_STYLE, inside_accel_axes, log_accel_axes, plt, save_figure
 
 # (folder of the test run in paper.py's test_runs, title). The title can use k and density, from the run's points file
 PANELS = (
@@ -32,21 +27,15 @@ PANELS = (
     ("single_gas_cgm", "Add gas {density:.3g} cm$^{{-3}}$, k = {k:.2f}"),
     ("core_file_cgm", "Add gas fit, k = {k:.2f}"),
 )
-PANEL_SIZE_IN = 9  # each panel as wide as global_predicted_accel_vs_obs.png, which is 9 x 9 in
 
 
-def run_folder():
-    """sparc/results/<run_tag>, without making it (paper_params.run_dir makes it)."""
-    return RESULTS_DIR / PAPER_PARAMS["run_tag"]
-
-
-def points_files():
+def points_files(run_folder):
     """The points file of each panel's test run. Stops, naming them, if any are missing."""
-    paths = [run_folder() / folder / ACCEL_POINTS_FILE for folder, _ in PANELS]
+    paths = [run_folder / folder / ACCEL_POINTS_FILE for folder, _ in PANELS]
     missing = [str(path) for path in paths if not path.exists()]
     if missing:
         raise SystemExit("No points files yet for:\n  " + "\n  ".join(missing) +
-                         f"\nRun paper.py to step 4 (the tests) for run {PAPER_PARAMS['run_tag']} first. This script runs no models.")
+                         f"\nRun paper.py to step 4 (the tests) for run {run_folder.name} first. This script runs no models.")
     return paths
 
 
@@ -58,7 +47,7 @@ def read_points(path):
             name, _, value = line[1:].partition("=")
             header[name.strip()] = value.strip()
     g_pred, g_obs = np.loadtxt(path, comments="#", usecols=(2, 3), unpack=True)
-    inside = (g_pred >= ACCEL_PLOT_MIN) & (g_pred <= ACCEL_PLOT_MAX) & (g_obs >= ACCEL_PLOT_MIN) & (g_obs <= ACCEL_PLOT_MAX)
+    inside = inside_accel_axes(g_pred, g_obs)
     if not inside.all():
         print(f"{path}: {np.count_nonzero(~inside)} points outside the axes, not plotted")
     return header, g_pred[inside], g_obs[inside]
@@ -77,9 +66,9 @@ def shared_kernel_densities(panels_xy):
     return densities
 
 
-def main():
+def figure(run_folder, style=SCREEN_STYLE):
     panels = []
-    for (folder, title), path in zip(PANELS, points_files()):
+    for (folder, title), path in zip(PANELS, points_files(run_folder)):
         header, g_pred, g_obs = read_points(path)
         k = float(header["k"])
         density = float(header["add_core_gas_central_density"])
@@ -89,33 +78,29 @@ def main():
     densities = shared_kernel_densities([np.log10(np.vstack([g_pred, g_obs])) for _, g_pred, g_obs in panels])
     norm = Normalize(vmin=min(d.min() for d in densities), vmax=max(d.max() for d in densities))
 
-    fig, axes = plt.subplots(1, len(panels), figsize=(PANEL_SIZE_IN * len(panels), PANEL_SIZE_IN), sharex=True, sharey=True,
-                             layout="constrained")
-    for ax, (title, g_pred, g_obs), density in zip(axes, panels, densities):
+    fig, axes = plt.subplots(2, 2, figsize=style["panels_size"], sharex=True, sharey=True, layout="compressed")
+    for ax, (title, g_pred, g_obs), density in zip(axes.flat, panels, densities):
         order = density.argsort()  # densest points on top
-        sc = ax.scatter(g_pred[order], g_obs[order], c=density[order], cmap="viridis", norm=norm, s=12, alpha=0.7, edgecolors="none")
-        ax.plot([ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], [ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], "k--", linewidth=1.2, label="Newton")
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-        ax.set_xlim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
-        ax.set_ylim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
-        ax.set_aspect("equal", adjustable="box")
-        ax.set_title(title, fontsize=24)
-        for axis in (ax.xaxis, ax.yaxis):
-            axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))  # -13, not 10^-13
-        ax.tick_params(labelsize=19)
-        ax.grid(True, which="major", ls="--", alpha=0.5)
+        sc = ax.scatter(g_pred[order], g_obs[order], c=density[order], cmap="viridis", norm=norm, s=style["panels_marker"], alpha=0.7, edgecolors="none")
+        ax.plot([ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], [ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], "k--", linewidth=style["panels_line"], label="Newton")
+        log_accel_axes(ax)
+        ax.set_title(title, fontsize=style["panels_title"])
+        ax.tick_params(labelsize=style["panels_tick"])
+        ax.grid(True, which="major", ls="--", alpha=0.5, linewidth=style["panels_grid_line"])
 
-    axes[0].set_ylabel(r"Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]", fontsize=22)
-    axes[0].legend(fontsize=19, loc="upper left")
-    fig.supxlabel(r"Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]", fontsize=22)
-    cbar = fig.colorbar(sc, ax=axes, fraction=0.012, pad=0.01)
-    cbar.set_label("Point Density (log-space KDE)", fontsize=22)
-    cbar.ax.tick_params(labelsize=19)
+    axes[0, 0].legend(fontsize=style["panels_tick"], loc="upper left")
+    fig.supylabel(r"Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]", fontsize=style["panels_label"])
+    fig.supxlabel(r"Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]", fontsize=style["panels_label"])
+    cbar = fig.colorbar(sc, ax=axes, fraction=0.025, pad=0.015, aspect=45)  # tall enough for both rows
+    cbar.set_label("Point Density (log-space KDE)", fontsize=style["panels_label"])
+    cbar.ax.tick_params(labelsize=style["panels_tick"])
+    return fig
 
-    out = run_folder() / "accel_panels.png"
-    fig.savefig(out, dpi=GRAPH_DPI, bbox_inches="tight")
-    plt.close(fig)
+
+def main():
+    run_folder = RESULTS_DIR / PAPER_PARAMS["run_tag"]
+    out = run_folder / "accel_panels.png"
+    save_figure(figure(run_folder), out)
     print(f"Wrote {out}")
 
 

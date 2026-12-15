@@ -1,23 +1,15 @@
 from PIL.ImagePalette import negative
 from cgm_integral import ADDED_GAS_MASS_PER_PARTICLE, DM_CUTOFF_DENSITY, dm_density_term, evaluate_dm_mass_integral
 from mond import g_mond
-from sparc_data import GRAPH_DPI, lelli_baryonic_mass, load_properties, load_rotation_curves
+from sparc_data import lelli_baryonic_mass, load_properties, load_rotation_curves
+import plots
 import numpy as np
 import os
 import time
 from datetime import datetime
 from scipy.optimize import minimize_scalar
-from scipy.stats import gaussian_kde
-import matplotlib.pyplot as plt
-import matplotlib.colors as mcolors
-from matplotlib.ticker import FuncFormatter
 import warnings
 import gc 
-
-# same axes on every run, so the graphs can be compared. accel_panels.py uses them too
-ACCEL_PLOT_MIN = 1e-13
-ACCEL_PLOT_MAX = 5e-8
-ACCEL_POINTS_FILE = "global_accel_points.txt"  # the points of global_predicted_accel_vs_obs.png, read by accel_panels.py
 
 
 def load_core_densities(core_file=None):
@@ -60,7 +52,8 @@ OBSERVED_GAS_MASS_PER_PARTICLE = 1.33  # m_p per H atom, the helium factor. Adde
 
 def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_core_factor_gas, add_real_cgm_central_density, r_core_factor_cgm, cgm_beta, num_minutes=10, output_graphs=True, power_override = 9.0, min_mass=0, max_mass=1e99,
                            supplied_gas_density=None, only_galaxies=None, output_dir_override=None, return_galaxies=False, z_stretch_kpc=None, use_core_gas_file=False, upsilon_factor=1.0, dm_cutoff_density=DM_CUTOFF_DENSITY, core_file=None, mond_upsilon_file=None,
-                           upsilon_disk=None, upsilon_bulge=None, kinematics_file=None, properties_file=None):
+                           upsilon_disk=None, upsilon_bulge=None, kinematics_file=None, properties_file=None, save_plot_data=None):
+    # save_plot_data: save what plots.py needs to draw this run's graphs, now or later. Default: whenever output_graphs is on
     # upsilon_disk, upsilon_bulge: mass to light ratios, instead of Lelli's 0.5 and 0.7. upsilon_factor multiplies them after
     # kinematics_file, properties_file: tables in the SPARC formats to read instead of the SPARC ones, for galaxies not in SPARC
     #   (e.g. NGC1560/MassModels_NGC1560_SigmaGas.mrt and NGC1560/NGC1560_properties.mrt). Default: the SPARC files
@@ -107,8 +100,13 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
      
     USE_EXPONENTIAL_DISK = True  # without this on, disk is just hard cut at +/- h_z
 
+    if save_plot_data is None:
+        save_plot_data = output_graphs
+    if output_graphs and not save_plot_data:
+        raise ValueError("The graphs are drawn from the saved plot data, so output_graphs needs save_plot_data")
+
     # to speed it up, maybe dont bother with heatmaps
-    DO_HEATMAPS = output_graphs
+    DO_HEATMAPS = save_plot_data
     if num_minutes < 2.0:
         DO_HEATMAPS = False # don't bother on faster runs. paper.py --fast runs its tests at 3 minutes, so they still draw them
 
@@ -309,8 +307,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
        
         dm_cutoff_m3 = dm_cutoff_density*(100)**3
         dm_term_dV = dm_density_term(gas_particle_density_grid, dm_cutoff_m3) * dV
-        # for display and output stats only get dm until r_max
-        g_data['gas_density_slice_m3'] = np.where(r_max_mask[:, :, 0], gas_particle_density_grid[:, :, 0], 0.0)
+        g_data['gas_density_slice_m3'] = gas_particle_density_grid[:, :, 0].copy()  # for the heatmaps, out to grid_max (1.1 R_max)
+        # for output stats only get dm until r_max
         g_data['sum_dm_mass_integral'] = np.sum(dm_term_dV[r_max_mask])
         dm_base_dm = (1/c_SI**3) * dm_term_dV
 
@@ -458,6 +456,11 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
         V_dm_final_grid_kms = np.sqrt(best_global_P * g['V_dm_sq_base_grid_kms'])
         V_bar_sq_grid_kms = np.clip(g['Vdisk_grid']**2 + g['Vbul_grid']**2 + g['Vgas_test_grid_kms'] * np.abs(g['Vgas_test_grid_kms']), 0, None) 
         V_tot_final_grid_kms = np.sqrt(V_bar_sq_grid_kms + V_dm_final_grid_kms**2)
+
+        # the final curves, for the graphs
+        g['V_tot_kms'] = V_tot_final_kms
+        g['V_dm_grid_kms'] = V_dm_final_grid_kms
+        g['V_tot_grid_kms'] = V_tot_final_grid_kms
         
         dm_grid_chi2_total += np.sum(((g['Vobs_grid'] - V_tot_final_grid_kms) / g['eVobs_grid'])**2)
         dm_grid_linear_total += np.sum(np.abs(g['Vobs_grid'] - V_tot_final_grid_kms))
@@ -633,108 +636,34 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             dest.write(src.read())
 
 
-    def generate_mass_scatter_plots(output_dir, stats):
-        if add_core_gas_central_density < 0.0:
-            return
-        m_b = np.array([s['M_b'] for s in stats])
-        gas_plus_tl = np.array([s['Gas_Plus_TL'] for s in stats])
-        tot_gas = np.array([s['R_max_Gas_Mass'] for s in stats])
-        dm_mass = np.array([s['R_max_DM_Mass'] for s in stats])
-        
-        plt.figure(figsize=(8, 6))
-        valid = (m_b > 0) & (dm_mass > 0)
-        plt.scatter(m_b[valid], dm_mass[valid], alpha=0.6, color='blue', edgecolors='k', linewidth=0.5)
-        plt.xscale('log')
-        plt.yscale('log')
-        plt.xlabel('R_max Baryon Mass $M_b$ [$M_{\\odot}$]', fontsize=11)
-        plt.ylabel('R_max Dark Mass [$M_{\\odot}$]', fontsize=11)
-        plt.title('Baryon Mass $M_b$ vs Dark Mass (to R_max)', fontsize=12)
-        plt.grid(True, which="both", ls="--", alpha=0.5)
-        plt.savefig(os.path.join(output_dir, "mb_vs_R_max_DM_Mass.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-        
-        plt.figure(figsize=(8, 6))
-        valid = (gas_plus_tl > 0) & (dm_mass > 0)
-        plt.scatter(gas_plus_tl[valid], dm_mass[valid], alpha=0.6, color='darkgreen', edgecolors='k', linewidth=0.5)
-        plt.xscale('log')
-        plt.yscale('log')
-        plt.xlabel('R_max Gas Mass + Stellar Mass (TL) [$M_{\\odot}$]', fontsize=11)
-        plt.ylabel('R_max Dark Mass [$M_{\\odot}$]', fontsize=11)
-        plt.title('Gas + Stellar Mass vs Total Dark Mass (to R_max)', fontsize=12)
-        plt.grid(True, which="both", ls="--", alpha=0.5)
-        plt.savefig(os.path.join(output_dir, "gas_plus_tl_vs_R_max_DM_Mass.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-        
-        plt.figure(figsize=(8, 6))
-        valid = (tot_gas > 0) & (dm_mass > 0)
-        plt.scatter(tot_gas[valid], dm_mass[valid], alpha=0.6, color='purple', edgecolors='k', linewidth=0.5)
-        plt.xscale('log')
-        plt.yscale('log')
-        plt.xlabel('R_max Integrated Gas Mass [$M_{\\odot}$]', fontsize=11)
-        plt.ylabel('R_max Dark Mass [$M_{\\odot}$]', fontsize=11)
-        plt.title('Gas Mass vs Total Dark Mass (to R_max)', fontsize=12)
-        plt.grid(True, which="both", ls="--", alpha=0.5)
-        plt.savefig(os.path.join(output_dir, "gas_mass_vs_R_max_DM_Mass.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-
-
-    def plot_edge_on_heatmap(g, density_cm3, cmap, colorbar_label, title, path):
-        """Whole disk seen edge on, in a square frame out to R_max. The -R half is a mirror of the +R half."""
-        x_kpc = np.concatenate((-g['R_grid_kpc'][::-1], g['R_grid_kpc']))
-        density_full = np.concatenate((density_cm3[::-1, :], density_cm3), axis=0)
-        x_mesh, z_mesh = np.meshgrid(x_kpc, g['Z_grid_kpc'], indexing='ij')
-
-        plt.figure(figsize=(9, 8))
-        vmin = max(density_cm3.max() * 1e-4, 1e-6)
-        pcm = plt.pcolormesh(x_mesh, z_mesh, density_full, shading='auto', cmap=cmap,
-                             norm=mcolors.LogNorm(vmin=vmin, vmax=density_cm3.max()))
-        plt.colorbar(pcm, label=colorbar_label, fraction=0.046, pad=0.04)
-
-        # white lines at each factor of 10. Empty cells are NaN so no line gets drawn around the edge of the sphere
-        levels = 10.0 ** np.arange(np.ceil(np.log10(vmin)), np.floor(np.log10(density_cm3.max())) + 1)
-        if len(levels) > 0:
-            contours = plt.contour(x_mesh, z_mesh, np.where(density_full > 0, density_full, np.nan), levels=levels, colors='white', linewidths=0.8)
-            plt.clabel(contours, fmt='%.0e', fontsize=7)
-
-        r_max_kpc = g['R'].max()
-        plt.xlim(-r_max_kpc, r_max_kpc)
-        plt.ylim(-r_max_kpc, r_max_kpc)
-        plt.gca().set_aspect('equal', adjustable='box')
-        plt.xlabel('x (kpc)')
-        plt.ylabel('z (kpc)')
-        plt.title(title)
-        plt.savefig(path, bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-
-    def generate_density_heatmaps(galaxy_dict, best_P):
-        print("\nGenerating 2D Gas and DM Heatmaps...")
-        for gal in galaxy_dict:
-            g = galaxy_dict[gal]
-            gas_density_m3 = g['gas_density_slice_m3']
-
-            gas_density_cm3 = gas_density_m3 / 1e6
-            dm_density_kg_m3 = best_P * (1/c_SI**3) * dm_density_term(gas_density_m3, dm_cutoff_density*(100)**3)
-            dm_density_cm3 = dm_density_kg_m3 / (m_p * 1e6)
-
-            plot_edge_on_heatmap(g, gas_density_cm3, 'viridis', 'Gas Density (particles / cm$^3$)',
-                                 f'{gal} 2D Gas Density (y=0 slice)',
-                                 os.path.join(output_gas_heatmaps, f"{gal}_gas_heatmap.png"))
-            plot_edge_on_heatmap(g, dm_density_cm3, 'plasma', 'DM Density Equivalent (protons / cm$^3$)',
-                                 f'{gal} 2D Dark Mass Density (y=0 slice)\n$k={best_P/ATOMIC_UNIT_POWER_W:.2f}$',
-                                 os.path.join(output_dm_heatmaps, f"{gal}_dm_heatmap.png"))
-
-    if DO_HEATMAPS:
-        generate_density_heatmaps(galaxies, best_global_P)
-
     # ---------------------------------------------------------
-    # RUN STATS COMPUTATION, LOGGING, AND SCATTER PLOTS
+    # RUN STATS COMPUTATION, LOGGING, AND GRAPHS
     # ---------------------------------------------------------
-    print("\nComputing galaxy mass statistics, appending log file, and plotting mass comparisons...")
+    print("\nComputing galaxy mass statistics...")
 
     galaxy_stats, global_stats = compute_galaxy_stats(galaxies, best_global_P)
 
+    if save_plot_data:
+        # Not on every run: parallel optimizer workers run with graphs off and share output_dir
+        for row in galaxy_stats:
+            galaxies[row['name']].update((key, row[key]) for key in ('M_b', 'Gas_Plus_TL', 'R_max_Gas_Mass', 'R_max_DM_Mass'))
+        plots.save_run(output_dir, with_slices=DO_HEATMAPS, galaxies=galaxies, settings={
+            'power_w': float(best_global_P),
+            'k': float(best_global_P/ATOMIC_UNIT_POWER_W),
+            'upsilon_disk': Upsilon_disk,
+            'upsilon_bulge': Upsilon_bulge,
+            'upsilon_factor': upsilon_factor,
+            'mond_is_fitted': mond_upsilon_file is not None,  # MOND has its own Upsilon factor per galaxy
+            'use_core_gas_file': use_core_gas_file,
+            'add_core_gas_central_density': add_core_gas_central_density,
+            'add_real_cgm_central_density': add_real_cgm_central_density,
+            'dm_cutoff_density': dm_cutoff_density,
+            'dm_protons_per_cm3': float(best_global_P * (1/c_SI**3) / (m_p * 1e6)),  # times dm_density_term(n in m^-3), the dark mass density
+            'num_minutes': num_minutes,
+        })
+
     if output_graphs:
-        # Only log on graphing runs: parallel optimizer workers run with graphs off and share output_dir
+        # Only log on graphing runs, for the same reason
         write_run_log(
             output_dir=output_dir,
             best_global_P=best_global_P,
@@ -751,186 +680,8 @@ def run_sparc_dm_brute_cgm(add_core_gas_central_density, add_core_gas_beta, r_co
             galaxy_stats=galaxy_stats
         )
 
-        # 5. Generate Output Plots
-        print("\nGenerating individual galaxy plots and master summary...")
-        all_V_obs = []
-        all_V_pred = []
-
-        for gal in galaxies:
-            g = galaxies[gal]
-            
-            gal_core_gas = g.get('core_gas_central_density', add_core_gas_central_density)
-            gas_to_use = 'Vgas'
-            if gal_core_gas != 0.0 or add_real_cgm_central_density > 0.0 or gal in supplied_gas_density:
-                gas_to_use = 'Vgas_test'
-
-            V_dm_final_obs_kms = np.sqrt(best_global_P * g['V_dm_sq_base_kms'])
-            V_bar_sq_obs_kms = np.clip(g['Vdisk']**2 + g['Vbul']**2 + g[gas_to_use] * np.abs(g[gas_to_use]), 0, None)
-            V_tot_final_pred_kms = np.sqrt(V_bar_sq_obs_kms + V_dm_final_obs_kms**2)
-            all_V_obs.extend(g['Vobs'])
-            all_V_pred.extend(V_tot_final_pred_kms)
-            
-            V_dm_final_grid_kms = np.sqrt(best_global_P * g['V_dm_sq_base_grid_kms'])
-            V_bar_sq_grid_kms_tom = np.clip(g['Vdisk_grid']**2 + g['Vbul_grid']**2 + g['Vgas_test_grid_kms'] * np.abs(g['Vgas_test_grid_kms']), 0, None) 
-            V_tot_final_grid_kms = np.sqrt(V_bar_sq_grid_kms_tom + V_dm_final_grid_kms**2)
-            
-            plt.figure(figsize=(9, 6))
-
-            # baryons + dm only over the observed range, R_min to R_max, with the ends put on exactly
-            R_min_kpc, R_max_kpc = g['R'][0], g['R'][-1]
-            inside = (g['R_grid_kpc'] > R_min_kpc) & (g['R_grid_kpc'] < R_max_kpc)
-            R_tot_plot = np.concatenate(([R_min_kpc], g['R_grid_kpc'][inside], [R_max_kpc]))
-            V_tot_plot = np.interp(R_tot_plot, g['R_grid_kpc'], V_tot_final_grid_kms)
-            plt.plot(R_tot_plot, V_tot_plot, 'r-', linewidth=2, label='baryons + dm')
-            plt.plot(g['R_grid_kpc'], V_dm_final_grid_kms, 'm--', label=f'dark mass (dm)', linewidth=0.8)
-            plt.plot(g['R_grid_kpc'], g['Vgas_test_grid_kms'], 'g', label="gas (as used)", linewidth=0.5)
-            plt.plot(g['R_grid_kpc'], g['Vgas_test_inDisk_grid_kms'], 'cyan', label="gas (inDisk)", linestyle='dotted', linewidth=0.9)
-
-            plt.plot(g['R'], g['Vgas'], 'g', label='gas (Lelli)', linestyle='dotted', linewidth=0.7)
-            # Lelli 2016 used 0.5 and 0.7. Other Upsilons are shown in the legend, and the baryons are then not Lelli's
-            disk_is_lelli = np.isclose(Upsilon_disk, 0.5)
-            bulge_is_lelli = np.isclose(Upsilon_bulge, 0.7)
-            disk_label = 'disk (Lelli)' if disk_is_lelli else rf'disk ($\Upsilon$:{Upsilon_disk:.2f})'
-            bulge_label = 'bulge (Lelli)' if bulge_is_lelli else rf'bulge ($\Upsilon$:{Upsilon_bulge:.2f})'
-            baryons_label = 'baryons (Lelli)' if disk_is_lelli and bulge_is_lelli else 'baryons (SPARC)'
-
-            plt.plot(g['R'], g['Vdisk'], 'violet', label=disk_label, linestyle='dashdot', linewidth=0.7)
-            if np.any(g['Vbul'] > 0):
-                plt.plot(g['R'], g['Vbul'], 'red', label=bulge_label, linestyle='dashed', linewidth=0.7)
-
-            lelli_all_baryon_v = np.sqrt(np.clip(g['Vdisk']**2 + g['Vbul']**2 + g['Vgas'] * np.abs(g['Vgas']), 0, None))
-            plt.plot(g['R'], lelli_all_baryon_v, 'blue', label=baryons_label, linewidth=0.7)
-            
-            max_r = max(g['R'])
-            plt.xlim(0.0, max_r + max_r*0.02) 
-            if mond_upsilon_file is not None:
-                mond_label = rf"MOND $\Upsilon_*$:{g['mond_upsilon_disk']:.2f}"
-                if np.any(g['Vbul'] > 0):
-                    mond_label += rf" $\Upsilon_b$:{g['mond_upsilon_bulge']:.2f}"
-                plt.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label=mond_label)
-            elif not use_core_gas_file:
-                plt.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label='MOND')
-        
-            plt.errorbar(g['R'], g['Vobs'], yerr=g['eVobs'], fmt='ko', label='observed', capsize=1.5, capthick=1.0, markersize=2, elinewidth=0.6)
-            
-            plt.xlabel('kpc', fontsize=12)
-            plt.ylabel('km/s', fontsize=12)
-            title = f"{gal} Kinematics (k = {best_global_P/ATOMIC_UNIT_POWER_W:.2f}, added gas: {g['added_gas_fraction']:.3f})"
-            if upsilon_factor != 1.0:
-                title += rf'$\Upsilon_f$:{upsilon_factor:.2f}'
-            plt.title(title)
-            leg = plt.legend(fontsize="small")
-            leg.get_frame().set_linewidth(0.0) 
-
-            plt.grid(True, linewidth=0.5, alpha=0.7)
-            
-            plt.savefig(os.path.join(output_galaxies, f"{gal}_dm_mass.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-            plt.close()
-
-        plt.figure(figsize=(9, 9))
-        plt.scatter(all_V_pred,all_V_obs, alpha=0.3, edgecolors='none', c='blue')
-        max_val = max(max(all_V_obs), max(all_V_pred))
-        plt.plot([0, max_val], [0, max_val], 'k--', linewidth=2, label='Newton')
-
-        plt.xlabel('Predicted Velocity (km/s)', fontsize=12)
-        plt.ylabel('Observed Velocity (km/s)', fontsize=12)
-        k_global = best_global_P/ATOMIC_UNIT_POWER_W
-        plt.title(f"Global Fit\n(k = {'0' if k_global == 0 else f'{k_global:.2f}'})", fontsize=14)
-        plt.legend(fontsize="small")
-        plt.grid(True)
-        plt.axis('equal')
-        plt.xlim(0, max_val + 20)
-        plt.ylim(0, max_val + 20)
-
-        plt.savefig(os.path.join(output_dir, "global_fit_vs_obs.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-
-        print("\nGenerating global acceleration scatter plot...")
-
-        all_g_obs = []
-        all_g_pred = []
-        all_g_labels = []  # which galaxy and radius each point is, to name any point left off the plot
-
-        for gal in galaxies:
-            g = galaxies[gal]
-            R_m = g['R'] * kpc_to_m
-            valid = R_m > 0 
-            
-            gal_core_gas = g.get('core_gas_central_density', add_core_gas_central_density)
-            gas_to_use = 'Vgas'
-            if gal_core_gas != 0.0 or add_real_cgm_central_density > 0.0 or gal in supplied_gas_density:
-                gas_to_use = 'Vgas_test'
-
-            V_dm_final_sq = best_global_P * g['V_dm_sq_base_kms']
-            V_bar_sq_kms = np.clip(g['Vdisk']**2 + g['Vbul']**2 + np.sign(g[gas_to_use])*(g[gas_to_use]**2), 0, None)
-            
-            V_tot_final_sq_ms = (V_bar_sq_kms + V_dm_final_sq) * (1000.0**2)
-            V_obs_sq_ms = (g['Vobs'] * 1000.0)**2
-            
-            g_obs = V_obs_sq_ms[valid] / R_m[valid]
-            g_pred = V_tot_final_sq_ms[valid] / R_m[valid]
-            
-            all_g_obs.extend(g_obs)
-            all_g_pred.extend(g_pred)
-            all_g_labels.extend((gal, r) for r in g['R'][valid])
-
-        with open(os.path.join(output_dir, ACCEL_POINTS_FILE), "w") as points_file:
-            points_file.write("# Every point of global_predicted_accel_vs_obs.png, before the cut to the axes. Read by accel_panels.py\n")
-            points_file.write(f"# power_w = {best_global_P}\n")
-            points_file.write(f"# k = {best_global_P/ATOMIC_UNIT_POWER_W}\n")
-            points_file.write(f"# use_core_gas_file = {use_core_gas_file}\n")
-            points_file.write(f"# add_core_gas_central_density = {add_core_gas_central_density}\n")
-            points_file.write(f"# add_real_cgm_central_density = {add_real_cgm_central_density}\n")
-            points_file.write("# galaxy R_kpc g_pred g_obs (m/s^2)\n")
-            for (label_gal, label_r), g_p, g_o in zip(all_g_labels, all_g_pred, all_g_obs):
-                points_file.write(f"{label_gal} {label_r:.3f} {g_p:.6e} {g_o:.6e}\n")
-
-        g_pred_arr = np.asarray(all_g_pred)
-        g_obs_arr = np.asarray(all_g_obs)
-        valid_pts = (g_pred_arr >= ACCEL_PLOT_MIN) & (g_pred_arr <= ACCEL_PLOT_MAX) & (g_obs_arr >= ACCEL_PLOT_MIN) & (g_obs_arr <= ACCEL_PLOT_MAX)
-        for i in np.flatnonzero(~valid_pts):
-            print(f"Not plotted, outside the axes: {all_g_labels[i][0]} R = {all_g_labels[i][1]:.2f} kpc, g_pred = {g_pred_arr[i]:.2e}, g_obs = {g_obs_arr[i]:.2e}")
-        x_pts = g_pred_arr[valid_pts]
-        y_pts = g_obs_arr[valid_pts]
-
-        plt.figure(figsize=(9, 9))
-        try:
-            log_x = np.log10(x_pts)
-            log_y = np.log10(y_pts)
-            density = gaussian_kde(np.vstack([log_x, log_y]))(np.vstack([log_x, log_y]))
-            idx = density.argsort()
-            x_sorted, y_sorted, d_sorted = x_pts[idx], y_pts[idx], density[idx]
-
-            sc = plt.scatter(x_sorted, y_sorted, c=d_sorted, cmap='viridis', s=12, alpha=0.7, edgecolors='none')
-            cbar = plt.colorbar(sc, fraction=0.046, pad=0.04)
-            cbar.set_label('Point Density (log-space KDE)', fontsize=11)
-        except Exception:
-            plt.scatter(x_pts, y_pts, alpha=0.3, edgecolors='none', c='blue')
-
-        plt.xscale('log')
-        plt.yscale('log')
-
-        plt.plot([ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], [ACCEL_PLOT_MIN, ACCEL_PLOT_MAX], 'k--', linewidth=1.2, label='Newton')
-
-        plt.xlim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
-        plt.ylim(ACCEL_PLOT_MIN, ACCEL_PLOT_MAX)
-        plt.gca().set_aspect('equal', adjustable='box')  # not plt.axis('square'), which autoscales and pads the limits
-
-        for axis in (plt.gca().xaxis, plt.gca().yaxis):
-            axis.set_major_formatter(FuncFormatter(lambda value, _: f"{np.log10(value):.0f}"))  # -13, not 10^-13
-        plt.ylabel(r'Observed Acceleration $\log(g_\mathrm{obs})$ [m s$^{-2}$]', fontsize=12)
-        plt.xlabel(r'Predicted Acceleration $\log(g_\mathrm{pred})$ [m s$^{-2}$]', fontsize=12)
-        k_global = best_global_P/ATOMIC_UNIT_POWER_W
-        plt.title(f"Global Fit\n(k = {'0' if k_global == 0 else f'{k_global:.2f}'})", fontsize=14)
-        plt.legend(fontsize="small", loc="upper left")
-        plt.grid(True, which="major", ls="--", alpha=0.5)
-
-        plt.savefig(os.path.join(output_dir, "global_predicted_accel_vs_obs.png"), bbox_inches='tight', dpi=GRAPH_DPI)
-        plt.close()
-
-
-
-        generate_mass_scatter_plots(output_dir, galaxy_stats)
+        # 5. Generate Output Plots, from the data just saved
+        plots.draw_run(output_dir)
 
     print(f"All operations completed successfully. Files and plots saved to '{output_dir}'.")
 

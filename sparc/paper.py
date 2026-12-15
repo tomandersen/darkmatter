@@ -8,6 +8,9 @@
   5. Added gas and halo tables, the only place R_200 is evaluated
   6. The four-panel acceleration figure from the step 4 tests, accel_panels.png. On its own: .venv/bin/python sparc/accel_panels.py
 
+Every graph is drawn from data saved in the run folder, so none needs a new run: redraw.py draws a run's graphs again, and
+paper_figures.py makes the PDFs of the paper. Neither is run from here, so a new run can't change the paper.
+
 All steps resume: stop it any time, and the same command picks up where it stopped. Numbers are in paper_params.py,
 except the three picked from this run's results, which go in <run folder>/pareto_front.txt. After step 1 and step 1b
 paper.py writes the tables to that file and asks for the numbers. Press return instead to stop, and fill them in the
@@ -21,11 +24,14 @@ change run_tag for a new run. --quick goes to sparc/results/quick, emptied each 
   .venv/bin/python sparc/paper.py --power 16 --beta 3 --density 0.32   full run that answers its own questions
   .venv/bin/python sparc/paper.py --quick            a few minutes on 5 galaxies, to check that it all runs
   .venv/bin/python sparc/paper.py --fast             FAST_EFFORT, to try out settings. With --quick: the 5 galaxies at FAST_EFFORT
+  .venv/bin/python sparc/paper.py --plot-data        only fills in the plot data of step 4 tests done before the model saved it, about
+                                                     10 minutes each. Names of tests can follow, eg newton no_gas. Default: all that lack it
 """
 import argparse
 import json
 import os
 import shlex
+import shutil
 import sys
 import time
 from datetime import datetime
@@ -175,6 +181,44 @@ def run_tests():
         print(f"{name:<20}{row['err_per_point']:>10.4f}{row['power_w']:>12.4g}{row['unobserved_gas_fraction']:>16.3f}")
 
 
+def fill_plot_data(names):
+    """Saves the plot data of tests that were done before the model saved it: runs them again, without drawing or touching the results.
+
+    The model gives the same numbers every time, so each test must reproduce its saved points and fit exactly. If it doesn't, the model
+    has changed since the run, and this stops and leaves the new data in working/.
+    """
+    from paper_params import output_dir, run_dir, working_dir
+    from plots import ACCEL_POINTS_FILE, GAS_SLICES_FILE, PLOT_DATA_FILE
+    from sparc_dm_bruteCGM import run_sparc_dm_brute_cgm
+
+    def points(folder):
+        return [line for line in (Path(folder) / ACCEL_POINTS_FILE).read_text().splitlines() if not line.startswith("#")]
+
+    runs = test_runs()
+    unknown = [name for name in names if name not in runs]
+    if unknown:
+        raise SystemExit(f"No such tests: {unknown}. The tests are {list(runs)}")
+    results = json.loads((run_dir() / "test_results.json").read_text())
+    for name in names or runs:
+        folder, kwargs = runs[name]
+        done, fresh = Path(output_dir(folder)), Path(working_dir(f"plot_data_{folder}"))
+        if (done / PLOT_DATA_FILE).exists():
+            print(f"Test {name} already has its plot data")
+            continue
+        if name not in results:
+            print(f"Test {name} has not been done. paper.py will save its plot data when it runs")
+            continue
+        err_per_point, _, _ = timed_step(f"Plot data: {name}", lambda: run_sparc_dm_brute_cgm(
+            output_graphs=False, save_plot_data=True, output_dir_override=str(fresh), **kwargs))
+        if points(fresh) != points(done) or abs(err_per_point / results[name]["err_per_point"] - 1) > 1e-9:
+            raise SystemExit(f"Test {name} no longer gives the saved results, so its plot data was not added. It is in {fresh}")
+        for file in (PLOT_DATA_FILE, GAS_SLICES_FILE):
+            if (fresh / file).exists():
+                shutil.move(fresh / file, done / file)
+        shutil.rmtree(fresh)
+        print(f"Test {name}: all {len(points(done))} points and the fit match the run. Plot data saved in {done}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--quick", action="store_true", help="a few minutes on 5 galaxies, in sparc/results/quick, emptied first")
@@ -182,7 +226,10 @@ def main():
     parser.add_argument("--power", type=float, help="answer for the power in W, after step 1")
     parser.add_argument("--beta", type=float, help="answer for the core gas beta, after step 1b")
     parser.add_argument("--density", type=float, help="answer for the core gas central density per cc, after step 1b")
+    parser.add_argument("--plot-data", nargs="*", metavar="TEST", help="only fill in missing plot data of finished step 4 tests")
     args = parser.parse_args()
+    if args.plot_data is not None and (args.quick or args.fast):
+        parser.error("--plot-data is for a finished full run, not --quick or --fast")
     command = shlex.join([os.path.relpath(sys.executable), *sys.argv])  # as typed, before the chdir below
 
     os.chdir(Path(__file__).resolve().parent.parent)  # the model opens its data files relative to the repo root
@@ -202,6 +249,9 @@ def main():
     auto_choices.update({name: value for name, value in answers.items() if value is not None})
     print(f"Results in {run_folder}")
     print(f"Effort: {PAPER_PARAMS['effort']}")
+    if args.plot_data is not None:
+        fill_plot_data(args.plot_data)
+        return
     show_dashboards()
 
     import accel_panels

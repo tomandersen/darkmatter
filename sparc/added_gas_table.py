@@ -11,6 +11,8 @@ Dark mass inside R_200 has two parts:
   - disk dark mass = grid dark mass inside R_max - analytic dark mass inside R_max, all treated as enclosed
 The grid values need a model run of a few minutes, so they are cached in OUTPUT_DIR. The cache is
 rebuilt when the core densities or the parameters change.
+
+The graphs are drawn from the table alone, so redraw.py and paper_figures.py can draw them for any run, whatever paper_params.py says.
 """
 import contextlib
 import hashlib
@@ -18,18 +20,17 @@ import os
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import brentq
 
 from cgm_integral import ADDED_GAS_MASS_PER_PARTICLE, evaluate_dm_mass_integral
 from mond_upsilon_fit import OUTPUT_FILE as MOND_UPSILON_FILE
 from paper_params import PAPER_PARAMS, core_densities_file, model_args, output_dir, working_dir
-from sparc_data import GRAPH_DPI, lelli_baryonic_mass, load_properties, load_rotation_curves
+from plots import SCREEN_STYLE, plt, save_figure
+from sparc_data import lelli_baryonic_mass, load_properties, load_rotation_curves
 
 SPARC_DIR = Path(__file__).resolve().parent
+TABLE_FILE = "added_gas_table.txt"
 
 HE_FACTOR = 1.33
 HUBBLE = 71.0                   # km/s/Mpc
@@ -162,7 +163,7 @@ def solve_r200(lelli_mass, disk_dark_mass, n0_core, rc_core_kpc, n0_cgm, rc_cgm_
     return brentq(excess, 0.01, 1e4, xtol=1e-3)
 
 
-def build_row(name, n0_core, properties, curves, grid_dark_mass):
+def build_row(name, n0_core, properties, curves, grid_dark_mass, mond_f):
     luminosity, hi, v_flat = (properties[name][key] for key in ("L36", "MHI", "Vflat"))
     r_max = float(curves[name]["R"][-1])  # the last observed radius
 
@@ -209,6 +210,7 @@ def build_row(name, n0_core, properties, curves, grid_dark_mass):
         "DM_R200": dm_r_200,
         "Tot_R200": lelli_mass + added_r_200 + dm_r_200,
         "Vflat": v_flat,
+        "MOND_f": mond_f.get(name, np.nan),
     }
 
 
@@ -222,9 +224,19 @@ def write_table(rows, path):
         f.write("# Add/Gas and Add/Mass use Add_Rmax. Vflat 0 = not measured.\n")
         f.write("# DM_Rmax: model grid dark mass inside R_max. DM_Disk: DM_Rmax minus the analytic added gas part.\n")
         f.write("# DM_R200: analytic added gas dark mass inside R200 + DM_Disk.\n")
+        f.write(f"# MOND_f: MOND's Upsilon factor for the galaxy, from {MOND_UPSILON_FILE.name}. nan = not fitted.\n")
         f.write(f"{columns[0]:<12}" + "".join(f"{c:>11}" for c in columns[1:]) + "\n")
         for row in rows:
             f.write(f"{row['Galaxy']:<12}" + "".join(f"{row[c]:>11.4g}" for c in columns[1:]) + "\n")
+
+
+def read_table(path):
+    """The table as {column: array}, as written by write_table. Galaxy is an array of names, the rest are numbers."""
+    lines = [line.split() for line in Path(path).read_text().splitlines() if not line.startswith("#")]
+    columns = dict(zip(lines[0], zip(*lines[1:])))
+    if "MOND_f" not in columns:
+        raise SystemExit(f"{path} was written before it had the MOND_f column. Run added_gas_table.py again for that run")
+    return {name: np.array(values) if name == "Galaxy" else np.array(values, dtype=float) for name, values in columns.items()}
 
 
 BLUE = "#2a78d6"
@@ -232,19 +244,20 @@ ORANGE = "#eb6834"
 INK = "#52514e"
 GRID = "#e4e3df"
 BACKGROUND = "white"
+UNIT = r"$10^9\ M_\odot$"
 
 
-def new_axes(xlabel, ylabel, title):
-    fig, ax = plt.subplots(figsize=(7, 5.2), facecolor=BACKGROUND)
+def new_axes(xlabel, ylabel, title, style):
+    fig, ax = plt.subplots(figsize=style["halo_size"], facecolor=BACKGROUND, layout=style["layout"])
     ax.set_facecolor(BACKGROUND)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel(xlabel, color=INK)
-    ax.set_ylabel(ylabel, color=INK)
-    ax.set_title(title, loc="left", fontsize=12)
-    ax.grid(True, color=GRID, linewidth=0.7)
+    ax.set_xlabel(xlabel, color=INK, fontsize=style["halo_label"])
+    ax.set_ylabel(ylabel, color=INK, fontsize=style["halo_label"])
+    ax.set_title(title, loc="left", fontsize=style["halo_title"])
+    ax.grid(True, color=GRID, linewidth=style["halo_grid_line"])
     ax.set_axisbelow(True)
-    ax.tick_params(colors=INK, which="both", length=3)
+    ax.tick_params(colors=INK, which="both", length=3, labelsize=style["halo_tick"])
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
@@ -252,11 +265,11 @@ def new_axes(xlabel, ylabel, title):
     return fig, ax
 
 
-def points(ax, x, y, color=BLUE, label=None):
-    ax.scatter(x, y, s=26, color=color, alpha=0.75, edgecolors=BACKGROUND, linewidths=0.5, label=label, zorder=3)
+def points(ax, x, y, style, color=BLUE, label=None):
+    ax.scatter(x, y, s=style["halo_marker"], color=color, alpha=0.75, edgecolors=BACKGROUND, linewidths=style["halo_marker_edge"], label=label, zorder=3)
 
 
-def ratio_lines(ax, x, y, ratios):
+def ratio_lines(ax, x, y, ratios, style):
     """Dashed y = ratio * x reference lines across the data range, labelled at the right end."""
     x_max = np.nanmax(x)
     lo = np.nanmin(x)
@@ -264,91 +277,101 @@ def ratio_lines(ax, x, y, ratios):
     for ratio in ratios:
         end = min(x_max, y_max / ratio)
         xs = np.array([lo, end])
-        ax.plot(xs, ratio * xs, color=INK, linewidth=0.9, linestyle="--", zorder=2)
-        ax.annotate(f"{ratio:g}:1", (end, ratio * end), xytext=(4, 0), textcoords="offset points", color=INK, fontsize=9)
+        ax.plot(xs, ratio * xs, color=INK, linewidth=style["halo_line"], linestyle="--", zorder=2)
+        ax.annotate(f"{ratio:g}:1", (end, ratio * end), xytext=(4, 0), textcoords="offset points", color=INK, fontsize=style["halo_note"])
 
 
-def save(fig, name):
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / name, dpi=GRAPH_DPI, facecolor=fig.get_facecolor())
-    plt.close(fig)
+def added_gas_vs_lelli_gas(table, style=SCREEN_STYLE):
+    has_gas = table["Gas"] > 0
+    gas, added = table["Gas"][has_gas], table["Add_Rmax"][has_gas]
+    fig, ax = new_axes(f"Lelli gas mass, 1.33 HI ({UNIT})", f"Added gas inside $R_{{max}}$ ({UNIT})", "Added gas vs observed gas", style)
+    points(ax, gas, added, style)
+    ratio_lines(ax, gas, added, [1, 0.1], style)
+    return fig
 
 
-def column(rows, key):
-    return np.array([row[key] for row in rows], dtype=float)
+def added_gas_vs_lelli_mass(table, style=SCREEN_STYLE):
+    fig, ax = new_axes(f"Lelli total mass ({UNIT})", f"Added gas inside $R_{{max}}$ ({UNIT})", "Added gas vs observed baryons", style)
+    points(ax, table["Mass"], table["Add_Rmax"], style)
+    ratio_lines(ax, table["Mass"], table["Add_Rmax"], [1, 0.1], style)
+    return fig
 
 
-def make_graphs(rows):
-    gas, mass = column(rows, "Gas"), column(rows, "Mass")
-    added_r_max = column(rows, "Add_Rmax")
-    added_r_200 = column(rows, "Add_R200")
-    total = column(rows, "Tot_R200")
-    v_flat = column(rows, "Vflat")
-    unit = r"$10^9\ M_\odot$"
+def total_r200_vs_lelli_mass(table, style=SCREEN_STYLE):
+    fig, ax = new_axes(f"Lelli total mass ({UNIT})", f"Total mass inside $R_{{200}}$ ({UNIT})", "Halo mass vs observed baryons", style)
+    points(ax, table["Mass"], table["Tot_R200"], style)
+    ratio_lines(ax, table["Mass"], table["Tot_R200"], [100, 10, 1], style)
+    return fig
 
-    has_gas = gas > 0
-    fig, ax = new_axes(f"Lelli gas mass, 1.33 HI ({unit})", f"Added gas inside $R_{{max}}$ ({unit})",
-                       "Added gas vs observed gas")
-    points(ax, gas[has_gas], added_r_max[has_gas])
-    ratio_lines(ax, gas[has_gas], added_r_max[has_gas], [1, 0.1])
-    save(fig, "1_added_gas_vs_lelli_gas.png")
 
-    fig, ax = new_axes(f"Lelli total mass ({unit})", f"Added gas inside $R_{{max}}$ ({unit})",
-                       "Added gas vs observed baryons")
-    points(ax, mass, added_r_max)
-    ratio_lines(ax, mass, added_r_max, [1, 0.1])
-    save(fig, "2_added_gas_vs_lelli_mass.png")
-
-    fig, ax = new_axes(f"Lelli total mass ({unit})", f"Total mass inside $R_{{200}}$ ({unit})",
-                       "Halo mass vs observed baryons")
-    points(ax, mass, total)
-    ratio_lines(ax, mass, total, [100, 10, 1])
-    save(fig, "3_total_r200_vs_lelli_mass.png")
-
-    fig, ax = new_axes(f"Lelli total mass ({unit})", r"Baryon fraction inside $R_{200}$",
-                       "Baryon fraction vs observed baryons")
+def baryon_fraction_vs_lelli_mass(table, style=SCREEN_STYLE):
+    fig, ax = new_axes(f"Lelli total mass ({UNIT})", r"Baryon fraction inside $R_{200}$", "Baryon fraction vs observed baryons", style)
     ax.set_yscale("linear")
     ax.set_ylim(0, 0.3)
-    points(ax, mass, (mass + added_r_200) / total)
-    ax.axhline(COSMIC_BARYON_FRACTION, color=INK, linewidth=0.9, linestyle="--", zorder=2)
+    points(ax, table["Mass"], (table["Mass"] + table["Add_R200"]) / table["Tot_R200"], style)
+    ax.axhline(COSMIC_BARYON_FRACTION, color=INK, linewidth=style["halo_line"], linestyle="--", zorder=2)
     ax.annotate(f"cosmic mean {COSMIC_BARYON_FRACTION}", (ax.get_xlim()[0], COSMIC_BARYON_FRACTION),
-                xytext=(6, 4), textcoords="offset points", color=INK, fontsize=9)
-    save(fig, "4_baryon_fraction_vs_lelli_mass.png")
+                xytext=(6, 4), textcoords="offset points", color=INK, fontsize=style["halo_note"])
+    return fig
 
-    # Baryonic Tully-Fisher: is the relation still tight once the added gas is counted?
-    has_v_flat = v_flat > 0
-    fig, ax = new_axes(r"$V_{flat}$ (km/s)", f"Baryonic mass ({unit})", "Baryonic Tully-Fisher, with and without added gas")
-    for y, color, name in ((mass, BLUE, "Lelli mass"), (mass + added_r_max, ORANGE, r"Lelli + added gas inside $R_{max}$")):
-        log_v, log_m = np.log10(v_flat[has_v_flat]), np.log10(y[has_v_flat])
+
+def baryonic_tully_fisher(table, style=SCREEN_STYLE):
+    """Is the relation still tight once the added gas is counted?"""
+    has_v_flat = table["Vflat"] > 0
+    v_flat, mass, added = (table[name][has_v_flat] for name in ("Vflat", "Mass", "Add_Rmax"))
+    fig, ax = new_axes(r"$V_{flat}$ (km/s)", f"Baryonic mass ({UNIT})", "Baryonic Tully-Fisher, with and without added gas", style)
+    for y, color, name in ((mass, BLUE, "Lelli mass"), (mass + added, ORANGE, r"Lelli + added gas inside $R_{max}$")):
+        log_v, log_m = np.log10(v_flat), np.log10(y)
         slope, intercept = np.polyfit(log_v, log_m, 1)
         scatter = np.std(log_m - (slope * log_v + intercept))
         print(f"BTFR {name}: slope {slope:.2f}, rms scatter {scatter:.3f} dex, {has_v_flat.sum()} galaxies")
-        points(ax, v_flat[has_v_flat], y[has_v_flat], color=color, label=f"{name}: slope {slope:.2f}, scatter {scatter:.2f} dex")
-    ax.legend(frameon=False, labelcolor=INK, fontsize=9)
-    save(fig, "5_baryonic_tully_fisher.png")
+        points(ax, v_flat, y, style, color=color, label=f"{name}: slope {slope:.2f}, scatter {scatter:.2f} dex")
+    ax.legend(frameon=False, labelcolor=INK, fontsize=style["halo_note"])
+    return fig
 
-    # MOND's one parameter per galaxy scales the stellar mass, Upsilon = (0.5, 0.7) f, which adds (f - 1) M_star of mass,
-    # positive or negative. Shown beside the added gas inside R_max (positive by design), both as a fraction of the Lelli mass. Only the
-    # spread is meant to compare: the two are not strictly the same quantity, so no statistics on the points.
-    mond_f = load_mond_upsilon()
-    has_f = np.array([row["Galaxy"] in mond_f for row in rows])
-    f = np.array([mond_f.get(row["Galaxy"], np.nan) for row in rows])
-    stellar = mass - gas  # 0.5 L_disk + 0.7 L_bulge
+
+def added_fraction_vs_mond(table, style=SCREEN_STYLE):
+    """MOND's one parameter per galaxy scales the stellar mass, Upsilon = (0.5, 0.7) f, which adds (f - 1) M_star of mass,
+    positive or negative. Shown beside the added gas inside R_max (positive by design), both as a fraction of the Lelli mass. Only the
+    spread is meant to compare: the two are not strictly the same quantity, so no statistics on the points."""
+    mass, f = table["Mass"], table["MOND_f"]
+    has_f = np.isfinite(f)
+    stellar = mass - table["Gas"]  # 0.5 L_disk + 0.7 L_bulge
     mond_fraction = (f - 1.0) * stellar / mass
-    added_fraction = added_r_max / mass
+    added_fraction = table["Add_Rmax"] / mass
     log_mass = np.log10(mass * 1e9)
     fig, ax = new_axes(r"Lelli total mass, $\log_{10}(M/M_\odot)$", "Added mass / Lelli total mass",
-                       "Added mass fraction: added gas vs MOND Upsilon fit")
+                       "Added mass fraction: added gas vs MOND Upsilon fit", style)
     ax.set_xscale("linear")
     ax.set_yscale("linear")
-    ax.axhline(0.0, color=INK, linewidth=0.9, zorder=2)
-    points(ax, log_mass[has_f], mond_fraction[has_f], color=ORANGE, label=r"MOND, $(f - 1)\,M_\star$")
-    points(ax, log_mass, added_fraction, color=BLUE, label=r"Added gas inside $R_{max}$")
+    ax.axhline(0.0, color=INK, linewidth=style["halo_line"], zorder=2)
+    points(ax, log_mass[has_f], mond_fraction[has_f], style, color=ORANGE, label=r"MOND, $(f - 1)\,M_\star$")
+    points(ax, log_mass, added_fraction, style, color=BLUE, label=r"Added gas inside $R_{max}$")
     ax.set_xlim(7.5, 12.0)
     y_max = 1.05 * np.nanmax(np.abs(np.concatenate([mond_fraction[has_f], added_fraction])))
     ax.set_ylim(-y_max, y_max)
-    ax.legend(frameon=False, labelcolor=INK, fontsize=9, loc="upper left")
-    save(fig, "6_added_fraction_vs_mond.png")
+    ax.legend(frameon=False, labelcolor=INK, fontsize=style["halo_note"], loc=style["halo_mond_legend"])
+    return fig
+
+
+GRAPHS = {
+    "1_added_gas_vs_lelli_gas": added_gas_vs_lelli_gas,
+    "2_added_gas_vs_lelli_mass": added_gas_vs_lelli_mass,
+    "3_total_r200_vs_lelli_mass": total_r200_vs_lelli_mass,
+    "4_baryon_fraction_vs_lelli_mass": baryon_fraction_vs_lelli_mass,
+    "5_baryonic_tully_fisher": baryonic_tully_fisher,
+    "6_added_fraction_vs_mond": added_fraction_vs_mond,
+}
+
+
+def draw_graphs(folder, style=SCREEN_STYLE, file_type="png"):
+    """Every graph, from the table in folder."""
+    table = read_table(Path(folder) / TABLE_FILE)
+    for name, graph in GRAPHS.items():
+        fig = graph(table, style)
+        if style["layout"] is None:
+            fig.tight_layout()
+        save_figure(fig, Path(folder) / f"{name}.{file_type}", tight=False)
 
 
 def main(case="cgm"):
@@ -358,11 +381,12 @@ def main(case="cgm"):
     curves = load_rotation_curves()
     OUTPUT_DIR.mkdir(exist_ok=True)
     grid_dark_mass = load_grid_dark_mass(list(core_densities))
-    rows = [build_row(name, n0, properties, curves, grid_dark_mass) for name, n0 in core_densities.items()]
+    mond_f = load_mond_upsilon()
+    rows = [build_row(name, n0, properties, curves, grid_dark_mass, mond_f) for name, n0 in core_densities.items()]
 
-    table_file = OUTPUT_DIR / "added_gas_table.txt"
+    table_file = OUTPUT_DIR / TABLE_FILE
     write_table(rows, table_file)
-    make_graphs(rows)
+    draw_graphs(OUTPUT_DIR)
 
     inside = sum(row["R200"] < row["R_max"] for row in rows)
     print(f"{len(rows)} galaxies written to {table_file}")
