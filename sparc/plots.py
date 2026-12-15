@@ -41,6 +41,7 @@ SCREEN_STYLE = {
     # rotation curves
     "curve_size": (9, 6),
     "curve_label": 12, "curve_title": 12, "curve_tick": 10, "curve_legend": "small",
+    "curve_legend_below": False,  # True: under the plot, where it hides no data. Needs the constrained layout
     "total_line": 2, "dark_mass_line": 0.8, "gas_used_line": 0.5, "gas_in_disk_line": 0.9, "gas_lelli_line": 0.7,
     "disk_line": 0.7, "bulge_line": 0.7, "baryons_line": 0.7, "mond_line": 1,
     "observed_marker": 2, "error_line": 0.6, "error_cap": 1.5, "error_cap_line": 1.0, "curve_grid_line": 0.5,
@@ -180,7 +181,10 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
         title += rf"$\Upsilon_f$:{settings['upsilon_factor']:.2f}"
     ax.set_title(title, fontsize=style["curve_title"])
     ax.tick_params(labelsize=style["curve_tick"])
-    ax.legend(fontsize=style["curve_legend"]).get_frame().set_linewidth(0.0)
+    if style["curve_legend_below"]:
+        fig.legend(fontsize=style["curve_legend"], loc="outside lower center", ncols=5, frameon=False, columnspacing=1.0, handletextpad=0.5)
+    else:
+        ax.legend(fontsize=style["curve_legend"]).get_frame().set_linewidth(0.0)
     ax.grid(True, linewidth=style["curve_grid_line"], alpha=0.7)
     return fig
 

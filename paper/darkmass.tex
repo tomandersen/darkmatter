@@ -164,7 +164,7 @@ The gravitational contribution of a razor-thin exponential disk can be computed 
 We thus wrote a python program to determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark matter from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with about a million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an $R, \Phi, Z$ position, a density of particles, and a volume. With the data at hand, the layout of baryons and dark matter is always cylindrically symmetric, but our 3D grid model has the capability to use heterogeneous data, as that becomes available \citep{lelliTestingDarkMatter2026}. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the millions of individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the \citet{lelliSPARCMassModels2016}. An exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$, as in Lelli is used. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas — whether in or outside of the disk — will contribute to acceleration and mass. 
 \begin{figure}
 \centering
-\includegraphics[width=0.99\columnwidth]{ESO116-G012_gas_heatmap.png}
+\includegraphics[width=0.99\columnwidth]{ESO116-G012_gas_heatmap.pdf}
 \caption{Gas density plot for ESO116-G012. Our fitting routine added 12\% of the Lelli baryonic mass to the galaxy as ionized core and CGM gas to $R_{\text{max}}$. The CGM halo extends far beyond the diameter shown here, which is 1.1 times $R_{\text{max}}$.}
 \label{fig:ngc300_gas}
 \end{figure}
@@ -202,8 +202,7 @@ A selection of graphs is shown here. Many more, (including all 175 galaxy rotati
 
 \begin{figure*}
 \centering
-\includegraphics[width=2.1\columnwidth]{all/accel_panels_top.png}
-\includegraphics[width=2.1\columnwidth]{all/accel_panels_bottom.png}
+\includegraphics[width=\textwidth]{all/accel_panels.pdf}
 \caption{All 4 fits, each with all 3391 SPARC data points. \textbf{1) Newton} - note the deviation from the dashed Newton line as accelerations drop below $10^{-10} m/s$. \textbf{2) No added gas} - here we treat the SPARC data as complete, and solve for k from equation (\ref{mainEquation}) obtaining $k = 1.44$. \textbf{3) Add gas} - a single global parameter added, $k = 0.67$. \textbf{4) Add gas fit} - $k = 0.67$ is assumed, and each galaxy is best fit for the central density of added gas. 
  \textbf{Axes:} the acceleration implied by the observed velocity $V_{obs}$ is on the vertical axis, the x axis has the predicted acceleration from all modelled and observed baryons + any dark matter added by the model introduced in this paper. The KDE colour density is to aid in visualization.}
 \label{fig:global_accel}
@@ -212,14 +211,14 @@ A selection of graphs is shown here. Many more, (including all 175 galaxy rotati
 
 \begin{figure*}
 \centering
-\includegraphics[width=1.6\columnwidth]{compare/NGC5985_dm_mass_newton.png}
+\includegraphics[width=1.6\columnwidth]{compare/NGC5985_dm_mass_newton.pdf}
 \caption{NGC 5985 for the Newton fit. NGC 5985, is a quality '1' galaxy in the SPARC dataset. A check on the model and code. The 'baryons + dm' line is right on top of the 'baryons (Lelli)' line as there is no dark matter added. The same galaxy is plotted for all 4 models in the appendicies.}
 \label{fig:4_runs_one_galaxy_Newton}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=1.5\columnwidth]{gallery/IC2574_dm_mass.png}
+\includegraphics[width=1.5\columnwidth]{gallery/IC2574_dm_mass.pdf}
 \caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  The entire the gallery is in the appendices.}
 \label{fig:IC2574_main}
 \end{figure*}
@@ -281,7 +280,7 @@ Fig.~\ref{fig:added_vs_mond} compares $f_{\text{add}}$ with the mass that the MO
 
 \begin{figure}
 \centering
-\includegraphics[width=0.95\columnwidth]{halo/6_added_fraction_vs_mond.png}
+\includegraphics[width=0.95\columnwidth]{halo/6_added_fraction_vs_mond.pdf}
 \caption{Added mass as a fraction of $M_b$ for all 175 galaxies. Blue: our added gas inside $R_{\max}$, $f_{\text{add}}$, in the 'Add gas fit' run; it is positive by construction. Orange: the mass the MOND fit adds or removes with its one parameter per galaxy, $(f_i - 1)\,M_\star$, with $M_\star = 0.5\,L_{\text{disk}} + 0.7\,L_{\text{bulge}}$. The two are not strictly comparable, but the scatter of our added gas is within that of the MOND fit, which is another indication of the physical quality of our fit.}
 \label{fig:added_vs_mond}
 \end{figure}
@@ -294,7 +293,7 @@ Another goal of adding the CGM was to determine if we could generate appropriate
 
 \begin{figure}
 \centering
-\includegraphics[width=0.95\columnwidth]{halo/3_total_r200_vs_lelli_mass.png}
+\includegraphics[width=0.95\columnwidth]{halo/3_total_r200_vs_lelli_mass.pdf}
 \caption{Halo masses. The halo mass is the sum of all baryonic matter, including our added CGM and core gas, for the 'Add gas fit' run, plus the generated dark matter for our model, inside $R_{200}$ vs the Lelli mass for all 175 galaxies.}
 \label{fig:halo_total}
 \end{figure}
@@ -303,7 +302,7 @@ We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from bot
 
 \begin{figure}
 \centering
-\includegraphics[width=0.90\columnwidth]{halo/4_baryon_fraction_vs_lelli_mass.png}
+\includegraphics[width=0.90\columnwidth]{halo/4_baryon_fraction_vs_lelli_mass.pdf}
 \caption{Baryon fraction. Baryon fraction inside $R_{200}$ for the 175 SPARC galaxies in our model, in the 'Add gas fit' run.}
 \label{fig:halo_baryon_fraction}
 \end{figure}
@@ -376,28 +375,28 @@ We do not speculate on a physical meaning for this relation in this work.
 \section{Sample Graph from each run}
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_newton.png}
+\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_newton.pdf}
 \caption{NGC 5985 Newton: a check on the model and code. The 'baryons + dm' line is right on top of the 'baryons (Lelli)' line as there is no dark matter added.}
 \label{fig:4_runs_one_galaxy_Newton_A}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_no_gas.png}
+\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_no_gas.pdf}
 \caption{NGC 5985: No added gas - our model is run on the SPARC HI gas only.}
 \label{fig:4_runs_one_galaxy_No_added_gas}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_single.png}
+\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_single.pdf}
 \caption{NGC 5985: Add gas - gas is added to each galaxy, with the same central starting density of $0.75406\ \mathrm{cm}^{-3}$.}
 \label{fig:4_runs_one_galaxy_add_gas}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_variable_gas.png}
+\includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_variable_gas.pdf}
 \caption{NGC 5985: Add gas fit . In the case of NGC 5985, for both our fit and MOND, lots of extra mass was added - in the case of MOND - the mass to luminosity ratio of the stars more than doubled, while our model added (ionized) gas to a factor of 0.179 of the Lelli galaxy mass. The distribution of the added gas can be seen by comparing the \textit{gas (Lelli)} line to our \textit{gas (inDisk)} line, and the \textit{gas (as used)} lines. The gas our model added goes mostly in the core - below 12 kpc. Since we add gas in a spherically symmetric manner, the gas (as used) line is above the gas (inDisk) line. The MOND fit here is very similar to \citet{liFittingRadialAcceleration2018}}.
 \label{fig:4_runs_one_galaxy_added_gas_fit}
 \end{figure*}
@@ -408,56 +407,56 @@ All 175 images are available online.
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/IC2574_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/IC2574_dm_mass.pdf}
 \caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core.  }
 \label{fig:galleryIC2574}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/UGC05721_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/UGC05721_dm_mass.pdf}
 \caption{Gallery: UGC 5721: dark matter dominated with a cuspy core. It's a nice galaxy you should look at more often.}
 \label{fig:galleryUGC05721}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/NGC2976_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/NGC2976_dm_mass.pdf}
 \caption{Gallery. NGC 2976: shows a shallow cored dark matter profile. }
 \label{fig:galleryNGC2976}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/NGC2403_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/NGC2403_dm_mass.pdf}
 \caption{Gallery. NGC 2403: benchmark flat rotation curve.  }
 \label{fig:galleryNGC2403}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/UGC02885_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/UGC02885_dm_mass.pdf}
 \caption{Gallery. UGC 2885: a large galaxy also in \citet{rubinRotationalProperties211980}.}
 \label{fig:galleryUGC02885}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/ESO116-G012_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/ESO116-G012_dm_mass.pdf}
 \caption{Gallery. ESO116-G012: A bulgeless late-type galaxy. }
 \label{fig:galleryESO116-G012}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/UGC04483_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/UGC04483_dm_mass.pdf}
 \caption{Gallery. UGC 4483: gas dominated small and nearby. }
 \label{fig:galleryUGC04483}
 \end{figure*}
 
 \begin{figure*}
 \centering
-\includegraphics[width=0.7\columnwidth]{gallery/NGC6503_dm_mass.png}
+\includegraphics[width=0.7\columnwidth]{gallery/NGC6503_dm_mass.pdf}
 \caption{Gallery. NGC 6503:  }
 \label{fig:galleryNGC6503}
 \end{figure*}
