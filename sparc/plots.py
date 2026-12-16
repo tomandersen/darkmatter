@@ -41,6 +41,7 @@ MOND_DASHES = (0, (5, 1.5, 1, 1.5, 1, 1.5))   # dash, dot, dot
 GAS_LELLI_DOTS = (0, (1, 2.6))                # dots further apart than "dotted", so they show on top of the gas (as used) line
 GAS_IN_DISK_DASHES = (0, (4, 8))              # loosely dashed
 DARK_GREY = "#444444"
+STARS_COLOR = "#FFBF00"                       # disk and bulge, told apart by their dashes
 
 SCREEN_STYLE = {
     "layout": None,       # matplotlib layout engine
@@ -164,9 +165,9 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     baryons_label = "baryons (Lelli)" if disk_is_lelli and bulge_is_lelli else "baryons (SPARC)"
     has_bulge = np.any(g["Vbul"] > 0)
 
-    ax.plot(g["R"], g["Vdisk"], "violet", label=disk_label, linestyle="dashdot", linewidth=style["disk_line"])
+    ax.plot(g["R"], g["Vdisk"], STARS_COLOR, label=disk_label, linestyle="dashdot", linewidth=style["disk_line"])
     if has_bulge:
-        ax.plot(g["R"], g["Vbul"], "red", label=bulge_label, linestyle="dashed", linewidth=style["bulge_line"])
+        ax.plot(g["R"], g["Vbul"], STARS_COLOR, label=bulge_label, linestyle="dashed", linewidth=style["bulge_line"])
     v_baryons = np.sqrt(np.clip(g["Vdisk"] ** 2 + g["Vbul"] ** 2 + g["Vgas"] * np.abs(g["Vgas"]), 0, None))
     ax.plot(g["R"], v_baryons, "blue", label=baryons_label, linewidth=style["baryons_line"])
     ax.set_xlim(0.0, r_max + r_max * 0.02)

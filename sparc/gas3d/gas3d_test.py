@@ -231,7 +231,7 @@ if __name__ == "__main__":
             if name != "b_measured_nocore":
                 gp = core_runs[gal]
                 ax.plot(gp['R_grid_kpc'], gp['Vgas_test_grid_kms'], color='brown', linestyle=':', linewidth=1.0, label='core gas only')
-            ax.plot(g['R'], g['Vdisk'], 'violet', linestyle='dashdot', linewidth=0.7, label='disk (Lelli)')
+            ax.plot(g['R'], g['Vdisk'], 'red', linestyle='dashdot', linewidth=0.7, label='disk (Lelli)')
             if np.any(g['Vbul'] > 0):
                 ax.plot(g['R'], g['Vbul'], 'red', linestyle='dashed', linewidth=0.7, label='bulge (Lelli)')
             ax.plot(g['R'], g['V_mond_kms'], 'c-.', linewidth=1, label='MOND (SPARC gas)')
