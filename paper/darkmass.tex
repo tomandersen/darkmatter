@@ -311,7 +311,7 @@ The cored vs cuspy problem is not handled by the CGM model (which does control t
 
 \begin{table*}
   \centering
-  \caption{\textbf{Halo masses for the gallery galaxies} (Figs.~\ref{fig:galleryIC2574}--\ref{fig:galleryNGC6503}). Masses are in $10^9\,M_\odot$. $M_\text{DM}(R_{200})$ is the dark matter mass inside $R_{200}$ from our 'Add gas fit' run: the dark matter that equation (\ref{mainEquation}) generates from the Lelli gas and our added core and CGM gas. $R_{200}$ is the radius within which the mean density of all matter (baryons and dark matter) is $200\rho_\text{crit}$, with $H_0 = 71$ km s$^{-1}$ Mpc$^{-1}$. The literature values are dark matter halo masses $M_{200}$ from rotation curve fits, for a cuspy NFW halo or the cored DC14 halo. \citet{liHaloMassFunction2019} take the DC14 halo masses from the fits of \citet{liConstantCharacteristicVolume2019} and fit NFW halos the same way; both impose $\Lambda$CDM priors (the abundance-matching stellar mass--halo mass relation and a mass--concentration relation) and take $H_0 = 73$. \citet{postiPeakStarFormation2019} impose only a mass--concentration prior and take $H_0 = 67.66$. Quoted fit uncertainties are 0.02--0.10 dex for \citet{liHaloMassFunction2019} and 0.07--0.44 dex (16th--84th percentiles) for \citet{postiPeakStarFormation2019}; the spread between halo profiles is larger. --: galaxy not in that sample.}
+  \caption{\textbf{Halo masses for the gallery galaxies} (Figs.~\ref{fig:galleryIC2574}--\ref{fig:galleryNGC3953}). Masses are in $10^9\,M_\odot$. $M_\text{DM}(R_{200})$ is the dark matter mass inside $R_{200}$ from our 'Add gas fit' run: the dark matter that equation (\ref{mainEquation}) generates from the Lelli gas and our added core and CGM gas. $R_{200}$ is the radius within which the mean density of all matter (baryons and dark matter) is $200\rho_\text{crit}$, with $H_0 = 71$ km s$^{-1}$ Mpc$^{-1}$. The literature values are dark matter halo masses $M_{200}$ from rotation curve fits, for a cuspy NFW halo or the cored DC14 halo. \citet{liHaloMassFunction2019} take the DC14 halo masses from the fits of \citet{liConstantCharacteristicVolume2019} and fit NFW halos the same way; both impose $\Lambda$CDM priors (the abundance-matching stellar mass--halo mass relation and a mass--concentration relation) and take $H_0 = 73$. \citet{postiPeakStarFormation2019} impose only a mass--concentration prior and take $H_0 = 67.66$. Quoted fit uncertainties are 0.02--0.10 dex for \citet{liHaloMassFunction2019}, except for NGC 3953 (0.25 dex for NFW, 0.93 dex for DC14), and 0.07--0.44 dex (16th--84th percentiles) for \citet{postiPeakStarFormation2019}; the spread between halo profiles is larger. --: galaxy not in that sample.}
   \label{tab:halo_masses}
   \begin{tabular}{lcccccc}
     \hline
@@ -327,6 +327,7 @@ The cored vs cuspy problem is not handled by the CGM model (which does control t
     ESO116-G012 & 9.86 & 88.19 & 75.9 & 310 & 220 & 520 \\
     NGC 2403 & 20.87 & 120.6 & 194 & 250 & 250 & 250 \\
     NGC 6503 & 23.5 & 121.4 & 199 & 170 & 190 & 190 \\
+    NGC 3953 & 15.68 & 247.6 & 1690 & 1700 & 1200 & -- \\
     UGC 2885 & 74.07 & 374.3 & 5830 & 4700 & 5200 & 4200 \\
     \hline
   \end{tabular}
@@ -423,7 +424,7 @@ All 175 images are available online.
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/IC2574_dm_mass.pdf}
-\caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core. Our model added a very small amount of core gas. With our single parameter MOND best fit the star mass was lowered from 0.5 to 0.18. In \citet{liFittingRadialAcceleration2018}, IC 2574 has a better MOND fit with $\Upsilon = 0.07$. }
+\caption{Gallery. IC 2574: dark matter dominated with a non-cuspy core. Our model added a very small amount of core gas. With our single parameter MOND best fit the star mass was lowered from 0.5 to 0.18. In \citet{liFittingRadialAcceleration2018}, IC 2574 has a better MOND fit with $\Upsilon_\star = 0.07$. }
 \label{fig:galleryIC2574}
 \end{figure*}
 
@@ -474,6 +475,13 @@ All 175 images are available online.
 \includegraphics[width=0.7\columnwidth]{gallery/NGC6503_dm_mass.pdf}
 \caption{Gallery. NGC 6503:  }
 \label{fig:galleryNGC6503}
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.7\columnwidth]{gallery/NGC3953_dm_mass.pdf}
+\caption{Gallery. NGC 3953: a massive, HI-poor barred spiral. Our model adds $3.5\times10^9\,M_\odot$ of gas inside $R_\text{max}$, 4.7\% of the Lelli mass. This is comparable to the molecular gas mass inferred from CO, which is not part of the SPARC gas mass: $2\times10^9\,M_\odot$ from the CO map of \citet{chung12COJ102017}, as tabulated by \citet{salvestriniExploringInterplayDust2025a}, to $6\times10^9\,M_\odot$ from the FCRAO survey \citep{youngFCRAOExtragalacticCO1995, richardsBaryonicDistributionsGalaxy2016}. Both include helium and are scaled to the SPARC distance of 18 Mpc.}
+\label{fig:galleryNGC3953}
 \end{figure*}
 
 

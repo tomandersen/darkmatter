@@ -98,7 +98,7 @@ FIGURES = {
     "compare/NGC5985_dm_mass_variable_gas": curve("core_file_cgm", "NGC5985"),
     # gallery
     **{f"gallery/{gal}_dm_mass": curve("core_file_cgm", gal) for gal in (
-        "IC2574", "UGC05721", "NGC2976", "NGC2403", "UGC02885", "ESO116-G012", "UGC04483", "NGC6503")},
+        "IC2574", "UGC05721", "NGC2976", "NGC2403", "UGC02885", "ESO116-G012", "UGC04483", "NGC6503", "NGC3953")},
 }
 
 
