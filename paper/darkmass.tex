@@ -249,7 +249,7 @@ In the added gas run, we optimized simultaneously over two parameters, the optim
 In the added gas fit run, we adopted the $k = 0.67$ from the previous run, and then varied the central core gas density $n_{0,\mathrm{core, i}}$ for each galaxy separately, and added gas via equation (\ref{eqn:addCoreGas}). In Fig.~\ref{fig:global_accel}, the quality of the fit greatly improved.  Fig.~\ref{fig:4_runs_one_galaxy_added_gas_fit} shows the now good fit for NGC 5985. 
 
 
-\subsection{The MOND fit}
+\subsection{The MOND fit} \label{sec:MONDFit}
 In three of our fits we compare against a MOND fit. We attempted to duplicate the results of \citet{Lelli2017}. We are not using the MOND fit in this paper for anything more than a comparison to our data. Using the MOND formula in the form given by \citet{Lelli2017} with their gas only:
 
 \begin{equation}
@@ -266,6 +266,12 @@ In three of our fits we compare against a MOND fit. We attempted to duplicate th
 
 
 In the run 'Add gas' - MOND was fitted to the data similarly to Lelli, with $\Upsilon_\star = 0.5$ and $\Upsilon_{\text{bulge}} = 0.7$. In the run 'Add gas fit', we fit with one MOND parameter per galaxy, namely a scaling factor $f_i$ on the mass to light ratio, so $\Upsilon_\star = f_i 0.5$ and $\Upsilon_{\text{bulge}} = f_i 0.7$. That kept the free parameter count the same for both fits. (Only 32 of the 175 galaxies in SPARC use a bulge at all, so this $f_i$ parameter is usually just scaling $\Upsilon_\star$.) Any gas added to galaxies for our model is not used in the MOND fits. 
+
+Stellar population models limit how far $\Upsilon_\star$ can reasonably vary, so following \citet{liFittingRadialAcceleration2018} we placed a lognormal prior on $f_i$, centred on $f_i = 1$ with a width of 0.1 dex. For each galaxy we minimized
+\begin{equation}\label{MOND_prior}
+    \chi^2_i + \left(\frac{\log_{10} f_i}{0.1}\right)^2 .
+\end{equation}
+The $\chi^2/\text{pt}$ reported for MOND in table \ref{tab:fit_table} is that of the data alone, without the prior term. The prior pulls each fit towards $\Upsilon_\star = 0.5$, so for some galaxies the MOND curve lies visibly above or below the data. For example, in UGC 5721 the fit gives $\Upsilon_\star = 1.09$, while without the prior it would be 1.48. Without the prior the MOND fits improve from $\chi^2/\text{pt} = 0.65$ to $0.47$, but 23 of the 175 galaxies then end up at the lower limit of our search, $\Upsilon_\star = 0.05$, which is not physically reasonable. Our own 'Add gas fit' has no such prior; the added gas density is only required to lie between zero and a fixed upper limit. The upper limit was $n_{0,\mathrm{core}} = 6\ \mathrm{cm}^{-3}$, which six galaxies reached (ESO 444-G084, NGC 1705, NGC 2915, NGC 6789, UGC 5721 and UGC 7399). 
 
 \subsection{Rotation curve graphs}
 The value labelled ``added gas'' $f_{\text{add}}$ in each galaxy's plot title is the mass of all added gas
@@ -445,28 +451,28 @@ All 175 images are available online. All images are from the 'add gas fit' run, 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/UGC05721_dm_mass.pdf}
-\caption{Gallery: UGC 5721: dark matter dominated with a cuspy core. It's a nice galaxy you should look at more often.}
+\caption{Gallery: UGC 5721: dark matter dominated with a cuspy core. For both MOND and our model, lots of added mass was needed for a fit. See section~\ref{sec:MONDFit}.}
 \label{fig:galleryUGC05721}
 \end{figure*}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/NGC2976_dm_mass.pdf}
-\caption{Gallery. NGC 2976: shows a shallow cored dark matter profile. }
+\caption{Gallery. NGC 2976: shows a shallow cored dark matter profile. The amount of gas our model added was small, as indicated by the three gas lines in the graph.}
 \label{fig:galleryNGC2976}
 \end{figure*}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/NGC2403_dm_mass.pdf}
-\caption{Gallery. NGC 2403: benchmark flat rotation curve.  }
+\caption{Gallery. NGC 2403: benchmark flat rotation curve. Both MOND and our model fit well.}
 \label{fig:galleryNGC2403}
 \end{figure*}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/UGC02885_dm_mass.pdf}
-\caption{Gallery. UGC 2885: a large galaxy also in \citet{rubinRotationalProperties211980}. Note how our prediction runs high in the outer areas. This could be 'cured' by assuming (or measuring) that the gas in this galaxy is 'clumpy'. The gas HI distribution does not look smooth. }
+\caption{Gallery. UGC 2885: a large galaxy also in \citet{rubinRotationalProperties211980}. Note how our prediction runs high in the outer areas. This could be 'cured' by assuming (or measuring) that the outer region gas in this galaxy is 'clumpy'. The gas HI distribution does not look smooth. }
 \label{fig:galleryUGC02885}
 \end{figure*}
 
@@ -480,7 +486,7 @@ All 175 images are available online. All images are from the 'add gas fit' run, 
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{gallery/UGC04483_dm_mass.pdf}
-\caption{Gallery. UGC 4483: gas dominated small and nearby. Our model adds very little gas. }
+\caption{Gallery. UGC 4483: gas dominated small and nearby. Our model adds very little gas. The MOND fit has trouble, as this is a gas dominated galaxy, and our 1 parameter fit only allowed changing $\Upsilon_\star$.}
 \label{fig:galleryUGC04483}
 \end{figure*}
 
