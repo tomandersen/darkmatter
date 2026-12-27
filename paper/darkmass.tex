@@ -31,7 +31,7 @@ $^{1}$nSCIr, Ontario, Canada}
 \maketitle
 
 \begin{abstract}
-We present a novel empirical equation for the dark matter derived only from galactic (gas) kinematics. The dark matter density is assumed proportional to the gas particle density to the two - thirds power. While the meaning of the relationship is left open, it is found that the coupling constant is sized to the atomic unit of force. We evaluate its applicability by  testing this relation against the complete Spitzer Photometry and Accurate Rotation Curves (SPARC) database, which contains 175 morphologically diverse galaxies. The fitted empirical equation results in dark matter starting to be substantial when (gas) particles are about a millimetre apart. The model generates rotation curves that are very similar in quality to MOND, but has the advantage that it generates massive dark matter. By adding a canonical density function for the circumgalactic medium (CGM) gas, it simultaneously produces appropriate dark matter halo masses as well. 
+The Bosma effect is essentially the notion that the distribution of gas is somehow connected to the dark matter distribution in galaxies. We present a novel empirical equation predicting dark matter density. The dark matter density is assumed proportional to the gas particle density to the two - thirds power.  While the meaning of the relationship is left open, it is found that the coupling constant is sized to the atomic unit of force. We evaluate its applicability by  testing this relation against the complete Spitzer Photometry and Accurate Rotation Curves (SPARC) database, which contains 175 morphologically diverse galaxies. The fitted empirical equation results in dark matter starting to be substantial when (gas) particles are about a millimetre apart. The model generates rotation curves that are very similar in quality to MOND, but has the advantage that it generates massive dark matter. With a canonical density function for the circumgalactic medium (CGM) gas, it simultaneously produces appropriate dark matter halo masses as well. Our fitting is intentionally broad, always running over all 175 galaxies, using minimal parameter sets. 
 \end{abstract}
 
 \begin{keywords}
@@ -47,20 +47,17 @@ The standard cosmological paradigm ($\Lambda$CDM), includes a particle based mod
 \subsection{Modified Newtonian Dynamics (MOND)} \label{subsec:mond}
 Instead of dark matter, MOND posits that the force of gravity needs altering at acceleration scales at and below $10^{-10} m/s^2$. Initially, this acceleration scale was found by studying galaxy dynamics, but further investigation has led to success in predicting early JWST observed galaxy formation, etc. See  \cite{banikGalacticBarsHubble2022} and \citet{Lelli2017}.
 
-\subsection{A Gas - Dark Matter Connection?} \label{subsec:hints}  \citet{hoekstraApparentCouplingNeutral2001} noted the connection between HI gas and dark matter. They found scaling the gas mass by a factor of 5 to 20 resulted in rotation curves that fit the data on 24 galaxies. A decade later \citet{swatersLinkBaryonicMass2012} re evaluated the gas - dark matter relationship across more galaxies, and discussed other works on this topic. The effect became known in the literature as the 'Bosma Effect' \citep{hessmanBosmaEffectRevisited2011} which is discussed recently in \citet{labiniTullyFisherRelationBosma2023}, where they write: 
+\subsection{A Gas - Dark Matter Connection?} \label{subsec:hints} 
+\citet{bosma21cmLineStudies1981} considered the observations of HI in galaxies and found a relation to the dark matter in them. \citet{hoekstraApparentCouplingNeutral2001} note the connection between HI gas and dark matter. They found scaling the gas mass by a factor of 5 to 20 resulted in rotation curves that fit the data on 24 galaxies, but surmise that the connection may be accidental. \citet{hessmanBosmaEffectRevisited2011} re-examined previous works, and debuted the term 'Bosma effect' for this hypothesized connection between gas and dark matter. \citet{swatersLinkBaryonicMass2012} also studies the Bosma effect. Recently \citet{labiniTullyFisherRelationBosma2023}, writes: 
 \begin{quotation}
 	We show that the rotation curves of 16 nearby disc galaxies in the THINGS sample and the Milky Way can be described by the NFW halo model and by the Bosma effect at approximately the same level of accuracy. The latter effect suggests that the behavior of the rotation curve at large radii is determined by the rescaled gas component and thus that dark matter and gas distributions are tightly correlated.
 \end{quotation}
  
-The model we present here is in this category. Bosma effect models usually multiply the
-observed surface density of the gas (and sometimes the stars) by constant factors that are
-fitted separately for each galaxy \citep[e.g.][]{hessmanBosmaEffectRevisited2011}. We
-instead use a single relation between local densities, with the same constant for every galaxy.
+The model we present here is in this category. While Bosma effect models multiply the observed surface density of the gas (and sometimes the stars) by constant factors that are fitted separately for each galaxy \citep[e.g.][]{hessmanBosmaEffectRevisited2011}, our model uses a single relation between local gas and dark matter densities, with the same universal constant for every galaxy.
 
 \section{Our Model} \label{subsec:ourmodel}
 
-We express the Bosma effect as a local law, where the density of dark matter at
-any point is set by the spacing of the baryonic matter particles:
+We express the Bosma effect as a local law, where the density of dark matter at any point is set by the spacing of the baryonic matter particles:
 \begin{equation} \label{mainEquation}
     \rho_{\text{dm}} =k\frac{m_e \alpha^2}{ a_B d^2}, 
     \qquad
@@ -78,13 +75,11 @@ For atomic hydrogen, equation (\ref{mainEquation}) implies,
     \frac{\rho_{\text{dm}}}{\rho_{\text{gas}}} \approx 5.5\,k
     \left(\frac{n}{1\ \mathrm{cm}^{-3}}\right)^{-1/3}.
 \end{equation}
-With our best-fit $k = 0.67$ (section \ref{sec:results}), the factors of 5 to 20 found by
-\citet{hoekstraApparentCouplingNeutral2001} correspond to densities of about 0.4 to
-$0.006\ \mathrm{cm}^{-3}$. The factor changes only slowly with density, which may be why a constant scaling works as well as it does.
+The density of dark matter changes only slowly with particle density, which may be why a constant scaling worked in the previous Bosma effect papers cited in section \ref{subsec:hints}.
  
 As a gas becomes more rarefied, the amount of dark matter generated by our model as compared to the density of the particles increases. In fact, it increases without limit (similarly to some dark matter halo profiles). This is an issue for intergalactic levels of particle densities, so for densities less than $n_{\mathrm{cut}} = 10^{-5}\ \mathrm{cm}^{-3}$ we turn off the effect with an exponential switch: $e^{-(n_{\mathrm{cut}}/n)^2}$. This cutoff factor has no effect on galactic rotation curve fitting, but is used to turn off our model near the halo - intergalactic boundary near $R_{200}$. The physical justification for this (if there is one), is that $n_{\mathrm{cut}}$ is about where gas particles stop behaving like a gas and are instead fully ballistic.  
 
-With $k \approx	1$, an ionized gas with a particle number density of $10^{-5}cm^{-3}$ would have a dark matter density of about $0.0025\ m_\mathrm{p}\ \mathrm{cm}^{-3} $, which is about 400 times that of the ionized gas itself, while a particle density of $100\ \mathrm{cm}^{-3}$ results  in dark matter being about equal to the mass density of a gas. Equation (\ref{mainEquation}) might even hold in the everyday matter around us, for example for water,  equation (\ref{mainEquation}) would add about 0.01g to 0.1g to a ton of water, depending on how particle density is interpreted.  
+With $k \approx	1$, an ionized gas with a particle number density of $10^{-5}cm^{-3}$ would have a dark matter density of about $0.0025\ m_\mathrm{p}\ \mathrm{cm}^{-3} $, which is about 400 times that of the ionized gas itself, while a particle density of $100\ \mathrm{cm}^{-3}$ results  in dark matter being about equal to the mass density of a gas. Equation (\ref{mainEquation}) might even hold in the everyday matter around us, for example,  equation (\ref{mainEquation}) would add about 0.01g to 0.1g to a ton of liquid water, depending on how particle density is interpreted.  
 
 \subsection{Our model with SPARC data}
 
@@ -93,7 +88,7 @@ Following Lelli \citeyear{lelliSPARCMassModels2016}, the rotation velocity of st
 \begin{equation} \label{lelliVelocity}
 	V^2_{\text{tot}}(r) = \Upsilon_\star V^2_{\star}(r) + \Upsilon_{\text{bul}} V^2_{\text{bul}}(r) + |V_{\text{g}}(r)|V_{\text{g}}(r) + V^2_{\text{dm}}(r).
 \end{equation}
-$\Upsilon$ is the stellar mass to luminosity ratio. We simply set $\Upsilon_\star = 0.5$ and $\Upsilon_{\text{bul}} = 0.7 $ for  all of our fits, which are the same values as in Lelli  \citeyear{lelliSPARCMassModels2016}. The gas velocity is determined by our gas density calculations where we add gas to the galaxies as detailed in this work.   
+$\Upsilon$ is the stellar mass to luminosity ratio. We simply set $\Upsilon_\star = 0.5$ and $\Upsilon_{\text{bul}} = 0.7 $ for  all of our fits, which are the same values as in \citet{lelliSPARCMassModels2016}. The gas velocity is determined by our gas density calculations where we sometimes add gas to the galaxies as detailed in this work.   
 
 \subsubsection{Stars in SPARC}
 We use the same equation (\ref{lelliVelocity}) and data as  \citet{lelliSPARCMassModels2016} to  add the contribution from stars and bulge. 
@@ -103,7 +98,7 @@ Knowing the correct gas densities in studied galaxies is central to the testing 
 
 
 \begin{itemize}
-	\item \textbf{Circumgalactic Medium (CGM) gas}: We use a CGM which follows a $\beta$ model as from \citet{cavaliereXraysHotPlasma1976} with $\beta$ = 0.5, as observed for the Milky Way hot halo, see \citet{bregmanExtendedDistributionBaryons2018}:
+	\item \textbf{Circumgalactic Medium (CGM) gas}: We use a CGM which follows a $\beta$ model as from \citet{cavaliereXraysHotPlasma1976} with $\beta_{\text{CGM}}$ = 0.5, as observed for the Milky Way hot halo, see \citet{bregmanExtendedDistributionBaryons2018}:
 
 \begin{equation}
     n_{\text{CGM}}(r) = n_{\text{0,CGM}} \left[ 1 + \left( \frac{r}{r_{\text{c,CGM}}} \right)^2 \right]^{-3\beta_{\text{CGM}}/2}.
@@ -143,22 +138,22 @@ Whether the core gas is a physically reasonable addition to each galaxy is not d
 The core gas is added radially, paying no attention to galaxy thickness (The \citet{lelliSPARCMassModels2016} HI gas is added in the disk only). We add ionized gas into galaxies based on a fit, either on a galaxy-by-galaxy basis, or by finding a single best-fit parameter for all galaxies.
 \end{itemize}
 
-It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation} or \ref{mainEquation2}), as this dark matter equation is non-linear in density.  The gas we add is ionized gas with helium, so we assume the average mass per particle is $0.6\ m_{\mathrm{p}}$. 
+It's important in our model to add all the gas particle densities together at any given point, and only then use equation (\ref{mainEquation}), as this dark matter equation is non-linear in density.  The gas we add is ionized gas with helium, so we assume the average mass per particle is $0.6\ m_{\mathrm{p}}$. 
 
 \section{Methodology} \label{sec:meth}
-In this paper, references to 'Lelli' are referring to the \textit{Lelli, McGaugh, and Schombert - SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves.} \citep{lelliSPARCMassModels2016}. When we refer to 'Lelli' in graphs, we are using unmodified data from that paper.
+In this paper, references to 'Lelli' are referring to \citet{lelliSPARCMassModels2016}. When we refer to 'Lelli' in graphs, we are using unmodified data from that paper.
 
 We perform 4 runs of our model, each run is over all 175 galaxies. We chose not to use the  \citet{lelliSPARCMassModels2016} quality rating, nor other criteria to eliminate galaxies from the fitted sample. 
 
 \begin{itemize}
 	\item \label{Test/Newton}\textbf{Newton}: A check on our model. No added gas, no added dark matter.  	
 	\item \label{bestk}\textbf{No added gas}: A fit to determine the best scaling factor $k$, using only the gas in SPARC dataset, and equation (\ref{mainEquation}).
-	\item \label{coregasglobal}\textbf{Add gas}: a single global parameter is used to add core gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters. CGM gas is added.
-	\item \label{coregasindividual}\textbf{Add gas fit}: $k$ from the previous fit is used, and then each galaxy is fitted with one parameter, the amount of core gas to add. (2 + 175 parameters, $n_{0,\mathrm{core, i}}$). CGM gas is added.
+	\item \label{coregasglobal}\textbf{Add gas}: a single global parameter is used to add core gas to each galaxy. $k$ and $n_{0,\text{core}}$ are optimized together on the entire data set, using equation (\ref{mainEquation}). (2 global parameters). CGM gas is added.
+	\item \label{coregasindividual}\textbf{Add gas fit}: $k$ from the previous fit is used, and then each galaxy is fitted with one parameter, the amount of core gas to add. (2 + 175 parameters($n_{0,\mathrm{core, i}}$)). CGM gas is added.
 \end{itemize}
 
 \subsubsection{Stellar Mass Luminosity Ratio}
-The Stellar Mass Luminosity Ratio($\Upsilon$ or $M_\odot/L_\odot$) is the ratio of the total mass of a stellar population (or galaxy) to its total luminosity.
+The Stellar mass–luminosity relation ($\Upsilon$ or $M_\odot/L_\odot$) is the ratio of the total mass of a stellar population to its total luminosity.
 Following \citet{lelliSPARCMassModels2016}, we adopt $\Upsilon_\mathrm{disk}=0.5$ and $\Upsilon_\mathrm{bul}=0.7$. 
 
 \subsubsection{SPARC gas density calculation}
@@ -174,7 +169,7 @@ The gravitational contribution of a razor-thin exponential disk can be computed 
 \end{quotation}
 
 
-We thus wrote a python program to determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark matter from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with about a million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an $R, \Phi, Z$ position, a density of particles, and a volume. With the data at hand, the layout of baryons and dark matter is always cylindrically symmetric, but our 3D grid model has the capability to use heterogeneous data, as that becomes available \citep{lelliTestingDarkMatter2026}. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the million individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the \citet{lelliSPARCMassModels2016}. An exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$, as in Lelli is used. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas — whether in or outside of the disk — will contribute to acceleration and mass. 
+We thus wrote a python program to determine the acceleration due to gravity at each $R_{obs}$ radius of the SPARC dataset from all baryons with the addition of dark matter from our model. The chosen method uses a 3D volumetric approach where each galaxy is modelled in a cylindrical system with about a million cells per galaxy. Note that since the velocity contributions from stars are not modified, the 3D volume model is only used to store particle densities in each cell. Each cell then has an $R, \Phi, Z$ position, a density of particles, and a volume. With the data at hand, the layout of baryons and dark matter is always cylindrically symmetric, but our 3D grid model has the capability to use heterogeneous data, as that becomes available \citep{lelliTestingDarkMatter2026}. The gravitational attraction for each of the radial points in the SPARC dataset is determined by summing the $\sim$million individual cell masses at their distance from each radial test point. This method thus covers induced acceleration from matter at radii beyond the radial measuring point. Each galaxy is modelled as a disk with thickness as calculated using the same formula as the \citet{lelliSPARCMassModels2016}. An exponential vertical distribution with scale half height $z_d = 0.196 R_d^{0.633}$, as in Lelli is used. The bulge is ignored for the reconstructed SPARC gas. Any gas added beyond our SPARC reconstruction is done in a spherically symmetric way. The 3D model is large enough (1.1 times $R_{max}$) so that any gas — whether in or outside of the disk — will contribute to acceleration and mass. 
 \begin{figure}
 \centering
 \includegraphics[width=0.99\columnwidth]{ESO116-G012_gas_heatmap.pdf}
@@ -186,7 +181,7 @@ We thus wrote a python program to determine the acceleration due to gravity at e
 \subsection{Error and $\chi^2$ fitting}
 The SPARC data include errors in the observed rotation velocities, but the errors in the other parameters are less well known. For instance, errors in inclination directly affect the reported $V_{obs}$, and gas density errors effect the $V_{gas}$, etc. \citet{liFittingRadialAcceleration2018} fits the 175 SPARC galaxies individually, with up to 4 free parameters per galaxy. Many of the best-fit parameters such as distance are a factor of 2 or more away from accepted values. This is an indication of the uncertainty in the physical layout of our galactic neighbours. 
 
-To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{\mathrm{tot}}$ as calculated by equation (\ref{lelliVelocity}). If an error on gas velocities is not assumed, fitting algorithms will pour their effort into minimizing the error on the small number of galaxies that have a large number of highly accurate $V_{\mathrm{obs}}$. Our model also magnifies uncertainties in gas densities. We note that changing the assumed error on baryon derived velocities by doubling the 15\% or halving it only made very small changes to the derived fit parameters. Note: \citet{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.   
+To capture this uncertainty, we assume a $15\%$ error in the calculated $V_{\mathrm{tot}}$ as calculated by equation (\ref{lelliVelocity}). If an error on gas velocities is not assumed, fitting algorithms will pour their effort into minimizing the error on the small number of galaxies that have a large number of highly accurate $V_{\mathrm{obs}}$. We note that changing the assumed error on baryon derived velocities by doubling the 15\% or halving it only made very small changes to the derived fit parameters. Note: \citet{schombertStellarMasstolightRatios2022} quote a 10\% error on gas components.   
 
 In addition to this $\chi^2$ fitting algorithm, other fitting measures were tested (such as linear deviation), but the overall results only changed best fit parameters by a small amount. 
 
@@ -242,7 +237,7 @@ We discuss each of the 4 runs. Fig.~\ref{fig:global_accel} summarizes the fit fo
 
 
 \subsection{Newton run}
-In this run we turned our model off. The \citet{lelliSPARCMassModels2016} SPARC gas data only includes the resultant velocity fields from the gas observations. We recreated this gas as a density, and then ran our model over all 175 galaxies, as a test of our gas reconstruction. As this run completely lacks our dark matter model, it serves as a baseline. The missing mass can be seen in Fig.~\ref{fig:global_accel}, upper left. A single example galaxy is shown in Fig.~\ref{fig:4_runs_one_galaxy_Newton}. With NGC 5985 as well as the other SPARC galaxies, the gas (Lelli) line is very close to our reconstructed gas (as used) and gas (in disk) lines, as do the total predicted velocity curves (baryons + dm is on top of the baryons (Lelli) line. This helped validate our software.
+In this run we turned our model off. The \citet{lelliSPARCMassModels2016} SPARC gas data only includes the resultant velocity fields from the gas observations. We recreated this gas as a density, and then ran our model over all 175 galaxies, as a test of our gas reconstruction. As this run completely lacks our dark matter model, it serves as a baseline. The missing mass can be seen in Fig.~\ref{fig:global_accel}, upper left. A single example galaxy is shown in Fig.~\ref{fig:4_runs_one_galaxy_Newton}. With NGC 5985 as well as the other SPARC galaxies, the gas (Lelli) line is very close to our reconstructed gas (as used) and gas (in disk) lines, as do the total predicted velocity curves (baryons + dm is on top of the baryons (Lelli) line. This helped validate our software. Table \ref{tab:fit_table} shows a $\chi^2$ per point of 22.2, indicating that baryons alone do not solve the rotation curve problem.
 
 \subsection{No added gas run}
 In the no-gas fit, the optimal $k$, determined by minimizing the Chi-square was 1.44. In Fig.~\ref{fig:global_accel} upper right, one can see mass added by equation (\ref{mainEquation}). Fig.~\ref{fig:4_runs_one_galaxy_No_added_gas} shows how this looks for NGC 5985.
@@ -288,7 +283,7 @@ and helium, with a mean mass of $0.6\,m_\mathrm{p}$ per particle, electrons incl
 galaxy's total baryonic mass from the SPARC $L_{[3.6]}$ and $M_{\text{HI}}$
 as from Lelli.
 
-Fig.~\ref{fig:added_vs_mond} compares $f_{\text{add}}$ with the mass that the MOND fit adds or removes through its one parameter per galaxy.
+Fig.~\ref{fig:added_vs_mond} compares $f_{\text{add}}$ with the mass that the MOND fit adds or removes through its one parameter per galaxy fit.
 
 \begin{figure}
 \centering
@@ -299,9 +294,9 @@ Fig.~\ref{fig:added_vs_mond} compares $f_{\text{add}}$ with the mass that the MO
 
 
 \section{Our Halo model}
-We added a CGM halo to our model to determine if a reasonable CGM halo of gas would affect the rotation curve fitting inside $R_\text{max}$ it did not. We ran all fits with and without the CGM gas and the rotation curve. In the 'Add gas fit' run $\chi^2/\text{pt}$ went from $0.59$ with CGM gas to $0.58$ without it. 
+We added a CGM halo to our model to determine if a reasonable CGM halo of gas would affect the rotation curve fitting inside $R_\text{max}$. We ran all fits with and without the CGM gas. In the 'Add gas fit' run $\chi^2/\text{pt}$ went from $0.59$ with CGM gas to $0.58$ without it. Since the difference in fit was so small, we just kept CGM gas in both the 'added gas run' and the 'added gas fit run'.
 
-Another goal of adding the CGM was to determine if we could generate appropriately massed halos of dark matter for the SPARC galaxies, using equation (\ref{mainEquation}). 
+The main goal of adding the CGM was to determine if we could generate appropriately massed halos of dark matter for the SPARC galaxies, using equation (\ref{mainEquation}). 
 
 \begin{figure}
 \centering
@@ -310,7 +305,7 @@ Another goal of adding the CGM was to determine if we could generate appropriate
 \label{fig:halo_total}
 \end{figure}
 
-We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location. 
+We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from both the CGM, Lelli gas and our added central gas) to $R_{200}$. A full table of halo masses is available at the data location. See also Fig.~\ref{fig:halo_total} (which shows total mass, not only dark matter).
 
 \begin{figure}
 \centering
@@ -319,7 +314,7 @@ We list in Table~\ref{tab:halo_masses} the calculated dark matter mass (from bot
 \label{fig:halo_baryon_fraction}
 \end{figure}
 
-The cored vs cuspy problem is not handled by the CGM model (which does control the dark matter in the outer halo), but by the mass and arrangement of stars and gas within $R_\mathrm{max}$ in each galaxy. Note that since the addition of CGM gas did not affect our fit to the rotation curves in the SPARC galaxies, there is considerable freedom in picking a gas density function for the CGM. For example in fig. \ref{fig:halo_baryon_fraction}, it's not hard to move the baryon fraction up and down by varying the CGM gas model. See section \ref{discussion:other}. 
+In our model, the 'cored vs cuspy problem' is not handled by our CGM model (which however does control the dark matter in the outer halo), but by the mass and arrangement of stars and gas within $R_\mathrm{max}$ in each galaxy. Note that since the addition of CGM gas did not affect our fit to the rotation curves in the SPARC galaxies, there is considerable freedom in picking a gas density function for the CGM. For example in Fig.~\ref{fig:halo_baryon_fraction}, it's not hard to move the baryon fraction up and down by varying the CGM gas model. See section \ref{discussion:other}. 
 
 \begin{table*}
   \centering
@@ -351,7 +346,7 @@ The cored vs cuspy problem is not handled by the CGM model (which does control t
 
 \section{Discussion} \label{sec:discussion}
 \subsection{\textbf{$k_\mathrm{fit} \mathrm{vs.}\ k_\mathrm{physical}$}}
-Our best fit for $k$ is close to 1. The fact that it is less than one might correspond to an un-modelled (by us) 'clumping' of galactic gas. Equation (\ref{mainEquation}) says that the amount of generated dark matter for a given total mass of a parcel of gas is maximized by making the gas all the same density. As an example, consider two identical volumes with the same amount of gas in them. One has a constant particle density of $n$, the other is concentrated in lumps (lumps so dense they produce little dark matter), and thus at a physical density over the vast majority of its volume of $n/2$.  
+Our best fit for $k$ is close to 1. The fact that it is less than one might correspond to an un-modelled (by us) 'clumping' of galactic gas. Equation (\ref{mainEquation}) says that the amount of generated dark matter for a given total mass of a parcel of gas is maximized by making the gas all the same density. As an example, consider two identical volumes with the same amount of gas in them. One has a constant particle density of $n$, the other is concentrated in lumps (lumps so dense they produce little dark matter), and thus the physical particle density over the vast majority of the volume in question is $n/2$.  
 
 If we require the dark matter generated by (\ref{mainEquation}) with our  $k_\mathrm{fit} = 0.67$ for our modelled gas to be equal to the physically more reasonable clumped gas:
 
@@ -359,7 +354,7 @@ If we require the dark matter generated by (\ref{mainEquation}) with our  $k_\ma
 k_\mathrm{physical} (n/2)^{2/3} = k_\mathrm{fit} n^{2/3}, \quad k_\mathrm{physical} = 1.58 k_\mathrm{fit}.
 \end{equation}
 
-The 'real' $k_\mathrm{physical}$ is higher than our fit value. The factor of two was chosen as an example only. Some extra clumping can also of course be invoked to bring a predicted radial acceleration from our model down. 
+The 'real' $k_\mathrm{physical}$ is higher than our fit value. The factor of two was chosen as an example only. Some extra clumping can also of course be invoked to bring a predicted radial acceleration from our model down (which we did not do in our model runs). 
 
 \subsection{Why all 175 galaxies}
 Since this is a novel model, we decided it was very important to avoid complicated data filtering strategies. The fit is easy to reproduce with our code or new code based simply on equation (\ref{mainEquation}).
@@ -367,18 +362,18 @@ Since this is a novel model, we decided it was very important to avoid complicat
 \subsection{MOND vs our fit}
 We want to emphasize that our use of the MOND algorithim and fitting is not likely ideal. For example, there is likely a way to create a better MOND fit using a single parameter per galaxy than by only varying the mass to luminosity ratio on its own. The fits are for comparision only. 
 \subsection{$\Lambda$CDM halos}
-In $\Lambda$CDM the baryon distribution does not directly determine the dark matter distribution, so the halo must be fitted separately for each galaxy. Common halo profiles have at least two free parameters, such as a halo mass and a concentration, and the stellar mass to light ratio is usually varied as well \citep{liComprehensiveCatalogDark2020}. The choice of halo profile is a further freedom that is not included in these parameter counts. No direct comparison of $\Lambda$CDM with our model is possible at ~1 parameter per galaxy. 
+In $\Lambda$CDM the baryon distribution does not directly determine the dark matter distribution, so the halo must be fitted separately for each galaxy. Common halo profiles have at least two free parameters, such as a halo mass and a concentration, and the stellar mass to light ratio is usually varied as well \citep{liComprehensiveCatalogDark2020}. The choice of halo profile is a further freedom that is not included in these parameter counts. No direct comparison of $\Lambda$CDM with our model is possible at $0\ \mathrm{to} \approx$1 parameter per galaxy. 
 
 \subsection{Other data for our model} \label{discussion:other}
 There is quite a bit of existing and future data to compare to our model. The quality and quantity of Galaxy rotation and mass data is improving \citep{haubnerHIRotationCurves2026}, and the future \citep{lelliTestingDarkMatter2026} will bring 3D precision to the gas and stellar distributions and velocities in thousands of galaxies. 
-One avenue to test our model comes from galactic lensing studies combined with CGM mapping \citep{brouwerWeakLensingRadial2021a}. With a good CGM map and the mass distribution in a galaxy, a direct check on our model is possible. We feel that the model lends itself to falsification, as it's a 1 - 1 mapping of baryonic matter to dark matter. 
+One avenue to test our model comes from galactic lensing studies combined with CGM mapping \citep{brouwerWeakLensingRadial2021a}. With a good CGM map and the mass distribution in a galaxy, a direct check on our model is possible. We feel that this avenue of enquiry is a good test of our model, as it's a 1 - 1 mapping of baryonic matter to dark matter, without stars and very complicated gas dynamics. 
 
 
 \section{Conclusion} \label{sec:conclusion}
 
 In this paper, we have evaluated a universal, one-parameter empirical dark matter density profile defined by the geometric relation $\rho_{\text{dm}} =k m_e \alpha^2/a_Bd^2$ against the complete SPARC database. Our model finds $k \approx 0.67$. The least squares fit and other data confirm a match to the data in the SPARC galaxies of comparable quality to MOND. 
 
-This model provides some evidence for a universal coupling between baryonic density and dark matter distribution. We demonstrate that the $2/3$ scaling law captures the observations of the dataset.  
+This model provides evidence for a universal coupling between baryonic density and dark matter distribution. We demonstrate that our density to the $2/3$ power scaling equation (\ref{mainEquation}) captures the observations of the SPARC dataset of \citet{lelliSPARCMassModels2016}.  
 
 
 
@@ -425,7 +420,7 @@ Lines: velocities added in quadrature as per equation (\ref{lelliVelocity}).
 \begin{figure*}
 \centering
 \includegraphics[width=0.7\columnwidth]{compare/NGC5985_dm_mass_single.pdf}
-\caption{NGC 5985: Add gas - gas is added to all galaxies, with the same central starting density of $0.75406\ \mathrm{cm}^{-3}$. For NGC 5985 the added gas was not enough to make the observations match our model.}
+\caption{NGC 5985: Add gas - gas is added to all galaxies, with the same central starting density of $0.754\ \mathrm{cm}^{-3}$. For NGC 5985 the added gas was not enough to make the observations match our model.}
 \label{fig:4_runs_one_galaxy_add_gas}
 \end{figure*}
 
@@ -438,7 +433,7 @@ Lines: velocities added in quadrature as per equation (\ref{lelliVelocity}).
 
 \clearpage
 \section{Gallery}
-All 175 images are available online.
+All 175 images are available online. All images are from the 'add gas fit' run, where amount of added gas was optimized for each galaxy, and the MOND fit varied the stellar $\Upsilon$ on a per galaxy basis.
 
 \begin{figure*}
 \centering
