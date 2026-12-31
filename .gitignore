@@ -251,3 +251,21 @@ sparc/gas3d/runs/
 
 # paper.py output, one folder per run_tag
 sparc/results/
+
+# Other people's figures, plots and chats: kept on disk for reference, not published
+/elliptical/humphrey2006_fig6.png
+/elliptical/humphrey2008_ngc4649_gas_density.png
+/NGC1560/gentile2010_fig4_sigma_HI.png
+/NGC1560/gentile2010_fig10_burkert.png
+/sparc/malin.png
+/elliptical/digitized_overlay.png
+/elliptical/digitized_ngc4649_2008_check.png
+/NGC1560/digitized_overlay_fig4.png
+/NGC1560/digitized_overlay_fig10.png
+/sparc/NGC2403 - ned.ipace.caltech.edu.jpg
+/paper/SPARC model stats and paper discussion gemini.pdf
+/sparc/SPARC model stats and paper discussion gemini.pdf
+/sparc/The CGM and Dark Matter Halo - Google Gemini.pdf
+/MOND_Model.png
+/MOND_velocity_calc.png
+/sparc/MassModels_LTG_png/
