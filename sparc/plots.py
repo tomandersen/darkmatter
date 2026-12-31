@@ -187,8 +187,8 @@ def rotation_curve(run, gal, style=SCREEN_STYLE):
     ax.errorbar(g["R"], g["Vobs"], yerr=g["eVobs"], fmt="ko", label="observed", markersize=style["observed_marker"],
                 capsize=style["error_cap"], capthick=style["error_cap_line"], elinewidth=style["error_line"])
 
-    ax.set_xlabel("kpc", fontsize=style["curve_label"])
-    ax.set_ylabel("km/s", fontsize=style["curve_label"])
+    ax.set_xlabel("Radius [kpc]", fontsize=style["curve_label"])
+    ax.set_ylabel(r"$V_\mathrm{obs}$ [km/s]", fontsize=style["curve_label"])
     title = f"{gal} Kinematics (k = {settings['k']:.2f}, added gas: {g['added_gas_fraction']:.3f})"
     if settings["upsilon_factor"] != 1.0:
         title += rf"$\Upsilon_f$:{settings['upsilon_factor']:.2f}"
