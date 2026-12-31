@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results table and data</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html">Dark matter from baryon density</a>
+  <a href="galaxies.html">Galaxies</a>
+  <a href="data.html" aria-current=page>Results table and data</a>
+  <a href="darkmass.pdf">Paper (PDF)</a>
+  <a href="https://github.com/tomandersen/darkmatter">Code</a>
+</nav>
+<main>
+<h1>Results table and data</h1>
+<p>Masses are in 10<sup>9</sup> solar masses, from the Add gas fit run. Select a column heading to sort.</p>
+<div class="controls"><label>Galaxy name <input id="search" type="search" placeholder="NGC 5985" autocomplete="off"></label><span class="meta" id="count" aria-live="polite"></span></div>
+<div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+<h2>Downloads</h2>
+<ul>
+<li><a href="data/halo_masses.csv">halo_masses.csv</a>: gas, dark matter and total masses for each galaxy, with <a href="data/halo_masses_notes.txt">notes on the columns</a></li>
+<li><a href="data/fit_quality.csv">fit_quality.csv</a>: total χ² for each galaxy in each run, for this model and MOND</li>
+<li>Predicted and observed acceleration at every data point: <a href="data/accel_points_core_file_cgm.txt">Add gas fit</a>, <a href="data/accel_points_single_gas_cgm.txt">Add gas</a>, <a href="data/accel_points_no_gas.txt">No added gas</a>, <a href="data/accel_points_Newton.txt">Newton</a></li>
+<li><a href="data/mond_upsilon.txt">mond_upsilon.txt</a>: the MOND mass to light factor fitted for each galaxy</li>
+<li><a href="data/run_parameters.json">run_parameters.json</a>: settings used for the runs</li>
+</ul>
+</main>
+<footer>Thomas C. Andersen, nSCIr, Ontario, Canada. Observed data: <a href="https://astroweb.case.edu/SPARC/">SPARC</a>, Lelli, McGaugh &amp; Schombert (2016).</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>showTable();</script>
+</body>
+</html>
