@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Universal Density Law for the Bosma Effect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" aria-current=page>Dark matter from baryon density</a>
+  <a href="galaxies.html">Galaxies</a>
+  <a href="data.html">Results table and data</a>
+  <a href="darkmass.pdf">Paper (PDF)</a>
+  <a href="https://github.com/tomandersen/darkmatter">Code</a>
+</nav>
+<main class="text">
+<h1>A Universal Density Law for the Bosma Effect: Dark Matter from Baryon Number Density in 175 SPARC Galaxies</h1>
+<p class="meta">Thomas C. Andersen, nSCIr, Ontario, Canada</p>
+<p>Our model predicts the density of dark matter at any point in space from the local density of matter:</p>
+<div class="equation"><math display="block"><msub><mi>ρ</mi><mtext>dm</mtext></msub><mo>=</mo><mi>k</mi><mfrac><mrow><msub><mi>m</mi><mi>e</mi></msub><msup><mi>α</mi><mn>2</mn></msup></mrow><mrow><msub><mi>a</mi><mi>B</mi></msub><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></div>
+<p>Here <i>d</i> is the mean particle spacing, <i>a<sub>B</sub></i> the Bohr radius, α the fine structure constant, <i>m<sub>e</sub></i> the electron mass, and <i>k</i> a universal dimensionless constant near one. The <a href="darkmass.pdf">paper</a> tests this against the rotation curves of all 175 galaxies in the SPARC database. This site has the plots for <a href="galaxies.html">every galaxy</a> in each of the four runs, and the <a href="data.html">numbers behind them</a>.</p>
+<a class="paper" href="darkmass.pdf"><img src="images/paper.webp" width="1654" height="869" alt="Top of the paper's front page, with the title and abstract"><span>Read the paper (PDF)</span></a>
+<figure><a href="galaxies.html"><img src="images/core_file_cgm/curve/NGC2976.webp" alt="Rotation curve of NGC 2976 in the Add gas fit run"></a><figcaption>NGC 2976 in the Add gas fit run. <a href="galaxies.html">See all 175 galaxies</a>.</figcaption></figure>
+<h2>Four model runs on all 175 SPARC galaxies</h2>
+<div class="scroll"><table id="runs"><thead><tr><th>Run</th><th>Fitted parameters</th><th><i>k</i></th><th>χ² per point</th><th>χ² per point (MOND)</th></tr></thead><tbody></tbody></table></div>
+<ul>
+<li><b>Newton</b>: a check on the code, with no added gas and no dark matter.</li>
+<li><b>No added gas</b>: <i>k</i> is fitted using only the gas in SPARC.</li>
+<li><b>Add gas</b>: <i>k</i> and one global core gas density are fitted together. Circumgalactic gas is included.</li>
+<li><b>Add gas fit</b>: <i>k</i> is kept from the previous run, and each galaxy gets its own core gas density. Circumgalactic gas is included.</li>
+</ul>
+<figure><a href="images/accel_panels.webp"><img src="images/accel_panels.webp" alt="Observed against predicted acceleration for the four runs"></a><figcaption>All four runs, each with all 3391 SPARC data points. Observed acceleration is on the vertical axis, and predicted acceleration on the horizontal.</figcaption></figure>
+<h2>Halo masses</h2>
+<p>These use the Add gas fit run. The values for each galaxy are in the <a href="data.html">results table</a>.</p>
+<figure><a href="images/halo_mass.webp"><img src="images/halo_mass.webp" alt="Total mass inside R200 against baryonic mass" loading="lazy"></a><figcaption>Total mass inside R<sub>200</sub> against SPARC baryonic mass.</figcaption></figure>
+<figure><a href="images/baryon_fraction.webp"><img src="images/baryon_fraction.webp" alt="Baryon fraction inside R200 against baryonic mass" loading="lazy"></a><figcaption>Baryon fraction inside R<sub>200</sub>.</figcaption></figure>
+<figure><a href="images/added_gas_vs_mond.webp"><img src="images/added_gas_vs_mond.webp" alt="Added gas fraction compared with the MOND mass to light factor" loading="lazy"></a><figcaption>Gas added by our fit, as a fraction of baryonic mass, compared with the mass change made by the MOND fit.</figcaption></figure>
+</main>
+<footer>Thomas C. Andersen, nSCIr, Ontario, Canada. Observed data: <a href="https://astroweb.case.edu/SPARC/">SPARC</a>, Lelli, McGaugh &amp; Schombert (2016).</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>showRuns();</script>
+</body>
+</html>

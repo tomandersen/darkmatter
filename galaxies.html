@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>175 galaxies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html">Dark matter from baryon density</a>
+  <a href="galaxies.html" aria-current=page>Galaxies</a>
+  <a href="data.html">Results table and data</a>
+  <a href="darkmass.pdf">Paper (PDF)</a>
+  <a href="https://github.com/tomandersen/darkmatter">Code</a>
+</nav>
+<main>
+<h1>175 galaxies</h1>
+<div class="controls">
+<label>Galaxy name <input id="search" type="search" placeholder="NGC 5985" autocomplete="off"></label>
+<label>Run <select id="run"></select></label>
+<label>Plot <select id="kind"><option value="curve">Rotation curve</option><option value="dm">Dark matter density</option><option value="gas">Gas density</option></select></label>
+<label>Sort by <select id="sort"><option value="name">Name</option><option value="best">Best fit first</option><option value="worst">Worst fit first</option><option value="light">Lowest mass first</option><option value="heavy">Highest mass first</option></select></label>
+<span class="meta" id="count" aria-live="polite"></span>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>Thomas C. Andersen, nSCIr, Ontario, Canada. Observed data: <a href="https://astroweb.case.edu/SPARC/">SPARC</a>, Lelli, McGaugh &amp; Schombert (2016).</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>showGallery();</script>
+</body>
+</html>
