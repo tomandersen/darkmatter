@@ -1,0 +1,39 @@
+{
+  "run_tag": "2026_12_08-production",
+  "power_w": 16.54,
+  "dm_cutoff_density": 1e-05,
+  "added_gas_mass_per_particle": 0.6,
+  "r_core_factor_gas": 2.5,
+  "cases": {
+    "cgm": {
+      "cgm_central_density": 0.00054,
+      "r_core_factor_cgm": 6.0,
+      "cgm_beta": 0.5,
+      "core_gas_beta": 2.8392,
+      "core_gas_central_density": 0.75406
+    },
+    "no_cgm": {
+      "cgm_central_density": 0.0,
+      "r_core_factor_cgm": 6.0,
+      "cgm_beta": 0.5,
+      "core_gas_beta": 2.8392,
+      "core_gas_central_density": 0.75406
+    }
+  },
+  "galaxy_cuts": {
+    "max_q": null,
+    "min_inclination": null
+  },
+  "only_galaxies": null,
+  "effort": {
+    "free_power_trials": 300,
+    "fixed_power_trials": 130,
+    "global_fit_num_minutes": 1,
+    "individual_trials": 70,
+    "individual_num_minutes": 1,
+    "sensitivity_num_minutes": 5,
+    "test_num_minutes": 12,
+    "newton_num_minutes": 12,
+    "table_num_minutes": 12
+  }
+}

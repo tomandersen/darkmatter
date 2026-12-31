@@ -506,19 +506,13 @@ All 175 images are available online. All images are from the 'add gas fit' run, 
 \clearpage
 \section*{Data Availability}
 
-% TODO: MNRAS requires this section. State where the model code, fits and the full set of 175 galaxy plots are hosted.
-The data and code used in the study is available at https://github.com/tomandersen/darkmatter . 
-The SPARC data underlying this article are publicly available from the SPARC database, see  \citet{lelliSPARCMassModels2016}. 
+The code and tabulated results, including halo masses for all 175 galaxies, are available at \url{https://github.com/tomandersen/darkmatter/releases/tag/v1.0}.
+Rotation curves and density maps for every galaxy and model run can be browsed at \url{https://tomandersen.github.io/darkmatter/}.
+The SPARC data underlying this article are publicly available from the SPARC database, see \citet{lelliSPARCMassModels2016}.
 
 \section{Python code description} \label{sec:python}
 
-The code is written from scratch, 
-The code creates a 
+The code is written in Python, by the author and Claude Opus (Anthropic). It reads the SPARC data tables, builds the 3D gas and dark matter grid for each galaxy, and runs the fits. It is available at \url{https://github.com/tomandersen/darkmatter}.
 
-The raw data is read in from the SPARC website publically availble data, blah blah
-
-
-\section{about our paper}
-a guy walks into a psychiatrist's office and says, "Hey doc, my brother's crazy! He thinks he's a chicken". Then the doc says, why don't you get him some help? Then the guy says, "I would but I need the eggs." 
 \label{lastpage}
 \end{document}

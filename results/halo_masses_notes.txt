@@ -1,0 +1,8 @@
+Masses in 10^9 Msun, radii in kpc, n0_core in particles/cc. P = 16.54 W, H0 = 71.0, dark mass cutoff n_c = 1e-05/cc.
+Gas = 1.33 HI. Mass = 0.5 L_disk + 0.7 L_bulge + Gas.
+Added gas: ADDED_GAS_MASS_PER_PARTICLE = 0.6 m_p. Taken as fully ionized, with electrons counted as particles: (m_e + m_p)/2 is about 0.5 m_p for hydrogen alone, and helium and metals raise the average to about 0.6 m_p.
+R200: mean enclosed density of Tot_R200 = 200 rho_crit.
+Add/Gas and Add/Mass use Add_Rmax. Vflat 0 = not measured.
+DM_Rmax: model grid dark mass inside R_max. DM_Disk: DM_Rmax minus the analytic added gas part.
+DM_R200: analytic added gas dark mass inside R200 + DM_Disk.
+MOND_f: MOND's Upsilon factor for the galaxy, from mond_upsilon.txt. nan = not fitted.
